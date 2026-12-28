@@ -9,10 +9,10 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 
 ## Commands
 - `./ditnative list` — list built-in apps and core modules
-- `./ditnative check` — type & effect check all 27 `.dt` files
-- `./ditnative test` — run 109 deterministic assertions (`core_test.dt`, `glass_test.dt`, `components_test.dt`, `extras_test.dt`)
-- `./ditnative render <hello|counter|dashboard|kit|sheets> [out.ppm]` — render 360×640 `PPM P6` screen
-- `./ditnative render-all` — render all 5 example screens
+- `./ditnative check` — type & effect check all 32 `.dt` files
+- `./ditnative test` — run 121 deterministic assertions across 5 test suites
+- `./ditnative render <hello|counter|dashboard|kit|sheets|media> [out.ppm]` — render 360×640 `PPM P6` screen
+- `./ditnative render-all` — render all 6 example screens
 - `./ditnative build <app> [out]` — compile standalone native binary (~36 KB)
 - `./ditnative bench` — print binary sizes and render timings
 
@@ -23,6 +23,7 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 - `src/glass.dt` (`f100..f108`), `src/sdf.dt` (`f140..f149`, `f160..f162`), `src/vector_font.dt` (`f171..f177`)
 - `src/components.dt` (`f180..f189`), `src/gesture.dt` (`f190..f196`), `src/anim.dt` (`f200..f206`)
 - `src/overlays.dt` (`f220..f225`), `src/charts.dt` (`f230..f235`), `src/scroll.dt` (`f240..f244`)
+- `src/vector_digits.dt` (`f260..f271`), `src/forms.dt` (`f280..f286`), `src/media.dt` (`f290..f294`)
 
 ## Widget Contract
 - Pure functions returning packed `0x00RRGGBB` when opaque, `-1` when transparent.

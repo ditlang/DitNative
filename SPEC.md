@@ -35,6 +35,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/charts.dt` | `f230..f235` | `gch_bar`, `gch_spark_dot`, `gch_stepper`, `gch_rating_orb`, `gch_badge_dot`, `gch_list_row` |
 | `src/scroll.dt` | `f240..f244` | `sc_clamp_offset`, `sc_visible_start`, `sc_visible_count`, `sc_scrollbar_y`, `sc_grid_cols` |
 | `examples/sheets_app.dt` | `f250..f253`, `f0` | Overlays, bar charts, grouped list rows & Bottom Sheet showcase (360×640 PPM P6) |
+| `src/vector_digits.dt` | `f260..f271` | Full SF-Rounded-style vector stroke digits `0..9`, `:`, and `vd_digit` dispatcher |
+| `src/forms.dt` | `f280..f286` | `gf_search_bar`, `gf_dropdown`, `gf_textarea`, `gf_password_dot`, `gf_otp_box`, `gf_pagination_dots`, `gf_status_tag` |
+| `src/media.dt` | `f290..f294` | `gm_play_btn`, `gm_wave_bar`, `gm_volume_pill`, `gm_album_art`, `gm_mini_player` |
+| `examples/media_app.dt` | `f300..f303`, `f0` | Media player, waveform, `9:41` vector clock, search bar, OTP & mini player (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -42,6 +46,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/glass_test.dt` | `f150`, `f0` | 14 deterministic SDF, vector glyph & glassmorphism assertions |
 | `tests/components_test.dt` | `f150`, `f0` | 21 deterministic gesture, navigation stack & animation assertions |
 | `tests/extras_test.dt` | `f150`, `f0` | 13 deterministic scroll, overlay & chart assertions |
+| `tests/v3_test.dt` | `f150`, `f0` | 12 deterministic vector digits, forms & media assertions (verifies `f260..f294`) |
 
 ## Packing Convention (4-arg ABI)
 

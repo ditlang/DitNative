@@ -1,0 +1,13 @@
+;; DitNative / tests/v3_test.dt
+;; Verifies Dit expanded f0..f1023 IDs with vector_digits (f260..f271), forms (f280..f286), media (f290..f294)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/vector_digits.dt
+u src/forms.dt
+u src/media.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c260 #16 #14 #26 #255 S L0 + 0 c150 c261 #16 #24 #26 #255 S L0 + 0 c150 c264 #22 #20 #26 #255 S L0 + 0 c150 c267 #24 #10 #26 #255 S L0 + 0 c150 c270 #8 #17 #22 #255 S L0 + 0 c150 c271 #9 #24 #10 #26 #255 S L0 + 0 c150 c283 #0 #20 #20 #1 #0 S L0 + 0 c150 c283 #0 #30 #30 #0 #0 S L0 + 0 c150 c284 #0 #0 #0 #0 #0 S L0 + 0 c150 c286 #0 #0 #0 + * #80 #4 #1 #0 S L0 + 0 c150 c291 #0 #20 #20 + * #40 #2 #1 #0 S L0 + 0 c150 c292 #0 #100 #100 + * #200 #128 #50 #0 ~ = 0 #12 P"ok: 12/12 v3 (f260..f294) assertions passed\n" P"FAIL\n"

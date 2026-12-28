@@ -1,0 +1,28 @@
+;; DitNative / src/forms.dt
+;; Ready-to-use SDF anti-aliased iOS glassmorphism form & auth components
+;; Uses the expanded f0..f1023 function ID space in Dit (f280..f286)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f280: gf_search_bar(bg, dx, dy, w_focused) -> pill search bar + magnifier icon + focus halo
+;; w = arg3/2, focused = arg3%2 (height fixed 40px)
+f280 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c144 1 2 4 #40 S L7 c141 6 ~ = 7 #0 ~ = 5 #1 c35 0 c30 #56 #189 #248 c13 - #50 / 6 #6 #0 #50 0 S L7 c35 0 c30 #255 #255 #255 ~ > 6 #-22 ~ = 5 #1 #145 #98 #46 ~ > 6 #-22 ~ = 5 #1 c35 7 c30 #56 #189 #248 #180 7 S L3 c147 - 1 #22 - 2 #18 #6 #2 c35 7 c30 #255 #255 #255 K 3 #185 #255
+
+;; f281: gf_dropdown(bg, dx, dy, w_open) -> frosted select box (h=42) + downward chevron
+f281 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c143 1 2 4 #42 S L7 c141 6 ~ = 7 #0 0 S L3 c35 0 c30 #255 #255 #255 ~ > 6 #-24 #118 #52 S L7 - 1 - 4 #28 ~ < 7 #0 3 ~ > 7 #14 3 S L6 - 2 #15 ~ < 6 #0 3 ~ > 6 #12 3 S L7 c162 7 6 c35 3 c30 #255 #255 #255 c11 c148 7 #8196 #28681 #18 c148 7 #28681 #49156 #18
+
+;; f282: gf_textarea(bg, dx, dy, wh_packed) -> frosted multi-line text area with subtle guide lines
+f282 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 S L3 c35 0 c30 #255 #255 #255 ~ > 6 #-24 #110 #46 ~ = c16 2 #24 #0 ~ > 1 #16 ~ < 1 - 4 #16 c35 3 c30 #255 #255 #255 #38 3 3 3
+
+;; f283: gf_password_dot(bg, dx, dy, filled) -> masked PIN/password dot (centered at 0,0, r=5)
+f283 iiii>i S L4 c149 1 2 #5 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 ~ = 3 #0 K 4 #65 #255 K 4 #230 #255
+
+;; f284: gf_otp_box(bg, dx, dy, active) -> sleek 48x56 glass OTP/PIN cell with active glow
+f284 iiii>i S L4 c143 1 2 #48 #56 S L5 c141 4 ~ = 5 #0 ~ = 3 #1 c35 0 c30 #56 #189 #248 c13 - #58 / 4 #6 #0 #58 0 S L6 c35 0 c30 #255 #255 #255 ~ > 4 #-24 ~ = 3 #1 #180 #115 #52 ~ > 4 #-24 ~ = 3 #1 c35 6 c30 #56 #189 #248 #205 6 6
+
+;; f285: gf_pagination_dots(bg, dx, dy, count_active) -> carousel dots; count=arg3/16, active=arg3%16
+f285 iiii>i S L4 / 3 #16 S L5 - 3 * 4 #16 S L6 #0 S L7 0 S W < 6 4 S L3 ~ = 6 5 c146 - 1 * 6 #18 - 2 #0 #14 #6 c149 - 1 * 6 #18 - 2 #0 #3 S L7 ~ > 3 #0 c35 7 c30 #255 #255 #255 ~ = 6 5 K 3 #235 #255 K 3 #95 #255 7 L6 + 6 #1 7
+
+;; f286: gf_status_tag(bg, dx, dy, w_kind) -> compact semantic glass tag (h=24); w=arg3/4, kind=arg3%4
+f286 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #24 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #56 #189 #248 ~ = 5 #1 c30 #52 #211 #153 ~ = 5 #2 c30 #251 #191 #36 c30 #251 #113 #133 c35 0 7 ~ > c144 1 2 4 #24 #-20 #185 #85

@@ -8,9 +8,9 @@ Instead of shipping a Dart VM/Skia engine or a JS runtime + native bridge, **Dit
 
 Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditnative render-all`):
 
-| Hello (`hello_app`) | Counter (`counter_app`) | Dashboard (`dashboard_app`) | Component Kit (`kit_app`) | Sheets & Data (`sheets_app`) |
-| :---: | :---: | :---: | :---: | :---: |
-| ![Hello DitNative](docs/hello.png) | ![Counter App](docs/counter.png) | ![Dashboard App](docs/dashboard.png) | ![Component Kit](docs/kit.png) | ![Sheets & Data](docs/sheets.png) |
+| Hello | Counter | Dashboard | Component Kit | Sheets & Data | Media & Auth |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| ![Hello DitNative](docs/hello.png) | ![Counter App](docs/counter.png) | ![Dashboard App](docs/dashboard.png) | ![Component Kit](docs/kit.png) | ![Sheets & Data](docs/sheets.png) | ![Media & Auth](docs/media.png) |
 
 | App | Binary Size | Output | Render Time (M-series) |
 | --- | :---: | :---: | :---: |
@@ -32,6 +32,7 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 - **`src/components.dt`**: ready-to-use SDF iOS glassmorphism UI kit — `gc_avatar`, `gc_checkbox`, `gc_radio`, `gc_chip`, `gc_spinner`, `gc_toast`, `gc_input` (with focus glow), `gc_segmented`, `gc_progress_ring`, and `gc_fab`.
 - **`src/gesture.dt` & `src/anim.dt`**: tap hit-testing, swipe direction detection, slider drag mapping, navigation stack (`push`/`pop`/`peek`), focus traversal, damped iOS spring/bounce curves, timeline progress, stagger, pulse, and skeleton shimmer.
 - **`src/overlays.dt`, `src/charts.dt` & `src/scroll.dt`**: backdrop scrim, iOS Bottom Sheet with grabber pill, alert modal dialog, tooltip, semantic status snackbar (`info`/`success`/`warning`/`danger`), skeleton shimmer bar, rounded vertical bar chart, sparkline dot, `- | +` stepper, rating orb, notification badge dot, grouped list row with chevron, virtualized scroll math, scrollbar thumb, and responsive grid breakpoints.
+- **`src/vector_digits.dt`, `src/forms.dt` & `src/media.dt`**: full SF-Rounded-style vector stroke digits `0–9` + `:` (powered by expanded **`f0..f1023`** support contributed directly to [`ditlang/Dit`](https://github.com/ditlang/Dit)), pill search bar with focus glow, dropdown select, multi-line textarea, password dots, OTP/PIN boxes, pagination dots, semantic status tags, glossy Play/Pause button, audio waveform bars, volume capsule, album art tile, and floating mini player.
 
 ## DitNative vs Flutter vs React Native
 
@@ -49,10 +50,10 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 
 ```sh
 ./ditnative list                          # List built-in apps and core modules
-./ditnative check                         # Type & effect check all 27 .dt files
-./ditnative test                          # Run 109/109 deterministic assertions (61 core + 14 glass/SDF + 21 kit + 13 extras)
+./ditnative check                         # Type & effect check all 32 .dt files
+./ditnative test                          # Run 121/121 deterministic assertions across 5 suites
 ./ditnative render hello build/hello.ppm  # Render 360×640 PPM P6 screen
-./ditnative render-all                    # Render all 5 example screens
+./ditnative render-all                    # Render all 6 example screens
 ./ditnative build counter build/counter   # Compile standalone native binary (~36 KB)
 ./ditnative bench                         # Print binary sizes and render timings
 ```
@@ -66,7 +67,9 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 - [x] Ready-to-use component kit (`src/components.dt`: avatar, checkbox, radio, chip, spinner, toast, input, segmented, progress ring, FAB)
 - [x] Gesture, navigation stack & animation modules (`src/gesture.dt`, `src/anim.dt`)
 - [x] Overlays, bottom sheets, snackbars, skeleton shimmer, bar charts, list rows & scroll/grid helpers (`src/overlays.dt`, `src/charts.dt`, `src/scroll.dt`)
-- [x] 109/109 deterministic unit assertions (`tests/core_test.dt` + `glass_test.dt` + `components_test.dt` + `extras_test.dt`)
+- [x] Expanded `ditlang/Dit` compiler from 256 to **1024 functions (`f0..f1023`)** (`1072801`)
+- [x] Full vector digits `0–9` + `:`, forms/auth kit & media player kit (`src/vector_digits.dt`, `src/forms.dt`, `src/media.dt`)
+- [x] 121/121 deterministic unit assertions across 5 suites
 - [ ] Retained widget tree diffing & dirty-rect partial redraws
 - [ ] Interactive terminal/window event loop (`kqueue` / native macOS window host)
 - [ ] ScrollView, TextInput, Modal, and Navigation Stack widgets
