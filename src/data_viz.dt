@@ -1,0 +1,25 @@
+;; DitNative / src/data_viz.dt
+;; Ready-to-use SDF anti-aliased iOS glassmorphism Data Visualization components
+;; Function IDs: f410..f415
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f410: dv_donut_ring(bg, dx, dy, r_pct) -> crisp donut KPI ring (thick=10); r=arg3/128, pct=arg3%128
+f410 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c147 1 2 4 #10 ~ = 6 #0 0 S L7 c13 K + 1 4 #100 * 4 #2 #0 #100 c35 0 ~ < 7 5 c38 c30 #56 #189 #248 c30 #167 #139 #250 K + 2 4 #1000 * 4 #2 c30 #255 #255 #255 K 6 ~ < 7 5 #225 #52 #255
+
+;; f411: dv_area_slice(bg, dx, dy, h_val) -> vertical area chart fill slice + glowing cyan crest
+;; h_val = total_h*128 + fill_h
+f411 iiii>i S L4 / 3 #128 S L5 - 3 * 4 #128 ~ < 2 #0 0 ~ > 2 4 0 S L6 - 4 5 ~ < 2 6 0 ~ < c12 - 2 6 #2 c35 0 c30 #56 #189 #248 #235 c35 0 c30 #56 #189 #248 c13 - #110 K - 2 6 #110 c11 5 #1 #0 #110
+
+;; f412: dv_gauge_arc(bg, dx, dy, r_pct) -> semicircular performance gauge (upper half only)
+f412 iiii>i ~ > 2 #4 0 S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c147 1 2 4 #8 ~ = 6 #0 0 S L7 c13 K + 1 4 #100 * 4 #2 #0 #100 c35 0 ~ < 7 5 c38 c30 #52 #211 #153 c30 #251 #191 #36 K 7 #1000 #100 c30 #255 #255 #255 K 6 ~ < 7 5 #230 #48 #255
+
+;; f413: dv_heat_cell(bg, dx, dy, level) -> GitHub-style rounded heatmap tile (22x22, level 0..4)
+f413 iiii>i S L4 c145 1 2 #22 #22 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #255 #255 #255 ~ = 3 #1 c30 #34 #211 #238 ~ = 3 #2 c30 #56 #189 #248 ~ = 3 #3 c30 #52 #211 #153 c30 #16 #185 #129 c35 0 5 K 4 ~ = 3 #0 #42 + #80 * 3 #38 #255
+
+;; f414: dv_meter_seg(bg, dx, dy, active_idx) -> sleek glowing meter block (16x10)
+f414 iiii>i S L4 c145 1 2 #16 #10 ~ = 4 #0 0 ~ = 3 #0 c35 0 c30 #255 #255 #255 K 4 #42 #255 c35 0 c38 c30 #56 #189 #248 c30 #52 #211 #153 K 3 #200 #1000 K 4 #225 #255
+
+;; f415: dv_legend_dot(bg, dx, dy, idx) -> color-coded legend orb (r=5, centered at 0,0)
+f415 iiii>i S L4 c149 1 2 #5 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #167 #139 #250 ~ = 3 #2 c30 #52 #211 #153 ~ = 3 #3 c30 #251 #191 #36 c30 #244 #114 #182 c35 0 5 K 4 #240 #255

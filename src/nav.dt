@@ -1,0 +1,21 @@
+;; DitNative / src/nav.dt
+;; Ready-to-use SDF anti-aliased iOS/desktop navigation chrome & keycaps
+;; Function IDs: f420..f424
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f420: gn_top_bar(bg, dx, dy, w_back) -> translucent nav bar (h=48) + optional '<' back pill
+f420 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 ~ < 1 #0 0 ~ > 1 4 0 ~ < 2 #0 0 ~ > 2 #48 0 S L6 c35 0 c30 #240 #246 #255 #38 S L6 ~ = 2 #47 c35 6 c30 #255 #255 #255 #75 6 ~ = 5 #0 6 S L7 c146 - 1 #14 - 2 #8 #32 #32 ~ = 7 #0 6 S L6 c35 6 c30 #255 #255 #255 K 7 #65 #255 ~ < 1 #20 6 ~ > 1 #38 6 ~ < 2 #14 6 ~ > 2 #34 6 c35 6 c30 #255 #255 #255 c11 c148 c162 - 1 #18 - 2 #14 #53252 #20490 #20 c148 c162 - 1 #18 - 2 #14 #20490 #53264 #20
+
+;; f421: gn_tab_pill(bg, dx, dy, w_active) -> scrollable top pill tab item (h=30)
+f421 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #30 ~ = 6 #0 0 ~ = 5 #0 c35 0 c30 #255 #255 #255 K 6 #45 #255 c35 0 c30 #255 #255 #255 K 6 #115 #255
+
+;; f422: gn_step_bar(bg, dx, dy, w_active) -> slim onboarding/wizard progress step pill (h=5)
+f422 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #5 ~ = 6 #0 0 c35 0 ~ = 5 #0 c30 #255 #255 #255 c30 #56 #189 #248 K 6 ~ = 5 #0 #68 #235 #255
+
+;; f423: gn_sidebar_item(bg, dx, dy, w_active) -> desktop/tablet glass sidebar nav row (h=38)
+f423 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c145 1 2 4 #38 ~ = 6 #0 0 ~ = 5 #0 0 c35 0 c30 #255 #255 #255 K 6 #62 #255
+
+;; f424: gn_kbd_key(bg, dx, dy, wh_packed) -> rounded translucent keyboard keycap with 3D bottom lip
+f424 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c145 1 2 4 5 ~ = 6 #0 0 S L7 c145 1 2 4 - 5 #3 ~ > 7 #0 c35 0 c30 #255 #255 #255 ~ > c143 1 2 4 - 5 #3 #-16 #165 #82 c35 0 c30 #12 #16 #32 K 6 #140 #255

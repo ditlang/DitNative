@@ -1,0 +1,13 @@
+;; DitNative / tests/v6_test.dt
+;; Deterministic pure-Dit assertions for a11y (f400..f404), data_viz (f410..f415), nav (f420..f424)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/a11y.dt
+u src/data_viz.dt
+u src/nav.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c400 #0 #0 S L0 + 0 c150 c400 #16777215 #255 S L0 + 0 c150 c401 #16777215 #0 #255 S L0 + 0 c150 c402 #0 c30 #248 #250 #252 S L0 + 0 c150 c402 #16777215 c30 #15 #23 #42 S L0 + 0 c150 c404 #24 #44 S L0 + 0 c150 c404 #60 #60 S L0 + 0 c150 c410 #0 #80 #80 + * #36 #128 #70 #0 S L0 + 0 c150 c412 #0 #0 #40 + * #40 #128 #60 #0 S L0 + 0 c150 c413 #0 #40 #40 #2 #0 S L0 + 0 c150 c415 #0 #20 #20 #0 #0 S L0 + 0 c150 c421 #0 #0 #0 + * #80 #2 #1 #0 S L0 + 0 c150 c422 #0 #0 #0 + * #80 #2 #1 #0 S L0 + 0 c150 c424 #0 #0 #0 + * #40 #4096 #28 #0 ~ = 0 #14 P"ok: 14/14 v6 (a11y, data_viz & nav) assertions passed\n" P"FAIL\n"

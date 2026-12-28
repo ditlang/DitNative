@@ -1,0 +1,21 @@
+;; DitNative / src/a11y.dt
+;; Accessibility (a11y) luminance, auto-contrast foreground, focus rings & hit-target helpers
+;; Function IDs: f400..f404
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f400: a11y_luma(rgb) -> perceived luminance 0..255 (BT.601 integer approximation)
+f400 i>i / + + * c31 0 #299 * c32 0 #587 * c33 0 #114 #1000
+
+;; f401: a11y_contrast_diff(c1, c2) -> luminance delta 0..255
+f401 ii>i c12 - c400 0 c400 1
+
+;; f402: a11y_auto_fg(bg) -> crisp dark (#0F172A) on light bg, crisp light (#F8FAFC) on dark bg
+f402 i>i ~ > c400 0 #140 c30 #15 #23 #42 c30 #248 #250 #252
+
+;; f403: a11y_focus_ring(bg, dx, dy, wh_packed) -> smooth AA keyboard/VoiceOver focus halo
+f403 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 ~ < 6 #0 0 c35 0 c30 #56 #189 #248 c13 - #185 / 6 #1 #0 #185
+
+;; f404: a11y_min_tap(size) -> enforces iOS minimum 44px touch target
+f404 i>i c11 0 #44

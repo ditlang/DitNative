@@ -47,6 +47,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/chat.dt` | `f370..f375` | `gch_msg_sent`, `gch_msg_recv`, `gch_typing_dots`, `gch_online_dot`, `gch_reaction_pill`, `gch_composer` |
 | `src/weather.dt` | `f380..f384` | `gw_sun`, `gw_cloud`, `gw_battery`, `gw_signal_bars`, `gw_temp_bar` |
 | `examples/social_app.dt` | `f390..f394`, `f0` | Chat bubbles, weather widget, status bar signal/battery, SF-style icons & composer (360×640 PPM P6) |
+| `src/a11y.dt` | `f400..f404` | `a11y_luma`, `a11y_contrast_diff`, `a11y_auto_fg`, `a11y_focus_ring`, `a11y_min_tap` |
+| `src/data_viz.dt` | `f410..f415` | `dv_donut_ring`, `dv_area_slice`, `dv_gauge_arc`, `dv_heat_cell`, `dv_meter_seg`, `dv_legend_dot` |
+| `src/nav.dt` | `f420..f424` | `gn_top_bar`, `gn_tab_pill`, `gn_step_bar`, `gn_sidebar_item`, `gn_kbd_key` |
+| `examples/analytics_app.dt` | `f430..f434`, `f0` | Donut chart, gauge, heatmap, area chart, legend, pill tabs, step bars & keycaps (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -57,6 +61,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v3_test.dt` | `f150`, `f0` | 12 deterministic vector digits, forms & media assertions (verifies `f260..f294`) |
 | `tests/v4_test.dt` | `f150`, `f0` | 13 deterministic vector alpha, calendar & commerce assertions (verifies `f310..f345`) |
 | `tests/v5_test.dt` | `f150`, `f0` | 12 deterministic icons, chat & weather assertions (verifies `f360..f384`) |
+| `tests/v6_test.dt` | `f150`, `f0` | 14 deterministic a11y, data_viz & nav assertions (verifies `f400..f424`) |
 
 ## Packing Convention (4-arg ABI)
 

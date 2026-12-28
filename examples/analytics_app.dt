@@ -1,0 +1,31 @@
+;; DitNative / examples/analytics_app.dt
+;; iOS Glassmorphism Analytics, Activity Heatmap, Area Chart & Nav Chrome showcase (360x640)
+;; Function IDs: f430..f434, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/a11y.dt
+u src/data_viz.dt
+u src/nav.dt
+
+;; f430: draw_stats_title(x, y) -> smooth SF-Rounded 'STATS' centered at y=46
+f430 ii>i S L2 - 0 #120 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #4 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c312 #83 5 3 #22 ~ = 4 #1 c171 #84 5 3 #22 ~ = 4 #2 c171 #65 5 3 #22 ~ = 4 #3 c171 #84 5 3 #22 c312 #83 5 3 #22
+
+;; f431: draw_heatmap(x, y, bg) -> GitHub-style 7x3 activity contribution grid inside glass card
+f431 iii>i S L3 c101 2 - 0 #20 - 1 #272 + * #320 #4096 #108 S L4 - 0 #48 S L5 - 1 #290 ~ < 4 #0 3 ~ > 4 #244 3 ~ < 5 #0 3 ~ > 5 #78 3 S L6 / 4 #36 S L7 / 5 #28 c413 3 - 4 * 6 #36 - 5 * 7 #28 c16 + * 7 #3 6 #5
+
+;; f432: draw_area_card(x, y, bg) -> translucent area chart + legend dots + keyboard shortcut pills
+f432 iii>i S L3 c101 2 - 0 #20 - 1 #396 + * #320 #4096 #116 S L4 - 0 #42 S L5 c13 + #42 K c18 * 4 #2 #24 #1000 #16 #74 ~ < 4 #0 3 ~ > 4 #276 3 c411 3 4 - 1 #414 + * #82 #128 5
+
+;; f433: draw_px(x, y) -> full 360x640 Analytics & Activity glassmorphism screen
+f433 ii>i S L2 c100 0 1 #1 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c421 2 - 0 #20 - 1 #88 + * #96 #2 #1 S L2 c421 2 - 0 #126 - 1 #88 + * #96 #2 #0 S L2 c421 2 - 0 #232 - 1 #88 + * #108 #2 #0 S L2 c101 2 - 0 #20 - 1 #132 + * #154 #4096 #124 S L2 c410 2 - 0 #97 - 1 #194 + * #42 #128 #74 S L2 c101 2 - 0 #186 - 1 #132 + * #154 #4096 #124 S L2 c412 2 - 0 #263 - 1 #218 + * #48 #128 #82 S L2 c431 0 1 2 S L2 c432 0 1 2 S L2 c415 2 - 0 #48 - 1 #536 #0 S L2 c415 2 - 0 #76 - 1 #536 #1 S L2 c415 2 - 0 #104 - 1 #536 #2 S L2 c424 2 - 0 #218 - 1 #522 + * #38 #4096 #28 S L2 c424 2 - 0 #262 - 1 #522 + * #38 #4096 #28 S L2 c424 2 - 0 #306 - 1 #522 + * #34 #4096 #28 S L2 c422 2 - 0 #20 - 1 #578 + * #98 #2 #1 S L2 c422 2 - 0 #130 - 1 #578 + * #98 #2 #1 S L2 c422 2 - 0 #240 - 1 #578 + * #100 #2 #0 S L2 c35 2 c30 #255 #255 #255 c430 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f434: render_screen(buf)
+f434 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c433 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c434 0
