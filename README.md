@@ -1,0 +1,67 @@
+# DitNative
+
+An ultra-compact, deterministic cross-platform UI framework written **purely in [Dit](https://github.com/ditlang/Dit)** — designed as a zero-runtime alternative to **Flutter** and **React Native**.
+
+Instead of shipping a Dart VM/Skia engine or a JS runtime + native bridge, **DitNative** compiles your UI tree, theme, layout engine, state store, and software rasterizer straight into a standalone native binary (**~36 KB**) with pure fixed-point integer math and zero external runtime dependencies.
+
+## Rendered Pure-Dit Mobile Screens (360×640)
+
+Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditnative render-all`):
+
+| Hello (`hello_app`) | Counter (`counter_app`) | Dashboard (`dashboard_app`) |
+| :---: | :---: | :---: |
+| ![Hello DitNative](docs/hello.png) | ![Counter App](docs/counter.png) | ![Dashboard App](docs/dashboard.png) |
+
+| App | Binary Size | Output | Render Time (M-series) |
+| --- | :---: | :---: | :---: |
+| `examples/hello_app.dt` | ~36 KB | 360×640 `PPM P6` | ~0.10 s |
+| `examples/counter_app.dt` | ~36 KB | 360×640 `PPM P6` | ~0.08 s |
+| `examples/dashboard_app.dt` | ~36 KB | 360×640 `PPM P6` | ~0.13 s |
+
+## Architecture
+
+- **`src/math.dt` & `src/easing.dt`**: deterministic fixed-point math (`0..1000` normalized time, integer `sin_wave`/`cos_wave`, zero floats) and easing curves.
+- **`src/color.dt` & `src/theme.dt`**: packed `0x00RRGGBB` color blending, additive glow, and semantic Dark/Light design tokens.
+- **`src/font.dt`**: built-in 5×5 bitmap font (`A–Z`, `0–9`, punctuation) with integer scaling and `text_width` measurement.
+- **`src/layout.dt`**: fixed-point box model, hit-testing (`hit_test`), centering, padding, equal/weighted flex layout, alignment, and safe-area insets.
+- **`src/canvas.dt`**: 2D primitives (`rect`, adaptive `rrect`, `circle`, `ring`, `soft_glow`, `pill`, `dot_grid`, `border_box`).
+- **`src/state.dt`**: heap-backed reactive state store (`state_get`, `state_set`, `state_inc`, `state_dec`, `state_toggle`, `state_dispatch`).
+- **`src/widgets.dt`**: reusable pure-Dit UI widgets (`w_card`, `w_button`, `w_progress`, `w_switch`, `w_badge`, `w_char`, `w_header`).
+
+## DitNative vs Flutter vs React Native
+
+| | Flutter | React Native | DitNative |
+| --- | --- | --- | --- |
+| Authoring language | Dart | JavaScript / TypeScript | Pure [Dit](https://github.com/ditlang/Dit) (`.dt`) |
+| Runtime | Dart VM + Skia/Impeller | Hermes/JS + native bridge | None — standalone native binary (**~36 KB**) |
+| Layout & paint math | Floating-point | Yoga (C++) + native views | Fixed-point integers (bit-exact) |
+| Type & effect checking | Dart analyzer | TypeScript (optional) | Built-in `dit check` (`@i`, `@n` effects) |
+| Current status | Production | Production | Early alpha (core UI engine + software renderer) |
+
+## Quickstart
+
+Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at `../Dit/dit`, or via `DIT=/path/to/dit`).
+
+```sh
+./ditnative list                          # List built-in apps and core modules
+./ditnative check                         # Type & effect check all 13 .dt files
+./ditnative test                          # Run 61/61 deterministic assertions
+./ditnative render hello build/hello.ppm  # Render 360×640 PPM P6 screen
+./ditnative render-all                    # Render all 3 example screens
+./ditnative build counter build/counter   # Compile standalone native binary (~36 KB)
+./ditnative bench                         # Print binary sizes and render timings
+```
+
+## Roadmap
+
+- [x] Core fixed-point math, easing, color, font, layout, canvas, theme, state, and widgets in pure Dit
+- [x] 3 example mobile screens (`hello`, `counter`, `dashboard`) rendering `PPM P6`
+- [x] 61/61 deterministic unit assertions (`tests/core_test.dt`)
+- [ ] Retained widget tree diffing & dirty-rect partial redraws
+- [ ] Interactive terminal/window event loop (`kqueue` / native macOS window host)
+- [ ] ScrollView, TextInput, Modal, and Navigation Stack widgets
+- [ ] `dit llvm --lib` C ABI bridges for iOS (Metal), Android (Vulkan/SurfaceView), and WebAssembly (Canvas)
+
+## License
+
+MIT — see [LICENSE](LICENSE).

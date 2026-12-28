@@ -1,0 +1,22 @@
+;; DitNative / src/easing.dt
+;; Normalized fixed-point easing curves (input & output: 0..1000)
+;; Function IDs: f20..f25
+u src/math.dt
+
+;; f20: linear(t) clamped 0..1000
+f20 i>i c13 0 #0 #1000
+
+;; f21: in_quad(t)
+f21 i>i S L1 c20 0 K 1 1 #1000
+
+;; f22: out_quad(t)
+f22 i>i S L1 - #1000 c20 0 - #1000 K 1 1 #1000
+
+;; f23: in_out_quad(t)
+f23 i>i S L1 c20 0 ~ < 1 #500 K * #2 1 1 #1000 S L2 - #1000 1 - #1000 K * #2 2 2 #1000
+
+;; f24: smoothstep(t)
+f24 i>i S L1 c20 0 K * 1 1 - #3000 * #2 1 #1000000
+
+;; f25: out_cubic(t)
+f25 i>i S L1 - #1000 c20 0 - #1000 K K 1 1 #1000 1 #1000

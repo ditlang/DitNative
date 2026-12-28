@@ -1,0 +1,31 @@
+;; DitNative / src/layout.dt
+;; Fixed-point box model, hit-testing, and flex layout math
+;; Function IDs: f50..f58
+u src/math.dt
+
+;; f50: box_hit(dx, dy, w, h) -> 1 if (0<=dx<w and 0<=dy<h), else 0
+f50 iiii>i ~ < 0 #0 #0 ~ < 1 #0 #0 ~ < 0 2 ~ < 1 3 #1 #0 #0
+
+;; f51: hit_test(px, py, packed_xy, packed_wh) -> packed_xy = x*4096+y, packed_wh = w*4096+h
+f51 iiii>i S L4 / 2 #4096 S L5 - 2 * 4 #4096 S L6 / 3 #4096 S L7 - 3 * 6 #4096 c50 - 0 4 - 1 5 6 7
+
+;; f52: center_in(item_size, container_size) -> centered offset
+f52 ii>i / - 1 0 #2
+
+;; f53: pad_inner(outer_size, pad) -> inner size after symmetric padding
+f53 ii>i c11 - 0 * 1 #2 #0
+
+;; f54: flex_item_size(total, count, gap) -> equal flex child size
+f54 iii>i ~ < 1 #1 #0 c11 / - 0 * - 1 #1 2 1 #0
+
+;; f55: flex_item_pos(start, index, item_size, gap) -> child start coordinate
+f55 iiii>i + 0 * 1 + 2 3
+
+;; f56: align_pos(start, container_size, item_size, mode) -> mode 0=start, 1=center, 2=end
+f56 iiii>i ~ = 3 #0 0 ~ = 3 #1 + 0 / - 1 2 #2 + 0 - 1 2
+
+;; f57: flex_grow(avail, weight, total_weight) -> weighted share of available space
+f57 iii>i ~ < 2 #1 #0 K 0 1 2
+
+;; f58: safe_top(height) -> standard top safe-area inset (44 for tall mobile >= 600, else 16)
+f58 i>i ~ < 0 #600 #16 #44

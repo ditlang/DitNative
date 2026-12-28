@@ -1,0 +1,21 @@
+;; DitNative / examples/hello_app.dt
+;; Mobile welcome screen (360x640) rendered in pure Dit -> PPM P6
+;; Function IDs: f110..f112, f0
+u src/math.dt
+u src/color.dt
+u src/font.dt
+u src/layout.dt
+u src/canvas.dt
+u src/theme.dt
+u src/widgets.dt
+
+;; f110: draw_title(x, y) -> "DITNATIVE" centered at y=184, scale=4 (9 chars)
+f110 ii>i S L2 - 0 #74 S L3 - 1 #184 ~ < 2 #0 #0 ~ > 3 #19 #0 S L4 / 2 #24 ~ > 4 #8 #0 S L5 - 2 * 4 #24 ~ > 5 #19 #0 S L6 ~ = 4 #0 #68 ~ = 4 #1 #73 ~ = 4 #2 #84 ~ = 4 #3 #78 ~ = 4 #4 #65 ~ = 4 #5 #84 ~ = 4 #6 #73 ~ = 4 #7 #86 #69 c96 5 3 6 #4
+
+;; f111: draw_px(x, y) -> packed 0x00RRGGBB for 360x640 mobile screen
+f111 ii>i S L2 c70 #0 S L3 c65 - 0 #180 - 1 #190 #180 S L2 c36 2 c74 #0 / 3 #5 S L4 c97 1 #64 #0 #1 S L2 ~ > 4 #-1 4 2 S L4 c90 - 0 #24 - 1 #120 #312 #260 S L2 ~ > 4 #-1 4 2 S L4 c95 - 0 #110 - 1 #232 + * #140 #4096 #28 c75 #0 S L2 ~ > 4 #-1 4 2 S L4 c93 - 0 #48 - 1 #296 + * #264 #4096 #14 #72 S L2 ~ > 4 #-1 4 2 S L4 c92 - 0 #48 - 1 #430 + * #264 #4096 #48 #0 S L2 ~ > 4 #-1 4 2 S L4 c90 - 0 #0 - 1 #584 #360 #56 S L2 ~ > 4 #-1 4 2 ~ = c110 0 1 #1 c76 #0 2
+
+;; f112: render_screen(buf) -> stream 360x640 PPM P6 to stdout
+f112 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c111 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c112 0

@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+DIT_BIN="${DIT:-}"
+if [ -z "$DIT_BIN" ]; then
+  if command -v dit >/dev/null 2>&1; then
+    DIT_BIN="$(command -v dit)"
+  elif [ -x "$ROOT/../Dit/dit" ]; then
+    DIT_BIN="$ROOT/../Dit/dit"
+  else
+    echo "error: dit compiler not found. Set DIT=/path/to/dit" >&2
+    exit 1
+  fi
+fi
+
+resolve_app() {
+  case "$1" in
+    hello) echo "examples/hello_app.dt" ;;
+    counter) echo "examples/counter_app.dt" ;;
+    dashboard) echo "examples/dashboard_app.dt" ;;
+    *) echo "$1" ;;
+  esac
+}
+
+CMD="${1:-help}"
+shift || true
+
+case "$CMD" in
+  list)
+    cat <<'EOF'
+DitNative Apps & Examples:
+  hello      examples/hello_app.dt      Mobile welcome screen (360x640, pure Dit)
+  counter    examples/counter_app.dt    Interactive state counter UI (360x640, pure Dit)
+  dashboard  examples/dashboard_app.dt  Multi-card dashboard with progress & toggles (360x640, pure Dit)
+
+Core Modules (src/):
+  math.dt, easing.dt, color.dt, font.dt, layout.dt, canvas.dt, theme.dt, state.dt, widgets.dt
+EOF
+    ;;
+  check)
+    for f in src/math.dt src/easing.dt src/color.dt src/font.dt src/layout.dt src/canvas.dt src/theme.dt src/state.dt src/widgets.dt examples/hello_app.dt examples/counter_app.dt examples/dashboard_app.dt tests/core_test.dt; do
+      echo "checking $f"
+      "$DIT_BIN" check "$f"
+    done
+    ;;
+  test)
+    "$DIT_BIN" run tests/core_test.dt
+    ;;
+  build)
+    SRC="$(resolve_app "${1:-hello}")"
+    OUT="${2:-build/ditnative_app}"
+    mkdir -p "$(dirname "$OUT")"
+    "$DIT_BIN" build "$SRC" "$OUT"
+    ls -lh "$OUT"
+    ;;
+  render)
+    APP="${1:-hello}"
+    OUT="${2:-build/${APP}.ppm}"
+    SRC="$(resolve_app "$APP")"
+    BIN="build/${APP}_bin"
+    mkdir -p build "$(dirname "$OUT")"
+    "$DIT_BIN" build "$SRC" "$BIN"
+    "$BIN" > "$OUT"
+    echo "rendered: $OUT"
+    ls -lh "$OUT"
+    ;;
+  render-all)
+    for app in hello counter dashboard; do
+      "$0" render "$app" "build/${app}.ppm"
+    done
+    ;;
+  bench)
+    mkdir -p build
+    for app in hello counter dashboard; do
+      SRC="$(resolve_app "$app")"
+      BIN="build/${app}_bin"
+      "$DIT_BIN" build "$SRC" "$BIN"
+      SIZE=$(wc -c < "$BIN" | tr -d ' ')
+      echo "[$app] binary=${SIZE} bytes"
+      /usr/bin/time -p "$BIN" > /dev/null
+    done
+    ;;
+  help|*)
+    cat <<'EOF'
+DitNative CLI (pure Dit cross-platform UI framework)
+
+Usage:
+  ./ditnative list                    List built-in apps and core modules
+  ./ditnative check                   Type & effect check all .dt modules, apps, and tests
+  ./ditnative test                    Run deterministic pure-Dit test suite
+  ./ditnative build <app> [out]       Compile app to standalone native binary
+  ./ditnative render <app> [out.ppm]  Render app screen to PPM P6 image
+  ./ditnative render-all              Render all built-in apps
+  ./ditnative bench                   Print binary sizes and render timings
+
+Env:
+  DIT=/path/to/dit   Override path to the Dit compiler binary
+EOF
+    ;;
+esac

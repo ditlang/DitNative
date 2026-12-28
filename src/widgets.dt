@@ -1,0 +1,33 @@
+;; DitNative / src/widgets.dt
+;; Pure-Dit declarative UI widgets returning packed 0x00RRGGBB or -1 (transparent)
+;; Function IDs: f90..f97
+u src/math.dt
+u src/color.dt
+u src/font.dt
+u src/layout.dt
+u src/canvas.dt
+u src/theme.dt
+
+;; f90: w_card(dx, dy, w, h) -> dark rounded card with crisp 2px border (returns rgb or -1)
+f90 iiii>i S L4 c63 0 1 2 3 ~ = 4 #0 #-1 ~ = 4 #1 c73 #0 c72 #0
+
+;; f91: w_card_mode(dx, dy, wh_packed, mode) -> wh_packed = w*4096 + h
+f91 iiii>i S L4 / 2 #4096 S L5 - 2 * 4 #4096 S L6 c63 0 1 4 5 ~ = 6 #0 #-1 ~ = 6 #1 c73 3 c72 3
+
+;; f92: w_button(dx, dy, wh_packed, mode) -> primary pill-ish rounded button (returns rgb or -1)
+f92 iiii>i S L4 / 2 #4096 S L5 - 2 * 4 #4096 ~ = c62 0 1 4 5 #0 #-1 c74 3
+
+;; f93: w_progress(dx, dy, wh_packed, pct_0_100) -> rounded progress track + filled bar
+f93 iiii>i S L4 / 2 #4096 S L5 - 2 * 4 #4096 ~ = c66 0 1 4 5 #0 #-1 S L6 K 4 c13 3 #0 #100 #100 ~ < 0 6 c75 #0 c73 #0
+
+;; f94: w_switch(dx, dy, wh_packed, is_on) -> interactive toggle switch with circular thumb
+f94 iiii>i S L4 / 2 #4096 S L5 - 2 * 4 #4096 ~ = c66 0 1 4 5 #0 #-1 S L6 / 5 #2 S L7 ~ = 3 #0 6 - 4 6 ~ = c61 - 0 7 - 1 6 - 6 #3 #1 c30 #255 #255 #255 ~ = 3 #0 c73 #0 c75 #0
+
+;; f95: w_badge(dx, dy, wh_packed, color) -> glowing pill badge
+f95 iiii>i S L4 / 2 #4096 S L5 - 2 * 4 #4096 ~ = c66 0 1 4 5 #0 #-1 3
+
+;; f96: w_char(dx, dy, ascii, scale) -> 1 if pixel hits scaled 5x5 glyph, else 0
+f96 iiii>i ~ < 0 #0 #0 ~ < 1 #0 #0 ~ < 3 #1 #0 c42 2 / 0 3 / 1 3
+
+;; f97: w_header(y, height, mode, border_px) -> app bar background with bottom hairline divider
+f97 iiii>i ~ < 0 #0 #-1 ~ > 0 - 1 #1 #-1 ~ > 0 - - 1 3 #1 c73 2 c71 2

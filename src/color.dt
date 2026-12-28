@@ -1,0 +1,31 @@
+;; DitNative / src/color.dt
+;; Packed 0x00RRGGBB color utilities & blending
+;; Function IDs: f30..f38
+u src/math.dt
+
+;; f30: rgb(r, g, b) -> 0x00RRGGBB
+f30 iii>i + + * c13 0 #0 #255 #65536 * c13 1 #0 #255 #256 c13 2 #0 #255
+
+;; f31: ch_r(c) -> 0..255
+f31 i>i / 0 #65536
+
+;; f32: ch_g(c) -> 0..255
+f32 i>i S L1 / 0 #256 - 1 * / 1 #256 #256
+
+;; f33: ch_b(c) -> 0..255
+f33 i>i - 0 * / 0 #256 #256
+
+;; f34: lerp_ch(a, b, alpha_0_255)
+f34 iii>i + 0 K - 1 0 2 #255
+
+;; f35: blend_rgb(dst, src, alpha_0_255)
+f35 iii>i S L3 c34 c31 0 c31 1 2 S L4 c34 c32 0 c32 1 2 S L5 c34 c33 0 c33 1 2 c30 3 4 5
+
+;; f36: add_rgb(dst, src, alpha_0_255) additive glow/bloom
+f36 iii>i S L3 c10 #255 + c31 0 K c31 1 2 #255 S L4 c10 #255 + c32 0 K c32 1 2 #255 S L5 c10 #255 + c33 0 K c33 1 2 #255 c30 3 4 5
+
+;; f37: scale_rgb(c, mul_0_255)
+f37 ii>i S L2 K c31 0 1 #255 S L3 K c32 0 1 #255 S L4 K c33 0 1 #255 c30 2 3 4
+
+;; f38: mix_rgb(a, b, t_0_1000)
+f38 iii>i c35 0 1 K c13 2 #0 #1000 #255 #1000

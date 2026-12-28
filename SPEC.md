@@ -1,0 +1,42 @@
+# DitNative Specification
+
+`DitNative` is a pure-[Dit](https://github.com/ditlang/Dit), deterministic, ultra-compact cross-platform UI framework — designed as a native, zero-runtime alternative to Flutter and React Native.
+
+## Rendering & Widget Contract
+
+Every widget function evaluates deterministically with pure fixed-point integer math (zero floating-point operations) and returns:
+
+- Packed `0x00RRGGBB` color when opaque at local pixel `(dx, dy)`
+- `-1` when transparent / outside widget bounds
+
+Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw `PPM P6` (`360×640` mobile default) via a single reusable heap scanline buffer (`H#1200`) and direct `s #1` syscalls.
+
+## Module Function ID Map
+
+| Module | ID Range | Purpose |
+|---|---|---|
+| `src/math.dt` | `f10..f19` | `min`, `max`, `abs`, `clamp`, `lerp`, `dist_sq`, `rem`, `inv_lerp`, `sin_wave`, `cos_wave` |
+| `src/easing.dt` | `f20..f25` | `linear`, `in_quad`, `out_quad`, `in_out_quad`, `smoothstep`, `out_cubic` |
+| `src/color.dt` | `f30..f38` | `rgb`, `ch_r`, `ch_g`, `ch_b`, `lerp_ch`, `blend_rgb`, `add_rgb`, `scale_rgb`, `mix_rgb` |
+| `src/font.dt` | `f40..f46` | 5×5 bitmap font (`A–Z`, `0–9`, `- + . : / ! % ( )`) + `glyph_px`, `text_width` |
+| `src/layout.dt` | `f50..f58` | `box_hit`, `hit_test`, `center_in`, `pad_inner`, `flex_item_size`, `flex_item_pos`, `align_pos`, `flex_grow`, `safe_top` |
+| `src/canvas.dt` | `f60..f68` | `rect_hit`, `circle_hit`, `rrect_hit`, `rrect_border`, `ring_hit`, `soft_glow`, `pill_hit`, `dot_grid`, `border_box` |
+| `src/theme.dt` | `f70..f77` | Semantic dark (`0`) / light (`1`) tokens: `bg`, `surface`, `card`, `border`, `primary`, `accent`, `text`, `muted` |
+| `src/state.dt` | `f80..f87` | Heap-backed reactive state store: `get`, `set`, `inc`, `dec`, `toggle`, `add_clamp`, `reset`, `dispatch` |
+| `src/widgets.dt` | `f90..f97` | `w_card`, `w_card_mode`, `w_button`, `w_progress`, `w_switch`, `w_badge`, `w_char`, `w_header` |
+| `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
+| `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
+| `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
+| `tests/core_test.dt` | `f150`, `f0` | 61 deterministic assertions |
+
+## Packing Convention (4-arg ABI)
+
+Because Dit v0.13 functions accept up to 4 arguments:
+- Coordinates/sizes are packed as `x * 4096 + y` and `w * 4096 + h` (supports screens up to `4095×4095`).
+- Unpack with `hi = v / 4096`, `lo = v - hi * 4096`.
+
+## Multi-Platform Target Path
+
+- **macOS ARM64 (current)**: native binary via `dit build` (~36 KB standalone, renders `PPM P6` directly).
+- **Linux / Windows / FreeBSD / Wasm (planned)**: portable LLVM IR via `dit llvm` + `clang -O3`.
+- **iOS / Android (planned)**: C ABI library via `dit llvm --lib` presenting the framebuffer to Metal / Vulkan / SurfaceView and forwarding touch/key events into `state_dispatch`.

@@ -1,0 +1,33 @@
+;; DitNative / src/canvas.dt
+;; Pure-Dit 2D vector-to-pixel primitives (rects, rounded cards, circles, rings, glow, borders)
+;; Function IDs: f60..f68
+u src/math.dt
+u src/layout.dt
+
+;; f60: rect_hit(dx, dy, w, h) -> 1 inside, 0 outside
+f60 iiii>i c50 0 1 2 3
+
+;; f61: circle_hit(dx, dy, r) -> 1 inside circle centered at (0,0)
+f61 iii>i ~ > c15 0 1 * 2 2 #0 #1
+
+;; f62: rrect_hit(dx, dy, w, h, corner_r packed with? No, 4 args max: fixed r = min(w,h)/5 clamped 4..14)
+;; Uses adaptive radius so cards & buttons scale proportionally
+f62 iiii>i ~ = c50 0 1 2 3 #0 #0 S L4 c13 / c10 2 3 #5 #4 #14 S L5 ~ < 0 4 - 4 0 ~ > 0 - 2 4 - 0 - 2 4 #0 S L6 ~ < 1 4 - 4 1 ~ > 1 - 3 4 - 1 - 3 4 #0 ~ > c15 5 6 * 4 4 #0 #1
+
+;; f63: rrect_border(dx, dy, w, h) -> 1 on 2px rounded border, 2 inside, 0 outside
+f63 iiii>i ~ = c62 0 1 2 3 #0 #0 ~ = c62 - 0 #2 - 1 #2 - 2 #4 - 3 #4 #1 #2 #1
+
+;; f64: ring_hit(dx, dy, r, thick) -> 1 on ring stroke
+f64 iiii>i S L4 c15 0 1 S L5 - 2 3 ~ > 4 * 2 2 #0 ~ < 4 * 5 5 #0 #1
+
+;; f65: soft_glow(dx, dy, radius) -> 0..255 quadratic radial falloff
+f65 iii>i S L3 c15 0 1 S L4 * 2 2 ~ > 3 4 #0 S L5 - #255 K 3 #255 4 c13 5 #0 #255
+
+;; f66: pill_hit(dx, dy, w, h) -> capsule/pill mask (full semicircular ends)
+f66 iiii>i ~ = c50 0 1 2 3 #0 #0 S L4 / 3 #2 S L5 ~ < 0 4 - 4 0 ~ > 0 - 2 4 - 0 - 2 4 #0 S L6 - 1 4 ~ > c15 5 6 * 4 4 #0 #1
+
+;; f67: dot_grid(x, y, step) -> 1 at grid intersections
+f67 iii>i ~ = c16 0 2 #0 ~ = c16 1 2 #0 #1 #0 #0
+
+;; f68: border_box(dx, dy, w, h) -> 1 on 1px outer frame, 0 otherwise
+f68 iiii>i ~ = c50 0 1 2 3 #0 #0 ~ = 0 #0 #1 ~ = 1 #0 #1 ~ = 0 - 2 #1 #1 ~ = 1 - 3 #1 #1 #0

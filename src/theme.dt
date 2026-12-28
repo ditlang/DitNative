@@ -1,0 +1,28 @@
+;; DitNative / src/theme.dt
+;; Semantic design tokens for Dark (mode=0) and Light (mode=1) themes
+;; Function IDs: f70..f77
+u src/color.dt
+
+;; f70: th_bg(mode) -> canvas background
+f70 i>i ~ = 0 #0 c30 #10 #14 #26 c30 #244 #246 #250
+
+;; f71: th_surface(mode) -> app bar / bottom bar surface
+f71 i>i ~ = 0 #0 c30 #17 #22 #38 c30 #255 #255 #255
+
+;; f72: th_card(mode) -> elevated card surface
+f72 i>i ~ = 0 #0 c30 #22 #29 #49 c30 #255 #255 #255
+
+;; f73: th_border(mode) -> subtle card/divider border
+f73 i>i ~ = 0 #0 c30 #42 #54 #82 c30 #218 #224 #236
+
+;; f74: th_primary(mode) -> primary brand accent (electric cyan / indigo)
+f74 i>i ~ = 0 #0 c30 #56 #189 #248 c30 #37 #99 #235
+
+;; f75: th_accent(mode) -> secondary accent (mint / emerald)
+f75 i>i ~ = 0 #0 c30 #52 #211 #153 c30 #16 #163 #74
+
+;; f76: th_text(mode) -> primary foreground text
+f76 i>i ~ = 0 #0 c30 #241 #245 #249 c30 #15 #23 #42
+
+;; f77: th_muted(mode) -> secondary foreground text
+f77 i>i ~ = 0 #0 c30 #148 #163 #184 c30 #100 #116 #139
