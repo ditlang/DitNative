@@ -1,0 +1,19 @@
+;; DitNative / src/layout_ext.dt
+;; Pure-Dit responsive grid layout, aspect ratio & gutter utilities
+;; Function IDs: f700..f704
+u src/math.dt
+
+;; f700: lx_grid_x(origin, col, item_w, gap) -> X coordinate for grid column
+f700 iiii>i + 0 * 1 + 2 3
+
+;; f701: lx_grid_y(origin, row, item_h, gap) -> Y coordinate for grid row
+f701 iiii>i + 0 * 1 + 2 3
+
+;; f702: lx_aspect_h(w, num, den) -> proportional height from aspect ratio
+f702 iii>i ~ < 2 #1 #0 K 0 1 2
+
+;; f703: lx_gutter(screen_w) -> responsive horizontal margin (16 phone, 24 tablet, 32 desktop)
+f703 i>i ~ < 0 #480 #16 ~ < 0 #900 #24 #32
+
+;; f704: lx_col_width(container_w, cols, gap) -> exact item width for cols columns
+f704 iii>i ~ < 1 #1 #0 c11 / - 0 * - 1 #1 2 1 #0

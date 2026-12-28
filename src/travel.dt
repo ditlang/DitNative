@@ -1,0 +1,21 @@
+;; DitNative / src/travel.dt
+;; Ready-to-use SDF anti-aliased Digital Boarding Pass, Flight Arc & Barcode widgets
+;; Function IDs: f680..f684
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f680: gtr_ticket_card(bg, dx, dy, wh_packed) -> frosted boarding pass with side perforation notches
+f680 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 S L3 * / 5 #3 #2 ~ < c142 1 - 2 3 #12 #0 0 ~ < c142 - 1 4 - 2 3 #12 #0 0 c35 0 c30 #244 #248 #255 ~ > 6 #-26 #162 #70
+
+;; f681: gtr_perf_line(bg, dx, dy, w) -> dashed ticket tear perforation line (y=0)
+f681 iiii>i ~ ! 2 #0 0 ~ < 1 #0 0 ~ > 1 3 0 ~ > c16 1 #10 #4 0 c35 0 c30 #255 #255 #255 #110
+
+;; f682: gtr_barcode(bg, dx, dy, wh_packed) -> crisp deterministic barcode strip
+f682 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 ~ < 1 #0 0 ~ > 1 4 0 ~ < 2 #0 0 ~ > 2 5 0 S L6 c16 + * / 1 #3 #7 #13 #5 ~ > 6 #2 0 c35 0 c30 #255 #255 #255 #225
+
+;; f683: gtr_flight_arc(bg, dx, dy, r_pct) -> curved flight progress arc (upper semicircle)
+f683 iiii>i ~ > 2 #4 0 S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c147 1 2 4 #3 ~ = 6 #0 0 S L7 c13 K + 1 4 #100 * 4 #2 #0 #100 c35 0 ~ < 7 5 c30 #56 #189 #248 c30 #255 #255 #255 K 6 ~ < 7 5 #235 #58 #255
+
+;; f684: gtr_gate_badge(bg, dx, dy, w_kind) -> flight status badge (h=22); 0=on time, 1=boarding, 2=delayed
+f684 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #22 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #52 #211 #153 ~ = 5 #1 c30 #56 #189 #248 c30 #251 #191 #36 c35 0 7 K 6 #195 #255

@@ -75,6 +75,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/game.dt` | `f650..f654` | `gg_health_bar`, `gg_heart_life`, `gg_dpad`, `gg_coin_orb`, `gg_xp_ring` |
 | `src/charts_pro.dt` | `f660..f664` | `gcp_candle`, `gcp_scatter_dot`, `gcp_radar_web`, `gcp_ref_line`, `gcp_bullet_bar` |
 | `examples/arcade_app.dt` | `f670..f674`, `f0` | Game HUD, HP bar, hearts, D-Pad, XP ring, candlesticks & radar web (360×640 PPM P6) |
+| `src/travel.dt` | `f680..f684` | `gtr_ticket_card`, `gtr_perf_line`, `gtr_barcode`, `gtr_flight_arc`, `gtr_gate_badge` |
+| `src/crypto.dt` | `f690..f694` | `gcr_coin_badge`, `gcr_delta_pill`, `gcr_order_bar`, `gcr_portfolio_card`, `gcr_spark_tick` |
+| `src/layout_ext.dt` | `f700..f704` | `lx_grid_x`, `lx_grid_y`, `lx_aspect_h`, `lx_gutter`, `lx_col_width` |
+| `examples/travel_app.dt` | `f710..f714`, `f0` | Boarding pass, flight arc, barcode, crypto badges, order bars & deltas (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -92,6 +96,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v10_test.dt` | `f150`, `f0` | 12 deterministic camera, editor & gallery assertions (verifies `f560..f584`) |
 | `tests/v11_test.dt` | `f150`, `f0` | 12 deterministic smarthome, security & onboarding assertions (verifies `f600..f624`) |
 | `tests/v12_test.dt` | `f150`, `f0` | 12 deterministic dirty, game & charts_pro assertions (verifies `f640..f664`) |
+| `tests/v13_test.dt` | `f150`, `f0` | 12 deterministic travel, crypto & layout_ext assertions (verifies `f680..f704`) |
 
 ## Packing Convention (4-arg ABI)
 

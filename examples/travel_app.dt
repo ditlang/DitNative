@@ -1,0 +1,31 @@
+;; DitNative / examples/travel_app.dt
+;; iOS Glassmorphism Travel Boarding Pass & Crypto Portfolio showcase (360x640, pure Dit)
+;; Function IDs: f710..f714, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/text_layout.dt
+u src/travel.dt
+u src/crypto.dt
+
+;; f710: draw_travel_title(x, y) -> smooth SF-Rounded 'TRAVEL' centered via tl_center_x
+f710 ii>i S L2 - 0 c543 #360 #6 #10 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #5 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c540 #84 5 3 #22 ~ = 4 #1 c540 #82 5 3 #22 ~ = 4 #2 c540 #65 5 3 #22 ~ = 4 #3 c540 #86 5 3 #22 ~ = 4 #4 c540 #69 5 3 #22 c540 #76 5 3 #22
+
+;; f711: draw_ticket(x, y, bg) -> frosted boarding pass + notches + flight arc + tear line + barcode
+f711 iii>i S L3 c680 2 - 0 #20 - 1 #86 + * #320 #4096 #228 S L3 c684 3 - 0 #44 - 1 #108 + * #76 #4 #0 S L3 c684 3 - 0 #232 - 1 #108 + * #84 #4 #1 S L3 c683 3 - 0 #180 - 1 #212 + * #74 #128 #68 S L3 c681 3 - 0 #38 - 1 #238 #284 c682 3 - 0 #48 - 1 #256 + * #264 #4096 #40
+
+;; f712: draw_crypto(x, y, bg) -> frosted crypto portfolio card + 4 coin badges + order bars + deltas
+f712 iii>i S L3 c693 2 - 0 #20 - 1 #334 + * #320 #4096 #256 S L3 c690 3 - 0 #52 - 1 #370 #0 S L3 c692 3 - 0 #84 - 1 #361 + * #154 #2 #1 S L3 c691 3 - 0 #254 - 1 #358 + * #66 #2 #1 S L3 c690 3 - 0 #52 - 1 #430 #1 S L3 c692 3 - 0 #84 - 1 #421 + * #112 #2 #0 S L3 c691 3 - 0 #254 - 1 #418 + * #66 #2 #0 S L3 c690 3 - 0 #52 - 1 #490 #2 S L3 c692 3 - 0 #84 - 1 #481 + * #142 #2 #1 S L3 c691 3 - 0 #254 - 1 #478 + * #66 #2 #1 S L3 c690 3 - 0 #52 - 1 #550 #3 S L3 c692 3 - 0 #84 - 1 #541 + * #162 #2 #1 c691 3 - 0 #254 - 1 #538 + * #66 #2 #1
+
+;; f713: draw_px(x, y) -> full 360x640 Travel Boarding Pass & Crypto Portfolio screen
+f713 ii>i S L2 c100 0 1 #0 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c711 0 1 2 S L2 c712 0 1 2 S L2 c35 2 c30 #255 #255 #255 c710 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f714: render_screen(buf)
+f714 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c713 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c714 0

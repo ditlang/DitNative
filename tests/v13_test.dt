@@ -1,0 +1,13 @@
+;; DitNative / tests/v13_test.dt
+;; Deterministic pure-Dit assertions for travel (f680..f684), crypto (f690..f694), layout_ext (f700..f704)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/travel.dt
+u src/crypto.dt
+u src/layout_ext.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c700 #16 #2 #100 #12 #240 S L0 + 0 c150 c701 #20 #1 #50 #10 #80 S L0 + 0 c150 c702 #320 #9 #16 #180 S L0 + 0 c150 c703 #360 #16 S L0 + 0 c150 c703 #768 #24 S L0 + 0 c150 c703 #1280 #32 S L0 + 0 c150 c704 #320 #2 #16 #152 S L0 + 0 c150 c681 #0 #20 #5 #100 #0 S L0 + 0 c150 c682 #0 #0 #50 + * #100 #4096 #20 #0 S L0 + 0 c150 c684 #0 #0 #0 + * #70 #4 #0 #0 S L0 + 0 c150 c690 #0 #40 #40 #0 #0 S L0 + 0 c150 c691 #0 #0 #0 + * #60 #2 #1 #0 ~ = 0 #12 P"ok: 12/12 v13 (travel, crypto & layout_ext) assertions passed\n" P"FAIL\n"
