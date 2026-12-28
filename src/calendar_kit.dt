@@ -1,0 +1,35 @@
+;; DitNative / src/calendar_kit.dt
+;; 10 ready-to-use SDF scheduling, agenda & calendar UI components (f980..f989)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f980: cal_day_pill(bg, dx, dy, kind) -> 32x32 day tile (0=normal, 1=today, 2=selected)
+f980 iiii>i S L4 c145 1 2 #32 #32 ~ = 4 #0 0 S L5 ~ = 3 #2 c30 #56 #189 #248 ~ = 3 #1 c30 #167 #139 #250 c30 #255 #255 #255 c35 0 5 K 4 ~ = 3 #0 #48 #230 #255
+
+;; f981: cal_event_bar(bg, dx, dy, w_kind) -> color-coded horizontal event strip (h=18), w*4+kind
+f981 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #18 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #56 #189 #248 ~ = 5 #1 c30 #52 #211 #153 ~ = 5 #2 c30 #251 #191 #36 c30 #244 #114 #182 c35 0 7 K 6 #215 #255
+
+;; f982: cal_time_slot(bg, dx, dy, w) -> frosted agenda row container (h=40)
+f982 iiii>i S L4 c145 1 2 3 #40 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #44 #255
+
+;; f983: cal_week_hdr(bg, dx, dy, w) -> slim weekday header pill (h=22)
+f983 iiii>i S L4 c146 1 2 3 #22 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #64 #255
+
+;; f984: cal_badge_dot(bg, dx, dy, kind) -> small category dot (r=5)
+f984 iiii>i S L4 c149 1 2 #5 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #52 #211 #153 ~ = 3 #2 c30 #251 #191 #36 c30 #251 #113 #133 c35 0 5 K 4 #240 #255
+
+;; f985: cal_range_bar(bg, dx, dy, w) -> translucent multi-day range strip (h=24)
+f985 iiii>i S L4 c146 1 2 3 #24 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #95 #255
+
+;; f986: cal_mini_card(bg, dx, dy, wh_packed) -> rounded mini date card + top accent strip
+f986 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 c35 0 ~ < 2 #14 c30 #251 #113 #133 c30 #255 #255 #255 K 7 ~ < 2 #14 #230 #52 #255
+
+;; f987: cal_deadline_bar(bg, dx, dy, w_pct) -> urgency progress bar (h=6), w*128+pct
+f987 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #6 ~ = 6 #0 0 S L7 K 4 5 #100 c35 0 ~ < 1 7 ~ > 5 #75 c30 #251 #113 #133 c30 #251 #191 #36 c30 #255 #255 #255 K 6 ~ < 1 7 #235 #46 #255
+
+;; f988: cal_busy_cell(bg, dx, dy, lvl) -> 16x16 schedule density cell (0..3)
+f988 iiii>i S L4 c145 1 2 #16 #16 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #255 #255 #255 ~ = 3 #1 c30 #52 #211 #153 ~ = 3 #2 c30 #251 #191 #36 c30 #251 #113 #133 c35 0 5 K 4 ~ = 3 #0 #42 #225 #255
+
+;; f989: cal_fab_add(bg, dx, dy, r) -> cyan floating add-event orb
+f989 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #245 #255

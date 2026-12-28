@@ -127,6 +127,13 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v16_logic_test.dt` | `f150`, `f0` | 33 deterministic assertions (`math_ext`, `color_ext`, `shapes_ext`, `layout_kit`) |
 | `tests/v16_ui_test.dt` | `f150`, `f0` | 26 deterministic assertions (60 UI components across 6 kit modules) |
 | `tests/v17_test.dt` | `f150`, `f0` | 29 deterministic assertions (`anim_kit`, `grid_kit`, `chart_kit`, `profile_kit`, `system_kit`) |
+| `src/audio_kit.dt` | `f970..f979` | 10 SDF audio, podcast & voice-note UI components |
+| `src/calendar_kit.dt` | `f980..f989` | 10 SDF scheduling, agenda & calendar UI components |
+| `src/commerce_kit.dt` | `f990..f999` | 10 SDF e-commerce, pricing & checkout UI components |
+| `src/map_kit.dt` | `f1000..f1009` | 10 SDF map, transit & location UI components |
+| `src/status_kit.dt` | `f1010..f1019` | 10 SDF system status, telemetry & health UI components |
+| `examples/hub_app.dt` | `f1020..f1024`, `f0` | Audio, calendar, commerce, map & status hub (360×640 PPM P6, uses `f0..f2047`) |
+| `tests/v18_test.dt` | `f150`, `f0` | 53 deterministic assertions (`audio_kit`, `calendar_kit`, `commerce_kit`, `map_kit`, `status_kit`) |
 
 ## Packing Convention (4-arg ABI)
 

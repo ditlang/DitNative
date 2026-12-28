@@ -1,0 +1,35 @@
+;; DitNative / src/commerce_kit.dt
+;; 10 ready-to-use SDF e-commerce, pricing & checkout UI components (f990..f999)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f990: com_price_pill(bg, dx, dy, w) -> emerald price tag pill (h=24)
+f990 iiii>i S L4 c146 1 2 3 #24 ~ = 4 #0 0 c35 0 c30 #52 #211 #153 K 4 #225 #255
+
+;; f991: com_discount_pill(bg, dx, dy, w) -> coral sale badge pill (h=20)
+f991 iiii>i S L4 c146 1 2 3 #20 ~ = 4 #0 0 c35 0 c30 #251 #113 #133 K 4 #235 #255
+
+;; f992: com_stock_bar(bg, dx, dy, w_pct) -> stock level meter (h=6), w*128+pct
+f992 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #6 ~ = 6 #0 0 S L7 K 4 5 #100 c35 0 ~ < 1 7 ~ < 5 #25 c30 #251 #113 #133 c30 #52 #211 #153 c30 #255 #255 #255 K 6 ~ < 1 7 #235 #46 #255
+
+;; f993: com_rating_dot(bg, dx, dy, filled) -> gold star rating orb (r=7)
+f993 iiii>i S L4 c149 1 2 #7 ~ = 4 #0 0 c35 0 ~ = 3 #1 c30 #251 #191 #36 c30 #255 #255 #255 K 4 ~ = 3 #1 #240 #62 #255
+
+;; f994: com_cart_orb(bg, dx, dy, r) -> violet floating cart button
+f994 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #139 #92 #246 K 4 #240 #255
+
+;; f995: com_card_chip(bg, dx, dy, w) -> rounded gold EMV card chip (h=20)
+f995 iiii>i S L4 c145 1 2 3 #20 ~ = 4 #0 0 c35 0 c30 #251 #191 #36 K 4 #235 #255
+
+;; f996: com_qty_pill(bg, dx, dy, w) -> frosted quantity stepper pill (h=28)
+f996 iiii>i S L4 c146 1 2 3 #28 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #62 #255
+
+;; f997: com_promo_strip(bg, dx, dy, w) -> cyan tinted promo banner strip (h=26)
+f997 iiii>i S L4 c146 1 2 3 #26 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #85 #255
+
+;; f998: com_ship_bar(bg, dx, dy, w_pct) -> free-shipping progress track (h=8), w*128+pct
+f998 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #8 ~ = 6 #0 0 S L7 K 4 5 #100 c35 0 ~ < 1 7 c30 #56 #189 #248 c30 #255 #255 #255 K 6 ~ < 1 7 #230 #48 #255
+
+;; f999: com_pay_btn(bg, dx, dy, w) -> glossy gradient checkout CTA pill (h=36)
+f999 iiii>i S L4 c146 1 2 3 #36 ~ = 4 #0 0 S L5 c38 c30 #56 #189 #248 c30 #139 #92 #246 K 1 #1000 c11 3 #1 c35 0 5 K 4 #240 #255

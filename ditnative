@@ -38,6 +38,7 @@ resolve_app() {
     video) echo "examples/video_app.dt" ;;
     catalog) echo "examples/catalog_app.dt" ;;
     showcase) echo "examples/showcase_app.dt" ;;
+    hub) echo "examples/hub_app.dt" ;;
     *) echo "$1" ;;
   esac
 }
@@ -69,13 +70,14 @@ DitNative Apps & Examples:
   video      examples/video_app.dt      Video timeline, PiP, LIVE dot & finance receipt card (360x640, pure Dit)
   catalog    examples/catalog_app.dt    100-Component Catalog showcase (f800..f899, 360x640, pure Dit)
   showcase   examples/showcase_app.dt   Profile, charts & system quick-toggles (f910..f959, 360x640, pure Dit)
+  hub        examples/hub_app.dt        Audio, calendar, commerce, map & status hub (f970..f1024, 360x640, pure Dit)
 
 Core Modules (src/):
-  math.dt, easing.dt, color.dt, font.dt, layout.dt, canvas.dt, theme.dt, state.dt, widgets.dt, sdf.dt, vector_font.dt, glass.dt, components.dt, gesture.dt, anim.dt, overlays.dt, charts.dt, scroll.dt, vector_digits.dt, forms.dt, media.dt, vector_alpha.dt, calendar.dt, commerce.dt, icons.dt, chat.dt, weather.dt, a11y.dt, data_viz.dt, nav.dt, fitness.dt, kanban.dt, effects.dt, table.dt, settings.dt, dialogs.dt, maps.dt, notifications.dt, text_layout.dt, camera.dt, editor.dt, gallery.dt, smarthome.dt, security.dt, onboarding.dt, dirty.dt, game.dt, charts_pro.dt, travel.dt, crypto.dt, layout_ext.dt, ai_ui.dt, music_eq.dt, theme_ext.dt, video.dt, finance.dt, typography.dt, math_ext.dt, color_ext.dt, shapes_ext.dt, input_kit.dt, nav_kit.dt, feedback_kit.dt, media_kit.dt, data_kit.dt, social_kit.dt, layout_kit.dt, anim_kit.dt, grid_kit.dt, chart_kit.dt, profile_kit.dt, system_kit.dt
+  math.dt, easing.dt, color.dt, font.dt, layout.dt, canvas.dt, theme.dt, state.dt, widgets.dt, sdf.dt, vector_font.dt, glass.dt, components.dt, gesture.dt, anim.dt, overlays.dt, charts.dt, scroll.dt, vector_digits.dt, forms.dt, media.dt, vector_alpha.dt, calendar.dt, commerce.dt, icons.dt, chat.dt, weather.dt, a11y.dt, data_viz.dt, nav.dt, fitness.dt, kanban.dt, effects.dt, table.dt, settings.dt, dialogs.dt, maps.dt, notifications.dt, text_layout.dt, camera.dt, editor.dt, gallery.dt, smarthome.dt, security.dt, onboarding.dt, dirty.dt, game.dt, charts_pro.dt, travel.dt, crypto.dt, layout_ext.dt, ai_ui.dt, music_eq.dt, theme_ext.dt, video.dt, finance.dt, typography.dt, math_ext.dt, color_ext.dt, shapes_ext.dt, input_kit.dt, nav_kit.dt, feedback_kit.dt, media_kit.dt, data_kit.dt, social_kit.dt, layout_kit.dt, anim_kit.dt, grid_kit.dt, chart_kit.dt, profile_kit.dt, system_kit.dt, audio_kit.dt, calendar_kit.dt, commerce_kit.dt, map_kit.dt, status_kit.dt
 EOF
     ;;
   check)
-    for f in src/math.dt src/easing.dt src/color.dt src/font.dt src/layout.dt src/canvas.dt src/theme.dt src/state.dt src/widgets.dt src/sdf.dt src/vector_font.dt src/glass.dt src/components.dt src/gesture.dt src/anim.dt src/overlays.dt src/charts.dt src/scroll.dt src/vector_digits.dt src/forms.dt src/media.dt src/vector_alpha.dt src/calendar.dt src/commerce.dt src/icons.dt src/chat.dt src/weather.dt src/a11y.dt src/data_viz.dt src/nav.dt src/fitness.dt src/kanban.dt src/effects.dt src/table.dt src/settings.dt src/dialogs.dt src/maps.dt src/notifications.dt src/text_layout.dt src/camera.dt src/editor.dt src/gallery.dt src/smarthome.dt src/security.dt src/onboarding.dt src/dirty.dt src/game.dt src/charts_pro.dt src/travel.dt src/crypto.dt src/layout_ext.dt src/ai_ui.dt src/music_eq.dt src/theme_ext.dt src/video.dt src/finance.dt src/typography.dt src/math_ext.dt src/color_ext.dt src/shapes_ext.dt src/input_kit.dt src/nav_kit.dt src/feedback_kit.dt src/media_kit.dt src/data_kit.dt src/social_kit.dt src/layout_kit.dt src/anim_kit.dt src/grid_kit.dt src/chart_kit.dt src/profile_kit.dt src/system_kit.dt examples/hello_app.dt examples/counter_app.dt examples/dashboard_app.dt examples/kit_app.dt examples/sheets_app.dt examples/media_app.dt examples/wallet_app.dt examples/social_app.dt examples/analytics_app.dt examples/fitness_app.dt examples/settings_app.dt examples/maps_app.dt examples/studio_app.dt examples/home_app.dt examples/arcade_app.dt examples/travel_app.dt examples/ai_app.dt examples/video_app.dt examples/catalog_app.dt examples/showcase_app.dt tests/core_test.dt tests/glass_test.dt tests/components_test.dt tests/extras_test.dt tests/v3_test.dt tests/v4_test.dt tests/v5_test.dt tests/v6_test.dt tests/v7_test.dt tests/v8_test.dt tests/v9_test.dt tests/v10_test.dt tests/v11_test.dt tests/v12_test.dt tests/v13_test.dt tests/v14_test.dt tests/v15_test.dt tests/v16_logic_test.dt tests/v16_ui_test.dt tests/v17_test.dt; do
+    for f in src/math.dt src/easing.dt src/color.dt src/font.dt src/layout.dt src/canvas.dt src/theme.dt src/state.dt src/widgets.dt src/sdf.dt src/vector_font.dt src/glass.dt src/components.dt src/gesture.dt src/anim.dt src/overlays.dt src/charts.dt src/scroll.dt src/vector_digits.dt src/forms.dt src/media.dt src/vector_alpha.dt src/calendar.dt src/commerce.dt src/icons.dt src/chat.dt src/weather.dt src/a11y.dt src/data_viz.dt src/nav.dt src/fitness.dt src/kanban.dt src/effects.dt src/table.dt src/settings.dt src/dialogs.dt src/maps.dt src/notifications.dt src/text_layout.dt src/camera.dt src/editor.dt src/gallery.dt src/smarthome.dt src/security.dt src/onboarding.dt src/dirty.dt src/game.dt src/charts_pro.dt src/travel.dt src/crypto.dt src/layout_ext.dt src/ai_ui.dt src/music_eq.dt src/theme_ext.dt src/video.dt src/finance.dt src/typography.dt src/math_ext.dt src/color_ext.dt src/shapes_ext.dt src/input_kit.dt src/nav_kit.dt src/feedback_kit.dt src/media_kit.dt src/data_kit.dt src/social_kit.dt src/layout_kit.dt src/anim_kit.dt src/grid_kit.dt src/chart_kit.dt src/profile_kit.dt src/system_kit.dt src/audio_kit.dt src/calendar_kit.dt src/commerce_kit.dt src/map_kit.dt src/status_kit.dt examples/hello_app.dt examples/counter_app.dt examples/dashboard_app.dt examples/kit_app.dt examples/sheets_app.dt examples/media_app.dt examples/wallet_app.dt examples/social_app.dt examples/analytics_app.dt examples/fitness_app.dt examples/settings_app.dt examples/maps_app.dt examples/studio_app.dt examples/home_app.dt examples/arcade_app.dt examples/travel_app.dt examples/ai_app.dt examples/video_app.dt examples/catalog_app.dt examples/showcase_app.dt examples/hub_app.dt tests/core_test.dt tests/glass_test.dt tests/components_test.dt tests/extras_test.dt tests/v3_test.dt tests/v4_test.dt tests/v5_test.dt tests/v6_test.dt tests/v7_test.dt tests/v8_test.dt tests/v9_test.dt tests/v10_test.dt tests/v11_test.dt tests/v12_test.dt tests/v13_test.dt tests/v14_test.dt tests/v15_test.dt tests/v16_logic_test.dt tests/v16_ui_test.dt tests/v17_test.dt tests/v18_test.dt; do
       echo "checking $f"
       "$DIT_BIN" check "$f"
     done
@@ -101,6 +103,7 @@ EOF
     "$DIT_BIN" run tests/v16_logic_test.dt
     "$DIT_BIN" run tests/v16_ui_test.dt
     "$DIT_BIN" run tests/v17_test.dt
+    "$DIT_BIN" run tests/v18_test.dt
     ;;
   build)
     SRC="$(resolve_app "${1:-hello}")"
@@ -121,13 +124,13 @@ EOF
     ls -lh "$OUT"
     ;;
   render-all)
-    for app in hello counter dashboard kit sheets media wallet social analytics fitness settings maps studio home arcade travel ai video catalog showcase; do
+    for app in hello counter dashboard kit sheets media wallet social analytics fitness settings maps studio home arcade travel ai video catalog showcase hub; do
       "$0" render "$app" "build/${app}.ppm"
     done
     ;;
   bench)
     mkdir -p build
-    for app in hello counter dashboard kit sheets media wallet social analytics fitness settings maps studio home arcade travel ai video catalog showcase; do
+    for app in hello counter dashboard kit sheets media wallet social analytics fitness settings maps studio home arcade travel ai video catalog showcase hub; do
       SRC="$(resolve_app "$app")"
       BIN="build/${app}_bin"
       "$DIT_BIN" build "$SRC" "$BIN"

@@ -1,0 +1,35 @@
+;; DitNative / src/map_kit.dt
+;; 10 ready-to-use SDF map, transit & location UI components (f1000..f1009)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f1000: map_pin_orb(bg, dx, dy, r) -> glowing coral location pin head + white inner dot
+f1000 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c149 1 2 / 3 #3 S L6 c35 0 c30 #251 #113 #133 K 4 #240 #255 ~ = 5 #0 6 c35 6 c30 #255 #255 #255 K 5 #245 #255
+
+;; f1001: map_user_dot(bg, dx, dy, r) -> blue current-location dot with soft accuracy halo
+f1001 iiii>i S L4 c149 1 2 + 3 #8 S L5 c149 1 2 3 S L6 ~ > 4 #0 c35 0 c30 #56 #189 #248 K 4 #58 #255 0 ~ = 5 #0 6 c35 6 c30 #56 #189 #248 K 5 #245 #255
+
+;; f1002: map_route_seg(bg, dx, dy, w) -> slim cyan route segment bar (h=6)
+f1002 iiii>i S L4 c146 1 2 3 #6 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #230 #255
+
+;; f1003: map_zone_ring(bg, dx, dy, r) -> soft translucent geofence ring (thick=3)
+f1003 iiii>i S L4 c147 1 2 3 #3 ~ = 4 #0 0 c35 0 c30 #167 #139 #250 K 4 #140 #255
+
+;; f1004: map_eta_pill(bg, dx, dy, w) -> emerald ETA pill (h=22)
+f1004 iiii>i S L4 c146 1 2 3 #22 ~ = 4 #0 0 c35 0 c30 #52 #211 #153 K 4 #225 #255
+
+;; f1005: map_zoom_orb(bg, dx, dy, r) -> frosted circular map zoom button
+f1005 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #64 #255
+
+;; f1006: map_compass_orb(bg, dx, dy, r) -> compass dial ring + red north dot
+f1006 iiii>i S L4 c147 1 2 3 #2 S L5 c149 1 + 2 / 3 #2 #4 S L6 ~ > 4 #0 c35 0 c30 #255 #255 #255 K 4 #175 #255 0 ~ = 5 #0 6 c35 6 c30 #251 #113 #133 K 5 #245 #255
+
+;; f1007: map_traffic_bar(bg, dx, dy, w_lvl) -> traffic density bar (h=6), w*4+lvl(0..2)
+f1007 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #6 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #52 #211 #153 ~ = 5 #1 c30 #251 #191 #36 c30 #251 #113 #133 c35 0 7 K 6 #235 #255
+
+;; f1008: map_stop_node(bg, dx, dy, r) -> transit station node ring (thick=3)
+f1008 iiii>i S L4 c147 1 2 3 #3 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #235 #255
+
+;; f1009: map_legend_pill(bg, dx, dy, w) -> slim frosted map legend pill (h=18)
+f1009 iiii>i S L4 c146 1 2 3 #18 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #52 #255
