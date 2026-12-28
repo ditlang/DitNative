@@ -1,0 +1,22 @@
+;; DitNative / src/security.dt
+;; Ready-to-use SDF anti-aliased Auth, Biometrics, FaceID & Password Strength components
+;; Function IDs: f610..f614
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f610: gsec_faceid(bg, dx, dy, size) -> FaceID / QR scanner corner-bracket reticle (centered at 0,0)
+f610 iiii>i S L4 / 3 #2 S L5 c12 1 S L6 c12 2 ~ > 5 4 0 ~ > 6 4 0 S L7 ~ > 5 - 4 #12 #1 #0 S L3 ~ > 6 - 4 #12 #1 #0 ~ = 5 4 ~ = 3 #1 c35 0 c30 #56 #189 #248 #230 0 ~ = 6 4 ~ = 7 #1 c35 0 c30 #56 #189 #248 #230 0 0
+
+;; f611: gsec_shield(bg, dx, dy, kind) -> security shield badge (centered at 0,0)
+;; kind: 0=verified emerald, 1=warning amber, 2=blocked coral
+f611 iiii>i ~ < 1 #-20 0 ~ > 1 #20 0 ~ < 2 #-20 0 ~ > 2 #24 0 S L4 c145 + 1 #14 + 2 #14 #28 #24 S L5 c149 1 - 2 #6 #14 S L6 c11 4 5 ~ = 6 #0 0 S L7 ~ = 3 #0 c30 #52 #211 #153 ~ = 3 #1 c30 #251 #191 #36 c30 #255 #69 #58 c35 0 7 K 6 #225 #255
+
+;; f612: gsec_fingerprint(bg, dx, dy, r) -> concentric biometric fingerprint rings
+f612 iiii>i S L4 c147 1 2 3 #2 S L5 c147 1 2 - 3 #6 #2 S L6 c147 1 2 - 3 #12 #2 S L7 c11 c11 4 5 6 ~ = 7 #0 0 c35 0 c30 #56 #189 #248 K 7 #165 #255
+
+;; f613: gsec_strength(bg, dx, dy, level) -> 4-segment password strength meter (w=180, h=6)
+f613 iiii>i ~ < 1 #0 0 ~ > 1 #180 0 ~ < 2 #0 0 ~ > 2 #6 0 S L4 / 1 #46 S L5 - 1 * 4 #46 ~ > 5 #40 0 S L6 ~ = 3 #1 c30 #255 #69 #58 ~ = 3 #2 c30 #251 #191 #36 ~ = 3 #3 c30 #56 #189 #248 c30 #52 #211 #153 c35 0 ~ < 4 3 6 c30 #255 #255 #255 ~ < 4 3 #225 #45
+
+;; f614: gsec_key_dot(bg, dx, dy, active) -> glowing passkey indicator orb (r=6)
+f614 iiii>i S L4 c149 1 2 #6 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #52 #211 #153 K 4 ~ = 3 #0 #65 #235 #255

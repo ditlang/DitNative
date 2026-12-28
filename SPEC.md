@@ -67,6 +67,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/editor.dt` | `f570..f574` | `ged_window_dots`, `ged_tab_bar`, `ged_line_hl`, `ged_color_swatch`, `ged_hue_slider` |
 | `src/gallery.dt` | `f580..f584` | `ggl_photo_tile`, `ggl_select_check`, `ggl_video_badge`, `ggl_scrubber_dot`, `ggl_aspect_card` |
 | `examples/studio_app.dt` | `f590..f594`, `f0` | Pro Camera viewfinder, hue slider, swatches, gallery tiles & shutter button (360×640 PPM P6) |
+| `src/smarthome.dt` | `f600..f604` | `gsh_tile`, `gsh_thermostat`, `gsh_bulb_orb`, `gsh_power_icon`, `gsh_dimmer_bar` |
+| `src/security.dt` | `f610..f614` | `gsec_faceid`, `gsec_shield`, `gsec_fingerprint`, `gsec_strength`, `gsec_key_dot` |
+| `src/onboarding.dt` | `f620..f624` | `gob_feature_icon`, `gob_hero_badge`, `gob_step_circle`, `gob_card_glow`, `gob_cta_pill` |
+| `examples/home_app.dt` | `f630..f634`, `f0` | Smart Home thermostat, dimmers, HomeKit tiles, FaceID, shield & CTA (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -82,6 +86,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v8_test.dt` | `f150`, `f0` | 12 deterministic table, settings & dialogs assertions (verifies `f480..f504`) |
 | `tests/v9_test.dt` | `f150`, `f0` | 12 deterministic maps, notifications & text_layout assertions (verifies `f520..f544`) |
 | `tests/v10_test.dt` | `f150`, `f0` | 12 deterministic camera, editor & gallery assertions (verifies `f560..f584`) |
+| `tests/v11_test.dt` | `f150`, `f0` | 12 deterministic smarthome, security & onboarding assertions (verifies `f600..f624`) |
 
 ## Packing Convention (4-arg ABI)
 

@@ -1,0 +1,22 @@
+;; DitNative / src/smarthome.dt
+;; Ready-to-use SDF anti-aliased Apple Home / Smart Home glass controls
+;; Function IDs: f600..f604
+u src/math.dt
+u src/color.dt
+u src/canvas.dt
+u src/sdf.dt
+
+;; f600: gsh_tile(bg, dx, dy, wh_on) -> HomeKit accessory card; w=arg3/256, h=((arg3%256)/2)*2, on=arg3%2
+f600 iiii>i S L4 / 3 #256 S L5 * / - 3 * 4 #256 #2 #2 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 S L3 - 3 * / 3 #2 #2 ~ = 3 #0 c35 0 c30 #240 #246 #255 ~ > 6 #-24 #115 #44 c35 0 c30 #255 #248 #230 ~ > 6 #-24 #225 #190
+
+;; f601: gsh_thermostat(bg, dx, dy, r_pct) -> smart thermostat dial ring (cool cyan -> warm coral)
+f601 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c147 1 2 4 #10 ~ = 6 #0 0 S L7 c13 K + 1 4 #100 * 4 #2 #0 #100 c35 0 ~ < 7 5 c38 c30 #56 #189 #248 c30 #255 #107 #87 K 7 #1000 #100 c30 #255 #255 #255 K 6 ~ < 7 5 #230 #48 #255
+
+;; f602: gsh_bulb_orb(bg, dx, dy, on) -> smart bulb indicator orb with radial light halo
+f602 iiii>i S L4 c65 1 2 #24 S L5 c149 1 2 #9 ~ = 3 #0 c35 0 c30 #148 #163 #184 K 5 #155 #255 c35 c35 0 c30 #251 #191 #36 / 4 #2 c30 #254 #240 #138 K 5 #245 #255
+
+;; f603: gsh_power_icon(bg, dx, dy, on) -> crisp rounded power symbol (centered at 0,0, r=8)
+f603 iiii>i ~ < 1 #-12 0 ~ > 1 #12 0 ~ < 2 #-12 0 ~ > 2 #12 0 S L4 c147 1 2 #8 #2 S L5 c148 c162 + 1 #12 + 2 #12 #49154 #49164 #18 S L6 c11 ~ > 2 #-6 4 #0 5 ~ = 6 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #52 #211 #153 K 6 #225 #255
+
+;; f604: gsh_dimmer_bar(bg, dx, dy, h_pct) -> vertical Control Center brightness capsule (w=44)
+f604 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 #44 4 ~ = 6 #0 0 S L7 - 4 K 4 5 #100 c35 0 ~ < 2 7 c30 #255 #255 #255 c30 #255 #252 #235 K 6 ~ < 2 7 #48 #230 #255

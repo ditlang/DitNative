@@ -1,0 +1,14 @@
+;; DitNative / tests/v11_test.dt
+;; Deterministic pure-Dit assertions for smarthome (f600..f604), security (f610..f614), onboarding (f620..f624)
+u src/math.dt
+u src/color.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/smarthome.dt
+u src/security.dt
+u src/onboarding.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c600 #0 #0 #0 + + * #100 #256 * #30 #2 #1 #0 S L0 + 0 c150 c601 #0 #80 #80 + * #40 #128 #70 #0 S L0 + 0 c150 c603 #0 #30 #30 #1 #0 S L0 + 0 c150 c604 #0 #0 #0 + * #100 #128 #50 #0 S L0 + 0 c150 c610 #0 #10 #10 #40 #0 S L0 + 0 c150 c611 #0 #40 #40 #0 #0 S L0 + 0 c150 c612 #0 #60 #60 #20 #0 S L0 + 0 c150 c613 #0 #42 #2 #3 #0 S L0 + 0 c150 c614 #0 #20 #20 #1 #0 S L0 + 0 c150 c620 #0 #0 #0 #0 #0 S L0 + 0 c150 c622 #0 #30 #30 #2 #0 S L0 + 0 c150 c624 #0 #0 #0 + * #200 #4096 #48 #0 ~ = 0 #12 P"ok: 12/12 v11 (smarthome, security & onboarding) assertions passed\n" P"FAIL\n"

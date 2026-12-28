@@ -9,10 +9,10 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 
 ## Commands
 - `./ditnative list` — list built-in apps and core modules
-- `./ditnative check` — type & effect check all 67 `.dt` files
-- `./ditnative test` — run 207 deterministic assertions across 12 test suites
-- `./ditnative render <hello|counter|dashboard|kit|sheets|media|wallet|social|analytics|fitness|settings|maps|studio> [out.ppm]` — render 360×640 `PPM P6` screen
-- `./ditnative render-all` — render all 13 example screens
+- `./ditnative check` — type & effect check all 72 `.dt` files
+- `./ditnative test` — run 219 deterministic assertions across 13 test suites
+- `./ditnative render <hello|counter|dashboard|kit|sheets|media|wallet|social|analytics|fitness|settings|maps|studio|home> [out.ppm]` — render 360×640 `PPM P6` screen
+- `./ditnative render-all` — render all 14 example screens
 - `./ditnative build <app> [out]` — compile standalone native binary (~36 KB)
 - `./ditnative bench` — print binary sizes and render timings
 
@@ -31,6 +31,7 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 - `src/table.dt` (`f480..f484`), `src/settings.dt` (`f490..f494`), `src/dialogs.dt` (`f500..f504`)
 - `src/maps.dt` (`f520..f524`), `src/notifications.dt` (`f530..f534`), `src/text_layout.dt` (`f540..f544`)
 - `src/camera.dt` (`f560..f564`), `src/editor.dt` (`f570..f574`), `src/gallery.dt` (`f580..f584`)
+- `src/smarthome.dt` (`f600..f604`), `src/security.dt` (`f610..f614`), `src/onboarding.dt` (`f620..f624`)
 
 ## Widget Contract
 - Pure functions returning packed `0x00RRGGBB` when opaque, `-1` when transparent.

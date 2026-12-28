@@ -1,0 +1,21 @@
+;; DitNative / src/onboarding.dt
+;; Ready-to-use SDF anti-aliased onboarding, step circles, hero badges & gradient CTAs
+;; Function IDs: f620..f624
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f620: gob_feature_icon(bg, dx, dy, kind) -> 40x40 rounded frosted feature icon tile
+f620 iiii>i S L4 c145 1 2 #40 #40 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #167 #139 #250 ~ = 3 #2 c30 #52 #211 #153 ~ = 3 #3 c30 #251 #191 #36 c30 #244 #114 #182 c35 0 c35 5 c30 #255 #255 #255 ~ > c143 1 2 #40 #40 #-24 #150 #0 K 4 #215 #255
+
+;; f621: gob_hero_badge(bg, dx, dy, w_kind) -> glowing announcement pill badge (h=22)
+f621 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #22 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #56 #189 #248 ~ = 5 #1 c30 #167 #139 #250 ~ = 5 #2 c30 #244 #114 #182 c30 #52 #211 #153 c35 0 7 K 6 #185 #255
+
+;; f622: gob_step_circle(bg, dx, dy, state) -> onboarding step dot (r=12); 0=pending, 1=active, 2=done
+f622 iiii>i S L4 c149 1 2 #12 ~ = 4 #0 0 ~ = 3 #0 c35 0 c30 #255 #255 #255 K 4 #52 #255 ~ = 3 #1 c35 0 c30 #56 #189 #248 K 4 #230 #255 c35 0 c30 #52 #211 #153 K 4 #230 #255
+
+;; f623: gob_card_glow(bg, dx, dy, wh_packed) -> backlit frosted onboarding hero card
+f623 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 c35 0 c30 #244 #248 #255 ~ > 6 #-26 #165 #62
+
+;; f624: gob_cta_pill(bg, dx, dy, wh_packed) -> vibrant cyan->violet->rose gradient CTA pill
+f624 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c144 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 S L3 c38 c38 c30 #56 #189 #248 c30 #139 #92 #246 K 1 #1000 c11 4 #1 c30 #244 #114 #182 K 2 #700 c11 5 #1 c35 0 c35 3 c30 #255 #255 #255 ~ > 6 #-24 #160 #32 K 7 #235 #255

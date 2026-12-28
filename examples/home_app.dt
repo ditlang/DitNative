@@ -1,0 +1,32 @@
+;; DitNative / examples/home_app.dt
+;; iOS Glassmorphism Smart Home, Thermostat, Dimmers, FaceID & Security showcase (360x640)
+;; Function IDs: f630..f634, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/text_layout.dt
+u src/smarthome.dt
+u src/security.dt
+u src/onboarding.dt
+
+;; f630: draw_home_title(x, y) -> smooth SF-Rounded 'HOME' centered via tl_center_x
+f630 ii>i S L2 - 0 c543 #360 #4 #10 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #3 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c540 #72 5 3 #22 ~ = 4 #1 c540 #79 5 3 #22 ~ = 4 #2 c540 #77 5 3 #22 c540 #69 5 3 #22
+
+;; f631: draw_climate(x, y, bg) -> thermostat dial card + 2 vertical brightness dimmer capsules
+f631 iii>i S L3 c101 2 - 0 #20 - 1 #86 + * #320 #4096 #140 S L3 c601 3 - 0 #106 - 1 #156 + * #46 #128 #72 S L3 c604 3 - 0 #204 - 1 #104 + * #104 #128 #78 c604 3 - 0 #266 - 1 #104 + * #104 #128 #48
+
+;; f632: draw_tiles(x, y, bg) -> 2x2 HomeKit accessory tiles + bulb orb + power icons + FaceID + shield
+f632 iii>i S L3 c600 2 - 0 #20 - 1 #242 + + * #154 #256 * #40 #2 #1 S L3 c602 3 - 0 #50 - 1 #282 #1 S L3 c600 3 - 0 #186 - 1 #242 + + * #154 #256 * #40 #2 #0 S L3 c603 3 - 0 #216 - 1 #282 #0 S L3 c600 3 - 0 #20 - 1 #334 + + * #154 #256 * #40 #2 #0 S L3 c603 3 - 0 #50 - 1 #374 #1 S L3 c600 3 - 0 #186 - 1 #334 + + * #154 #256 * #40 #2 #1 S L3 c602 3 - 0 #216 - 1 #374 #1 S L3 c610 3 - 0 #66 - 1 #468 #54 S L3 c611 3 - 0 #152 - 1 #464 #0 S L3 c613 3 - 0 #190 - 1 #465 #4 S L3 c622 3 - 0 #126 - 1 #514 #2 S L3 c622 3 - 0 #180 - 1 #514 #1 c622 3 - 0 #234 - 1 #514 #0
+
+;; f633: draw_px(x, y) -> full 360x640 Smart Home & Security screen
+f633 ii>i S L2 c100 0 1 #2 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c631 0 1 2 S L2 c632 0 1 2 S L2 c624 2 - 0 #28 - 1 #550 + * #304 #4096 #50 S L2 c35 2 c30 #255 #255 #255 c630 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f634: render_screen(buf)
+f634 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c633 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c634 0
