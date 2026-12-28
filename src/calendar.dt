@@ -1,0 +1,26 @@
+;; DitNative / src/calendar.dt
+;; Ready-to-use SDF anti-aliased iOS glassmorphism Calendar, Clock & Timeline components
+;; Function IDs: f330..f335
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f330: gcal_day_cell(bg, dx, dy, state) -> circular 36x36 calendar day cell (centered at 0,0)
+;; state: 0=normal frosted, 1=today ring, 2=selected glossy cyan-indigo, 3=muted outside month
+f330 iiii>i S L4 c149 1 2 #17 ~ = 4 #0 0 ~ = 3 #0 c35 0 c30 #255 #255 #255 K 4 #38 #255 ~ = 3 #1 c35 c35 0 c30 #255 #255 #255 K 4 #32 #255 c30 #56 #189 #248 K c147 1 2 #16 #2 #215 #255 ~ = 3 #2 c35 0 c38 c30 #56 #189 #248 c30 #129 #140 #248 K + 1 #17 #1000 #34 K 4 #225 #255 c35 0 c30 #255 #255 #255 K 4 #16 #255
+
+;; f331: gcal_event_dot(bg, dx, dy, kind) -> compact 6px indicator dot (centered at 0,0)
+;; kind: 0=cyan, 1=emerald, 2=rose, 3=amber
+f331 iiii>i S L4 c149 1 2 #3 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #52 #211 #153 ~ = 3 #2 c30 #244 #114 #182 c30 #251 #191 #36 c35 0 5 K 4 #240 #255
+
+;; f332: gcal_range_pill(bg, dx, dy, wh_packed) -> translucent date-range highlight bar
+f332 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c146 1 2 4 5 ~ = 6 #0 0 c35 0 c30 #56 #189 #248 K 6 #62 #255
+
+;; f333: gcal_clock_face(bg, dx, dy, r) -> analog iOS glass clock face with bevel rim & center pin
+f333 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c147 1 2 3 #2 S L6 c35 0 c30 #255 #255 #255 K 4 #52 #255 S L6 c35 6 c30 #255 #255 #255 K 5 #135 #255 c35 6 c30 #255 #255 #255 K c149 1 2 #3 #220 #255
+
+;; f334: gcal_clock_hand(bg, dx, dy, deg_len) -> crisp AA clock hand; deg=arg3/128, len=arg3%128
+f334 iiii>i S L4 / 3 #128 S L5 - 3 * 4 #128 ~ < 1 - #0 5 0 ~ > 1 5 0 ~ < 2 - #0 5 0 ~ > 2 5 0 S L6 K c18 4 5 #1000 S L7 K - #0 c19 4 5 #1000 c35 0 c30 #255 #255 #255 c148 c162 + 1 #64 + 2 #64 #262208 + * + #64 6 #4096 + #64 7 #20
+
+;; f335: gcal_timeline_node(bg, dx, dy, active) -> vertical timeline dot (r=7) + subtle line
+f335 iiii>i S L4 c149 1 2 #7 S L5 c147 1 2 #7 #2 ~ > 4 #0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #52 #211 #153 ~ = 3 #0 K 4 #68 #255 K 4 #235 #255 ~ < c12 1 #2 ~ > 2 #7 c35 0 c30 #255 #255 #255 #65 0 0

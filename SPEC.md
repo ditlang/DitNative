@@ -39,6 +39,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/forms.dt` | `f280..f286` | `gf_search_bar`, `gf_dropdown`, `gf_textarea`, `gf_password_dot`, `gf_otp_box`, `gf_pagination_dots`, `gf_status_tag` |
 | `src/media.dt` | `f290..f294` | `gm_play_btn`, `gm_wave_bar`, `gm_volume_pill`, `gm_album_art`, `gm_mini_player` |
 | `examples/media_app.dt` | `f300..f303`, `f0` | Media player, waveform, `9:41` vector clock, search bar, OTP & mini player (360×640 PPM P6) |
+| `src/vector_alpha.dt` | `f310..f312` | Remaining smooth SF-Rounded uppercase letters (`B,C,F,G,H,J,K,L,M,O,P,Q,R,S,U,W,X,Y,Z`) completing **A–Z** |
+| `src/calendar.dt` | `f330..f335` | `gcal_day_cell`, `gcal_event_dot`, `gcal_range_pill`, `gcal_clock_face`, `gcal_clock_hand`, `gcal_timeline_node` |
+| `src/commerce.dt` | `f340..f345` | `gcm_bank_card`, `gcm_price_pill`, `gcm_qty_badge`, `gcm_verified_badge`, `gcm_story_ring`, `gcm_qr_corner` |
+| `examples/wallet_app.dt` | `f350..f354`, `f0` | Apple-Card wallet, story rings, verified badge, calendar, analog clock & timeline (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -47,6 +51,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/components_test.dt` | `f150`, `f0` | 21 deterministic gesture, navigation stack & animation assertions |
 | `tests/extras_test.dt` | `f150`, `f0` | 13 deterministic scroll, overlay & chart assertions |
 | `tests/v3_test.dt` | `f150`, `f0` | 12 deterministic vector digits, forms & media assertions (verifies `f260..f294`) |
+| `tests/v4_test.dt` | `f150`, `f0` | 13 deterministic vector alpha, calendar & commerce assertions (verifies `f310..f345`) |
 
 ## Packing Convention (4-arg ABI)
 

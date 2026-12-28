@@ -24,6 +24,7 @@ resolve_app() {
     kit) echo "examples/kit_app.dt" ;;
     sheets) echo "examples/sheets_app.dt" ;;
     media) echo "examples/media_app.dt" ;;
+    wallet) echo "examples/wallet_app.dt" ;;
     *) echo "$1" ;;
   esac
 }
@@ -41,13 +42,14 @@ DitNative Apps & Examples:
   kit        examples/kit_app.dt        iOS Glassmorphism Component Kit showcase (360x640, pure Dit)
   sheets     examples/sheets_app.dt     Overlays, bar charts, list rows & Bottom Sheet (360x640, pure Dit)
   media      examples/media_app.dt      Media player, waveform, 9:41 digits, search & OTP (360x640, pure Dit)
+  wallet     examples/wallet_app.dt     Apple-Card wallet, story rings, calendar & analog clock (360x640, pure Dit)
 
 Core Modules (src/):
-  math.dt, easing.dt, color.dt, font.dt, layout.dt, canvas.dt, theme.dt, state.dt, widgets.dt, sdf.dt, vector_font.dt, glass.dt, components.dt, gesture.dt, anim.dt, overlays.dt, charts.dt, scroll.dt, vector_digits.dt, forms.dt, media.dt
+  math.dt, easing.dt, color.dt, font.dt, layout.dt, canvas.dt, theme.dt, state.dt, widgets.dt, sdf.dt, vector_font.dt, glass.dt, components.dt, gesture.dt, anim.dt, overlays.dt, charts.dt, scroll.dt, vector_digits.dt, forms.dt, media.dt, vector_alpha.dt, calendar.dt, commerce.dt
 EOF
     ;;
   check)
-    for f in src/math.dt src/easing.dt src/color.dt src/font.dt src/layout.dt src/canvas.dt src/theme.dt src/state.dt src/widgets.dt src/sdf.dt src/vector_font.dt src/glass.dt src/components.dt src/gesture.dt src/anim.dt src/overlays.dt src/charts.dt src/scroll.dt src/vector_digits.dt src/forms.dt src/media.dt examples/hello_app.dt examples/counter_app.dt examples/dashboard_app.dt examples/kit_app.dt examples/sheets_app.dt examples/media_app.dt tests/core_test.dt tests/glass_test.dt tests/components_test.dt tests/extras_test.dt tests/v3_test.dt; do
+    for f in src/math.dt src/easing.dt src/color.dt src/font.dt src/layout.dt src/canvas.dt src/theme.dt src/state.dt src/widgets.dt src/sdf.dt src/vector_font.dt src/glass.dt src/components.dt src/gesture.dt src/anim.dt src/overlays.dt src/charts.dt src/scroll.dt src/vector_digits.dt src/forms.dt src/media.dt src/vector_alpha.dt src/calendar.dt src/commerce.dt examples/hello_app.dt examples/counter_app.dt examples/dashboard_app.dt examples/kit_app.dt examples/sheets_app.dt examples/media_app.dt examples/wallet_app.dt tests/core_test.dt tests/glass_test.dt tests/components_test.dt tests/extras_test.dt tests/v3_test.dt tests/v4_test.dt; do
       echo "checking $f"
       "$DIT_BIN" check "$f"
     done
@@ -58,6 +60,7 @@ EOF
     "$DIT_BIN" run tests/components_test.dt
     "$DIT_BIN" run tests/extras_test.dt
     "$DIT_BIN" run tests/v3_test.dt
+    "$DIT_BIN" run tests/v4_test.dt
     ;;
   build)
     SRC="$(resolve_app "${1:-hello}")"
@@ -78,13 +81,13 @@ EOF
     ls -lh "$OUT"
     ;;
   render-all)
-    for app in hello counter dashboard kit sheets media; do
+    for app in hello counter dashboard kit sheets media wallet; do
       "$0" render "$app" "build/${app}.ppm"
     done
     ;;
   bench)
     mkdir -p build
-    for app in hello counter dashboard kit sheets media; do
+    for app in hello counter dashboard kit sheets media wallet; do
       SRC="$(resolve_app "$app")"
       BIN="build/${app}_bin"
       "$DIT_BIN" build "$SRC" "$BIN"

@@ -8,9 +8,9 @@ Instead of shipping a Dart VM/Skia engine or a JS runtime + native bridge, **Dit
 
 Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditnative render-all`):
 
-| Hello | Counter | Dashboard | Component Kit | Sheets & Data | Media & Auth |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| ![Hello DitNative](docs/hello.png) | ![Counter App](docs/counter.png) | ![Dashboard App](docs/dashboard.png) | ![Component Kit](docs/kit.png) | ![Sheets & Data](docs/sheets.png) | ![Media & Auth](docs/media.png) |
+| Hello | Counter | Dashboard | Kit | Sheets | Media | Wallet |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ![Hello](docs/hello.png) | ![Counter](docs/counter.png) | ![Dashboard](docs/dashboard.png) | ![Kit](docs/kit.png) | ![Sheets](docs/sheets.png) | ![Media](docs/media.png) | ![Wallet](docs/wallet.png) |
 
 | App | Binary Size | Output | Render Time (M-series) |
 | --- | :---: | :---: | :---: |
@@ -33,6 +33,7 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 - **`src/gesture.dt` & `src/anim.dt`**: tap hit-testing, swipe direction detection, slider drag mapping, navigation stack (`push`/`pop`/`peek`), focus traversal, damped iOS spring/bounce curves, timeline progress, stagger, pulse, and skeleton shimmer.
 - **`src/overlays.dt`, `src/charts.dt` & `src/scroll.dt`**: backdrop scrim, iOS Bottom Sheet with grabber pill, alert modal dialog, tooltip, semantic status snackbar (`info`/`success`/`warning`/`danger`), skeleton shimmer bar, rounded vertical bar chart, sparkline dot, `- | +` stepper, rating orb, notification badge dot, grouped list row with chevron, virtualized scroll math, scrollbar thumb, and responsive grid breakpoints.
 - **`src/vector_digits.dt`, `src/forms.dt` & `src/media.dt`**: full SF-Rounded-style vector stroke digits `0–9` + `:` (powered by expanded **`f0..f1023`** support contributed directly to [`ditlang/Dit`](https://github.com/ditlang/Dit)), pill search bar with focus glow, dropdown select, multi-line textarea, password dots, OTP/PIN boxes, pagination dots, semantic status tags, glossy Play/Pause button, audio waveform bars, volume capsule, album art tile, and floating mini player.
+- **`src/vector_alpha.dt`, `src/calendar.dt` & `src/commerce.dt`**: completes the full **A–Z** smooth SF-Rounded vector font, plus calendar day cells (`normal`/`today`/`selected`/`muted`), event dots, date-range pill, analog glass clock face & hands, vertical timeline nodes, iridescent Apple-Card-style bank card (with EMV chip & contactless arcs), pricing pill, cart badge, verified badge, gradient story rings, and QR finder pattern.
 
 ## DitNative vs Flutter vs React Native
 
@@ -50,10 +51,10 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 
 ```sh
 ./ditnative list                          # List built-in apps and core modules
-./ditnative check                         # Type & effect check all 32 .dt files
-./ditnative test                          # Run 121/121 deterministic assertions across 5 suites
+./ditnative check                         # Type & effect check all 37 .dt files
+./ditnative test                          # Run 134/134 deterministic assertions across 6 suites
 ./ditnative render hello build/hello.ppm  # Render 360×640 PPM P6 screen
-./ditnative render-all                    # Render all 6 example screens
+./ditnative render-all                    # Render all 7 example screens
 ./ditnative build counter build/counter   # Compile standalone native binary (~36 KB)
 ./ditnative bench                         # Print binary sizes and render timings
 ```
@@ -69,7 +70,8 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 - [x] Overlays, bottom sheets, snackbars, skeleton shimmer, bar charts, list rows & scroll/grid helpers (`src/overlays.dt`, `src/charts.dt`, `src/scroll.dt`)
 - [x] Expanded `ditlang/Dit` compiler from 256 to **1024 functions (`f0..f1023`)** (`1072801`)
 - [x] Full vector digits `0–9` + `:`, forms/auth kit & media player kit (`src/vector_digits.dt`, `src/forms.dt`, `src/media.dt`)
-- [x] 121/121 deterministic unit assertions across 5 suites
+- [x] Full **A–Z** smooth vector font, Calendar/Clock/Timeline kit & Fintech/Wallet kit (`src/vector_alpha.dt`, `src/calendar.dt`, `src/commerce.dt`)
+- [x] 134/134 deterministic unit assertions across 6 suites
 - [ ] Retained widget tree diffing & dirty-rect partial redraws
 - [ ] Interactive terminal/window event loop (`kqueue` / native macOS window host)
 - [ ] ScrollView, TextInput, Modal, and Navigation Stack widgets

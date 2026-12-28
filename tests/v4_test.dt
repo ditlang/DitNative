@@ -1,0 +1,13 @@
+;; DitNative / tests/v4_test.dt
+;; Deterministic pure-Dit assertions for vector_alpha (f310..f312), calendar (f330..f335), commerce (f340..f345)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/vector_alpha.dt
+u src/calendar.dt
+u src/commerce.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c312 #72 #4 #14 #22 #255 S L0 + 0 c150 c312 #76 #4 #20 #22 #255 S L0 + 0 c150 c312 #87 #3 #4 #22 #255 S L0 + 0 c150 c312 #88 #10 #14 #22 #255 S L0 + 0 c150 c312 #90 #10 #4 #22 #255 S L0 + 0 c150 c330 #0 #40 #40 #2 #0 S L0 + 0 c150 c331 #0 #20 #20 #0 #0 S L0 + 0 c150 c332 #0 #0 #0 + * #100 #4096 #30 #0 S L0 + 0 c150 c333 #0 #80 #80 #30 #0 S L0 + 0 c150 c341 #0 #0 #0 + * #80 #2 #1 #0 S L0 + 0 c150 c342 #0 #30 #30 #10 #0 S L0 + 0 c150 c343 #0 #30 #30 #10 #0 S L0 + 0 c150 c345 #0 #0 #0 #40 #0 ~ = 0 #13 P"ok: 13/13 v4 (alpha, calendar & commerce) assertions passed\n" P"FAIL\n"

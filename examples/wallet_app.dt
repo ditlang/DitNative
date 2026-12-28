@@ -1,0 +1,31 @@
+;; DitNative / examples/wallet_app.dt
+;; iOS Glassmorphism Wallet, Story Rings, Calendar & Analog Clock showcase (360x640)
+;; Uses full A-Z smooth vector font (WALLET), bank card, verified badge, calendar, clock & timeline
+;; Function IDs: f350..f354, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/calendar.dt
+u src/commerce.dt
+
+;; f350: draw_wallet_title(x, y) -> smooth SF-Rounded 'WALLET' centered at y=48
+f350 ii>i S L2 - 0 #108 S L3 - 1 #48 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #5 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c312 #87 5 3 #22 ~ = 4 #1 c171 #65 5 3 #22 ~ = 4 #2 c312 #76 5 3 #22 ~ = 4 #3 c312 #76 5 3 #22 ~ = 4 #4 c171 #69 5 3 #22 c171 #84 5 3 #22
+
+;; f351: draw_stories(x, y, bg) -> 4 story rings + verified badge on first avatar
+f351 iii>i S L3 c344 2 - 0 #56 - 1 #294 + * #26 #2 #0 S L3 c343 3 - 0 #74 - 1 #312 #10 S L3 c344 3 - 0 #138 - 1 #294 + * #26 #2 #0 S L3 c344 3 - 0 #220 - 1 #294 + * #26 #2 #1 c344 3 - 0 #302 - 1 #294 + * #26 #2 #1
+
+;; f352: draw_cal_clock(x, y, bg) -> frosted calendar strip + range pill + analog clock + timeline
+f352 iii>i S L3 c101 2 - 0 #20 - 1 #342 + * #320 #4096 #128 S L3 c332 3 - 0 #94 - 1 #364 + * #168 #4096 #34 S L3 c330 3 - 0 #54 - 1 #381 #0 S L3 c330 3 - 0 #108 - 1 #381 #2 S L3 c330 3 - 0 #162 - 1 #381 #1 S L3 c330 3 - 0 #216 - 1 #381 #0 S L3 c330 3 - 0 #270 - 1 #381 #2 S L3 c331 3 - 0 #108 - 1 #406 #0 S L3 c331 3 - 0 #162 - 1 #406 #1 S L3 c331 3 - 0 #270 - 1 #406 #2 S L3 c330 3 - 0 #54 - 1 #436 #3 S L3 c330 3 - 0 #108 - 1 #436 #0 S L3 c330 3 - 0 #162 - 1 #436 #0 S L3 c330 3 - 0 #216 - 1 #436 #0 S L3 c330 3 - 0 #270 - 1 #436 #3 S L3 c333 3 - 0 #84 - 1 #544 #44 S L3 c334 3 - 0 #84 - 1 #544 + * #300 #128 #24 S L3 c334 3 - 0 #84 - 1 #544 + * #60 #128 #34 S L3 c335 3 - 0 #176 - 1 #514 #1 S L3 c335 3 - 0 #176 - 1 #550 #1 S L3 c335 3 - 0 #176 - 1 #586 #0 c345 3 - 0 #242 - 1 #504 #64
+
+;; f353: draw_px(x, y) -> full 360x640 Wallet & Schedule screen
+f353 ii>i S L2 c100 0 1 #0 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c340 2 - 0 #20 - 1 #88 + * #320 #4096 #166 S L2 c351 0 1 2 S L2 c352 0 1 2 S L2 c35 2 c30 #255 #255 #255 c350 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f354: render_screen(buf)
+f354 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c353 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c354 0

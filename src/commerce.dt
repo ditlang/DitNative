@@ -1,0 +1,25 @@
+;; DitNative / src/commerce.dt
+;; Ready-to-use SDF anti-aliased iOS glassmorphism Fintech & E-Commerce components
+;; Function IDs: f340..f345
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f340: gcm_bank_card(bg, dx, dy, wh_packed) -> iridescent Apple-Card-style frosted glass card
+;; Includes metallic EMV chip rounded rect & subtle contactless arcs
+f340 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 S L7 c13 - #68 / c143 1 - 2 #7 4 5 #6 #0 #68 c35 0 c30 #6 #10 #22 7 S L3 c38 c38 c30 #56 #189 #248 c30 #139 #92 #246 K 1 #1000 c11 4 #1 c30 #244 #114 #182 K 2 #680 c11 5 #1 S L7 c35 0 c35 3 c30 #255 #255 #255 ~ > 6 #-26 #175 #72 c141 6 S L3 c145 - 1 #26 - 2 #58 #40 #30 S L7 ~ > 3 #0 c35 7 c30 #251 #191 #36 K 3 #180 #255 7 S L3 c11 c147 - 1 - 4 #38 - 2 #36 #8 #2 c147 - 1 - 4 #38 - 2 #36 #14 #2 c35 7 c30 #255 #255 #255 K 3 #140 #255
+
+;; f341: gcm_price_pill(bg, dx, dy, w_hi) -> pricing/discount pill (h=28); w=arg3/2, hi=arg3%2
+f341 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #28 ~ = 6 #0 0 c35 0 ~ = 5 #0 c30 #255 #255 #255 c30 #52 #211 #153 ~ = 5 #0 K 6 #65 #255 K 6 #205 #255
+
+;; f342: gcm_qty_badge(bg, dx, dy, r) -> floating circular cart/counter badge (centered at 0,0)
+f342 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #244 #63 #94 K 4 #245 #255
+
+;; f343: gcm_verified_badge(bg, dx, dy, r) -> glowing cyan circular verified checkmark badge
+f343 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c35 0 c30 #56 #189 #248 K 4 #235 #255 ~ < 1 #-10 5 ~ > 1 #10 5 ~ < 2 #-10 5 ~ > 2 #10 5 S L6 c162 + 1 #10 + 2 #10 c35 5 c30 #255 #255 #255 c11 c148 6 #20490 #36878 #18 c148 6 #36878 #61446 #18
+
+;; f344: gcm_story_ring(bg, dx, dy, r_seen) -> gradient social/avatar story ring; r=arg3/2, seen=arg3%2
+f344 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c147 1 2 4 #3 ~ = 6 #0 0 ~ = 5 #1 c35 0 c30 #255 #255 #255 K 6 #85 #255 c35 0 c38 c38 c30 #56 #189 #248 c30 #167 #139 #250 K + 1 4 #1000 * 4 #2 c30 #244 #114 #182 K + 2 4 #1000 * 4 #2 K 6 #235 #255
+
+;; f345: gcm_qr_corner(bg, dx, dy, size) -> rounded QR finder square pattern (for passes/payments)
+f345 iiii>i S L4 c145 1 2 3 3 ~ = 4 #0 0 S L5 c145 - 1 #6 - 2 #6 - 3 #12 - 3 #12 S L6 c145 - 1 #12 - 2 #12 - 3 #24 - 3 #24 c35 0 c30 #255 #255 #255 ~ > 6 #0 #230 ~ > 5 #0 #0 K 4 #230 #255
