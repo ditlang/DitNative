@@ -1,0 +1,33 @@
+;; DitNative / src/layout_kit.dt
+;; 10 ready-to-use layout, spacing, inset & responsive math helpers (f890..f899)
+u src/math.dt
+
+;; f890: lk_pad2(size, pad) -> subtract symmetric padding on both sides
+f890 ii>i c11 - 0 * 1 #2 #0
+
+;; f891: lk_center_y(container_h, item_h) -> vertically centered Y offset
+f891 ii>i / - 0 1 #2
+
+;; f892: lk_row_w(total_w, count, gap) -> equal width for N row children
+f892 iii>i ~ < 1 #1 #0 c11 / - 0 * - 1 #1 2 1 #0
+
+;; f893: lk_col_h(total_h, count, gap) -> equal height for N column children
+f893 iii>i ~ < 1 #1 #0 c11 / - 0 * - 1 #1 2 1 #0
+
+;; f894: lk_aspect_w(h, num, den) -> proportional width from height and aspect ratio
+f894 iii>i ~ < 2 #1 #0 K 0 1 2
+
+;; f895: lk_clamp_box(val, min_v, max_v) -> clamp coordinate/size inside range
+f895 iii>i c13 0 1 2
+
+;; f896: lk_inset_pos(origin, pad) -> shifted inset start coordinate
+f896 ii>i + 0 1
+
+;; f897: lk_inset_size(outer, pad) -> inner size after inset
+f897 ii>i c11 - 0 * 1 #2 #0
+
+;; f898: lk_margin_x(screen_w) -> responsive horizontal margin token
+f898 i>i ~ < 0 #480 #16 ~ < 0 #900 #24 #32
+
+;; f899: lk_snap_step(val, step) -> snap pixel coordinate to layout grid step
+f899 ii>i ~ < 1 #1 0 * / 0 1 1

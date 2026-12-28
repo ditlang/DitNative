@@ -1,0 +1,17 @@
+;; DitNative / tests/v16_ui_test.dt
+;; Deterministic assertions for input_kit (f830..f839), nav_kit (f840..f849), feedback_kit (f850..f859),
+;; media_kit (f860..f869), data_kit (f870..f879), social_kit (f880..f889)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/input_kit.dt
+u src/nav_kit.dt
+u src/feedback_kit.dt
+u src/media_kit.dt
+u src/data_kit.dt
+u src/social_kit.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c830 #0 #0 #0 #1 #0 S L0 + 0 c150 c831 #0 #30 #30 #1 #0 S L0 + 0 c150 c832 #0 #30 #30 #0 #0 S L0 + 0 c150 c837 #0 #20 #20 #0 #0 S L0 + 0 c150 c838 #0 #20 #20 #8 #0 S L0 + 0 c150 c840 #0 #50 #50 #100 #0 S L0 + 0 c150 c842 #0 #20 #20 #1 #0 S L0 + 0 c150 c844 #0 #0 #0 + * #80 #2 #0 #0 S L0 + 0 c150 c846 #0 #30 #30 #10 #0 S L0 + 0 c150 c849 #0 #50 #50 #100 #0 S L0 + 0 c150 c850 #0 #20 #20 #1 #0 S L0 + 0 c150 c851 #0 #40 #40 #10 #0 S L0 + 0 c150 c852 #0 #40 #40 #10 #0 S L0 + 0 c150 c856 #0 #20 #20 #4 #0 S L0 + 0 c150 c862 #0 #20 #20 #6 #0 S L0 + 0 c150 c865 #0 #30 #30 #1 #0 S L0 + 0 c150 c868 #0 #30 #30 #10 #0 S L0 + 0 c150 c869 #0 #20 #20 #1 #0 S L0 + 0 c150 c872 #0 #20 #20 #0 #0 S L0 + 0 c150 c873 #0 #20 #20 #6 #0 S L0 + 0 c150 c874 #0 #20 #20 #6 #0 S L0 + 0 c150 c876 #0 #30 #30 #0 #0 S L0 + 0 c150 c880 #0 #30 #30 #0 #0 S L0 + 0 c150 c881 #0 #50 #50 #1 #0 S L0 + 0 c150 c883 #0 #40 #40 #10 #0 S L0 + 0 c150 c886 #0 #20 #20 #0 #0 ~ = 0 #26 P"ok: 26/26 v16 UI kits (60 components) assertions passed\n" P"FAIL\n"

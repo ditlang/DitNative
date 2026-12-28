@@ -1,0 +1,35 @@
+;; DitNative / src/media_kit.dt
+;; 10 ready-to-use SDF anti-aliased audio/video/camera UI components (f860..f869)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f860: mk_eq_bar(bg, dx, dy, h) -> vertical equalizer bar (w=6, cyan->violet)
+f860 iiii>i S L4 c146 1 2 #6 3 ~ = 4 #0 0 c35 0 c38 c30 #56 #189 #248 c30 #167 #139 #250 K 2 #1000 c11 3 #1 K 4 #230 #255
+
+;; f861: mk_eq_bar_warn(bg, dx, dy, h) -> peaking equalizer bar (w=6, amber->coral)
+f861 iiii>i S L4 c146 1 2 #6 3 ~ = 4 #0 0 c35 0 c38 c30 #251 #191 #36 c30 #255 #69 #58 K 2 #1000 c11 3 #1 K 4 #230 #255
+
+;; f862: mk_record_dot(bg, dx, dy, r) -> red glowing record dot
+f862 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #255 #69 #58 K 4 #245 #255
+
+;; f863: mk_pause_bars(bg, dx, dy, h) -> twin rounded pause bars (centered at 0,0)
+f863 iiii>i S L4 c11 c145 + 1 #9 + 2 / 3 #2 #5 3 c145 - 1 #4 + 2 / 3 #2 #5 3 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #235 #255
+
+;; f864: mk_skip_bar(bg, dx, dy, h) -> slim vertical skip-next bar
+f864 iiii>i S L4 c145 1 2 #4 3 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #230 #255
+
+;; f865: mk_mute_orb(bg, dx, dy, muted) -> circular mute button orb (r=14)
+f865 iiii>i S L4 c149 1 2 #14 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #255 #69 #58 K 4 ~ = 3 #0 #65 #220 #255
+
+;; f866: mk_hd_pill(bg, dx, dy, w) -> compact HD/4K pill tag (h=18)
+f866 iiii>i S L4 c145 1 2 3 #18 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #85 #255
+
+;; f867: mk_time_pill(bg, dx, dy, w) -> dark frosted timestamp pill (h=18)
+f867 iiii>i S L4 c146 1 2 3 #18 ~ = 4 #0 0 c35 0 c30 #8 #10 #20 K 4 #165 #255
+
+;; f868: mk_thumb_ring(bg, dx, dy, r) -> circular audio/video scrub thumb ring
+f868 iiii>i S L4 c147 1 2 3 #2 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #235 #255
+
+;; f869: mk_wave_dot(bg, dx, dy, active) -> waveform bead (r=3)
+f869 iiii>i S L4 c149 1 2 #3 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #56 #189 #248 K 4 ~ = 3 #0 #65 #235 #255

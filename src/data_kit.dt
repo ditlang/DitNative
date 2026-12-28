@@ -1,0 +1,35 @@
+;; DitNative / src/data_kit.dt
+;; 10 ready-to-use SDF anti-aliased chart, KPI & table UI components (f870..f879)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f870: dk_hbar(bg, dx, dy, w_pct) -> horizontal KPI bar (h=10)
+f870 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #10 ~ = 6 #0 0 S L7 K 4 5 #100 c35 0 ~ < 1 7 c30 #56 #189 #248 c30 #255 #255 #255 K 6 ~ < 1 7 #225 #44 #255
+
+;; f871: dk_vbar(bg, dx, dy, h_pct) -> vertical KPI bar (w=14)
+f871 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 #14 4 ~ = 6 #0 0 S L7 - 4 K 4 5 #100 c35 0 ~ < 2 7 c30 #255 #255 #255 c30 #52 #211 #153 K 6 ~ < 2 7 #42 #225 #255
+
+;; f872: dk_kpi_dot(bg, dx, dy, idx) -> KPI legend dot (r=5)
+f872 iiii>i S L4 c149 1 2 #5 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #52 #211 #153 ~ = 3 #2 c30 #167 #139 #250 c30 #251 #191 #36 c35 0 5 K 4 #240 #255
+
+;; f873: dk_trend_up(bg, dx, dy, r) -> emerald positive trend orb
+f873 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #52 #211 #153 K 4 #230 #255
+
+;; f874: dk_trend_dn(bg, dx, dy, r) -> coral negative trend orb
+f874 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #255 #69 #58 K 4 #230 #255
+
+;; f875: dk_cell_bar(bg, dx, dy, w) -> slim inline table placeholder bar (h=6)
+f875 iiii>i S L4 c146 1 2 3 #6 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #85 #255
+
+;; f876: dk_rank_badge(bg, dx, dy, idx) -> leaderboard rank circle (r=11)
+f876 iiii>i S L4 c149 1 2 #11 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #251 #191 #36 ~ = 3 #1 c30 #203 #213 #225 c30 #217 #119 #6 c35 0 5 K 4 #235 #255
+
+;; f877: dk_delta_bar(bg, dx, dy, w_pos) -> slim delta bar (h=6); pos=1 emerald, 0 coral
+f877 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #6 ~ = 6 #0 0 c35 0 ~ = 5 #1 c30 #52 #211 #153 c30 #255 #69 #58 K 6 #225 #255
+
+;; f878: dk_stack_seg(bg, dx, dy, w_idx) -> stacked bar segment (h=12)
+f878 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #12 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #56 #189 #248 ~ = 5 #1 c30 #167 #139 #250 ~ = 5 #2 c30 #52 #211 #153 c30 #244 #114 #182 c35 0 7 K 6 #220 #255
+
+;; f879: dk_grid_cell(bg, dx, dy, size) -> rounded grid tile cell
+f879 iiii>i S L4 c145 1 2 3 3 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #52 #255

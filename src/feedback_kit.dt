@@ -1,0 +1,35 @@
+;; DitNative / src/feedback_kit.dt
+;; 10 ready-to-use SDF anti-aliased status, loader & feedback components (f850..f859)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f850: fk_spinner_dot(bg, dx, dy, active) -> loading dot bead (r=5)
+f850 iiii>i S L4 c149 1 2 #5 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 ~ = 3 #0 #65 #235 #255
+
+;; f851: fk_pulse_ring(bg, dx, dy, r) -> soft notification pulse ring
+f851 iiii>i S L4 c147 1 2 3 #2 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #165 #255
+
+;; f852: fk_skel_circ(bg, dx, dy, r) -> circular avatar skeleton placeholder
+f852 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #48 #255
+
+;; f853: fk_skel_card(bg, dx, dy, wh_packed) -> rounded card skeleton placeholder
+f853 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c145 1 2 4 5 ~ = 6 #0 0 c35 0 c30 #255 #255 #255 K 6 #44 #255
+
+;; f854: fk_alert_bar(bg, dx, dy, w_kind) -> slim alert strip (h=28); 0=info, 1=ok, 2=warn, 3=err
+f854 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #28 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #56 #189 #248 ~ = 5 #1 c30 #52 #211 #153 ~ = 5 #2 c30 #251 #191 #36 c30 #255 #69 #58 c35 0 7 K 6 #145 #255
+
+;; f855: fk_badge_new(bg, dx, dy, w) -> compact glowing cyan NEW pill (h=18)
+f855 iiii>i S L4 c146 1 2 3 #18 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #225 #255
+
+;; f856: fk_badge_dot_sm(bg, dx, dy, r) -> tiny coral unread dot
+f856 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #255 #69 #58 K 4 #245 #255
+
+;; f857: fk_progress_thin(bg, dx, dy, w_pct) -> ultra-thin 4px progress bar
+f857 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #4 ~ = 6 #0 0 S L7 K 4 5 #100 c35 0 ~ < 1 7 c30 #56 #189 #248 c30 #255 #255 #255 K 6 ~ < 1 7 #235 #52 #255
+
+;; f858: fk_status_pill(bg, dx, dy, w_ok) -> compact ok/fail pill (h=20)
+f858 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #20 ~ = 6 #0 0 c35 0 ~ = 5 #1 c30 #52 #211 #153 c30 #255 #69 #58 K 6 #195 #255
+
+;; f859: fk_empty_card(bg, dx, dy, wh_packed) -> frosted empty-state container card
+f859 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c145 1 2 4 5 ~ = 6 #0 0 c35 0 c30 #240 #246 #255 K 6 #38 #255

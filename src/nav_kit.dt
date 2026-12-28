@@ -1,0 +1,35 @@
+;; DitNative / src/nav_kit.dt
+;; 10 ready-to-use SDF anti-aliased navigation & layout chrome components (f840..f849)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f840: nk_app_bar(bg, dx, dy, w) -> frosted top app bar (h=44)
+f840 iiii>i ~ < 1 #0 0 ~ > 1 3 0 ~ < 2 #0 0 ~ > 2 #44 0 c35 0 c30 #240 #246 #255 ~ = 2 #43 #92 #38
+
+;; f841: nk_bottom_pill(bg, dx, dy, w) -> floating bottom action bar pill (h=48)
+f841 iiii>i S L4 c146 1 2 3 #48 ~ = 4 #0 0 c35 0 c30 #242 #248 #255 K 4 #58 #255
+
+;; f842: nk_tab_dot(bg, dx, dy, active) -> tab indicator dot (r=4)
+f842 iiii>i S L4 c149 1 2 #4 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #56 #189 #248 K 4 ~ = 3 #0 #75 #235 #255
+
+;; f843: nk_tab_line(bg, dx, dy, w_active) -> slim tab underline indicator (h=3)
+f843 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #3 ~ = 6 #0 0 c35 0 ~ = 5 #0 c30 #255 #255 #255 c30 #56 #189 #248 K 6 ~ = 5 #0 #48 #235 #255
+
+;; f844: nk_drawer_row(bg, dx, dy, w_active) -> side drawer nav item (h=36)
+f844 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c145 1 2 4 #36 ~ = 6 #0 0 ~ = 5 #0 0 c35 0 c30 #255 #255 #255 K 6 #68 #255
+
+;; f845: nk_breadcrumb(bg, dx, dy, w) -> slim breadcrumb bar pill (h=22)
+f845 iiii>i S L4 c146 1 2 3 #22 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #42 #255
+
+;; f846: nk_fab_sm(bg, dx, dy, r) -> compact circular floating action button
+f846 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #235 #255
+
+;; f847: nk_fab_pill(bg, dx, dy, w) -> extended pill FAB (h=40)
+f847 iiii>i S L4 c146 1 2 3 #40 ~ = 4 #0 0 c35 0 c38 c30 #56 #189 #248 c30 #129 #140 #248 K 1 #1000 c11 3 #1 K 4 #230 #255
+
+;; f848: nk_page_bar(bg, dx, dy, w_active) -> pagination capsule bar (h=6)
+f848 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #6 ~ = 6 #0 0 c35 0 c30 #255 #255 #255 K 6 ~ = 5 #0 #68 #235 #255
+
+;; f849: nk_sticky_hdr(bg, dx, dy, w) -> sticky section header strip (h=26)
+f849 iiii>i ~ < 1 #0 0 ~ > 1 3 0 ~ < 2 #0 0 ~ > 2 #26 0 c35 0 c30 #240 #246 #255 #32

@@ -1,0 +1,34 @@
+;; DitNative / src/shapes_ext.dt
+;; 10 extended SDF geometry, mask & pattern primitives (f820..f829)
+u src/math.dt
+u src/sdf.dt
+
+;; f820: sx_diamond_cov(dx, dy, r) -> smooth diamond mask (centered at 0,0)
+f820 iii>i c141 * - + c12 0 c12 1 2 #16
+
+;; f821: sx_cross_cov(dx, dy, size_thick) -> smooth plus/cross mask; size=arg2/16, thick=arg2%16
+f821 iii>i S L3 / 2 #16 S L4 - 2 * 3 #16 c11 c145 + 0 3 + 1 4 * 3 #2 * 4 #2 c145 + 0 4 + 1 3 * 4 #2 * 3 #2
+
+;; f822: sx_capsule_v(dx, dy, w_h) -> vertical capsule coverage; w=arg2/128, h=arg2%128
+f822 iii>i S L3 / 2 #128 S L4 - 2 * 3 #128 c146 0 1 3 4
+
+;; f823: sx_frame_cov(dx, dy, wh_packed) -> hollow rounded border mask
+f823 iiii>i S L4 c143 0 1 2 3 ~ > 4 #-28 #0 c141 4
+
+;; f824: sx_checker(x, y, size) -> 1/0 checkerboard pattern
+f824 iii>i ~ < 2 #1 #0 c16 + / c12 0 2 / c12 1 2 #2
+
+;; f825: sx_stripe_h(y, pitch, width) -> 1/0 horizontal stripe mask
+f825 iii>i ~ < 1 #1 #0 ~ < c16 0 1 2 #1 #0
+
+;; f826: sx_stripe_v(x, pitch, width) -> 1/0 vertical stripe mask
+f826 iii>i ~ < 1 #1 #0 ~ < c16 0 1 2 #1 #0
+
+;; f827: sx_stripe_diag(x, y, pitch) -> 1/0 diagonal stripe mask
+f827 iii>i ~ < 2 #1 #0 ~ < c16 + 0 1 2 / 2 #2 #1 #0
+
+;; f828: sx_dot_mask(x, y, step) -> 0..255 soft dot matrix pattern
+f828 iii>i ~ < 2 #2 #0 c149 - c16 0 2 / 2 #2 - c16 1 2 / 2 #2 #2
+
+;; f829: sx_ring_soft(dx, dy, r_thick) -> soft ring coverage; r=arg2/16, thick=arg2%16
+f829 iii>i S L3 / 2 #16 S L4 - 2 * 3 #16 c147 0 1 3 4

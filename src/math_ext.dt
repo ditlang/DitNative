@@ -1,0 +1,33 @@
+;; DitNative / src/math_ext.dt
+;; 10 extended pure fixed-point math & physics helpers (f800..f809)
+u src/math.dt
+
+;; f800: mx_sign(x) -> -1, 0, or 1
+f800 i>i ~ < 0 #0 #-1 ~ > 0 #0 #1 #0
+
+;; f801: mx_sq(x) -> x * x
+f801 i>i * 0 0
+
+;; f802: mx_cube(x) -> x * x * x
+f802 i>i * * 0 0 0
+
+;; f803: mx_midpoint(a, b) -> integer midpoint
+f803 ii>i / + 0 1 #2
+
+;; f804: mx_wrap_range(x, lo, hi) -> wrap x into [lo, hi)
+f804 iii>i ~ < - 2 1 #1 1 + 1 c16 - 0 1 - 2 1
+
+;; f805: mx_snap_grid(x, step) -> snap x to nearest lower grid multiple
+f805 ii>i ~ < 1 #1 0 * / 0 1 1
+
+;; f806: mx_map_range(x, in_max, out_max) -> proportional map 0..in_max -> 0..out_max
+f806 iii>i ~ < 1 #1 #0 K c13 0 #0 1 2 1
+
+;; f807: mx_smooth_step(curr, target, factor_0_100) -> exponential approach
+f807 iii>i + 0 K - 1 0 c13 2 #0 #100 #100
+
+;; f808: mx_chebyshev(dx, dy) -> max(|dx|, |dy|)
+f808 ii>i c11 c12 0 c12 1
+
+;; f809: mx_manhattan(dx, dy) -> |dx| + |dy|
+f809 ii>i + c12 0 c12 1

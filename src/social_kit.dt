@@ -1,0 +1,35 @@
+;; DitNative / src/social_kit.dt
+;; 10 ready-to-use SDF anti-aliased social, chat & profile UI components (f880..f889)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f880: sk_avatar_sm(bg, dx, dy, idx) -> small circular avatar (r=12)
+f880 iiii>i S L4 c149 1 2 #12 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #167 #139 #250 ~ = 3 #2 c30 #244 #114 #182 c30 #52 #211 #153 c35 0 5 K 4 #230 #255
+
+;; f881: sk_avatar_md(bg, dx, dy, idx) -> medium circular avatar (r=20)
+f881 iiii>i S L4 c149 1 2 #20 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #167 #139 #250 ~ = 3 #2 c30 #244 #114 #182 c30 #52 #211 #153 c35 0 5 K 4 #225 #255
+
+;; f882: sk_story_dot(bg, dx, dy, active) -> compact story unread indicator ring (r=16)
+f882 iiii>i S L4 c147 1 2 #16 #2 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #244 #114 #182 K 4 ~ = 3 #0 #75 #235 #255
+
+;; f883: sk_online_ring(bg, dx, dy, r) -> emerald online status ring
+f883 iiii>i S L4 c147 1 2 3 #2 ~ = 4 #0 0 c35 0 c30 #52 #211 #153 K 4 #235 #255
+
+;; f884: sk_like_pill(bg, dx, dy, w_active) -> compact like pill (h=22)
+f884 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #22 ~ = 6 #0 0 c35 0 ~ = 5 #0 c30 #255 #255 #255 c30 #244 #114 #182 K 6 ~ = 5 #0 #52 #195 #255
+
+;; f885: sk_reply_bar(bg, dx, dy, h) -> vertical quoted reply accent bar (w=3)
+f885 iiii>i S L4 c146 1 2 #3 3 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #225 #255
+
+;; f886: sk_msg_dot(bg, dx, dy, unread) -> message list unread dot (r=4)
+f886 iiii>i S L4 c149 1 2 #4 ~ = 4 #0 0 ~ = 3 #0 0 c35 0 c30 #56 #189 #248 K 4 #240 #255
+
+;; f887: sk_typing_bar(bg, dx, dy, w) -> frosted typing pill bar (h=18)
+f887 iiii>i S L4 c146 1 2 3 #18 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #62 #255
+
+;; f888: sk_share_pill(bg, dx, dy, w) -> frosted share action pill (h=26)
+f888 iiii>i S L4 c146 1 2 3 #26 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #72 #255
+
+;; f889: sk_mention_tag(bg, dx, dy, w) -> subtle cyan @mention highlight pill (h=18)
+f889 iiii>i S L4 c146 1 2 3 #18 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #88 #255

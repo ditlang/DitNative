@@ -16,9 +16,9 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 | :---: | :---: | :---: | :---: | :---: |
 | ![Wallet](docs/wallet.png) | ![Social](docs/social.png) | ![Analytics](docs/analytics.png) | ![Fitness](docs/fitness.png) | ![Settings](docs/settings.png) |
 
-| Maps | Studio | Home | Arcade | Travel | AI | Video |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| ![Maps](docs/maps.png) | ![Studio](docs/studio.png) | ![Home](docs/home.png) | ![Arcade](docs/arcade.png) | ![Travel](docs/travel.png) | ![AI](docs/ai.png) | ![Video](docs/video.png) |
+| Maps | Studio | Home | Arcade | Travel | AI | Video | Catalog |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ![Maps](docs/maps.png) | ![Studio](docs/studio.png) | ![Home](docs/home.png) | ![Arcade](docs/arcade.png) | ![Travel](docs/travel.png) | ![AI](docs/ai.png) | ![Video](docs/video.png) | ![Catalog](docs/catalog.png) |
 
 | App | Binary Size | Output | Render Time (M-series) |
 | --- | :---: | :---: | :---: |
@@ -53,6 +53,7 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 - **`src/travel.dt`, `src/crypto.dt` & `src/layout_ext.dt`**: frosted digital boarding pass card with side perforation notches, dashed tear line, deterministic barcode strip, curved flight progress arc, gate status badges, circular crypto token badges (`BTC`/`ETH`/`SOL`/`USDT`), delta `%` pills, order-book depth fill bars, portfolio balance card, sparkline ticks, and responsive grid/aspect-ratio/gutter helpers.
 - **`src/ai_ui.dt`, `src/music_eq.dt` & `src/theme_ext.dt`**: iridescent Siri/AI voice orb with outer halo, 4-point sparkle badge, glowing AI prompt input bar, shimmering thinking pill, suggested-prompt chips, circular mixer rotary knobs, stereo VU meter columns (emerald→amber→coral), vertical faders, parametric EQ nodes, BPM pill, and 4 extended theme presets (`Midnight`, `OLED`, `Ocean`, `Sunset`).
 - **`src/video.dt`, `src/finance.dt` & `src/typography.dt`**: video scrubber timeline with buffered/played bars, glowing `LIVE` coral dot, Picture-in-Picture (PiP) frame, circular player control buttons, `CC`/`HD` badges, frosted receipt/invoice card with gradient top border, savings goal bar with milestone tick, expense split bar, transaction category icon tiles, payment status dots, and smooth vector punctuation (`!`, `%`, `/`, `=`, `.`).
+- **v16 — 100 New Features & Components (`f800..f899`, 10 modules × 10 functions)**: `math_ext.dt` (10 physics/math helpers), `color_ext.dt` (10 color grading filters), `shapes_ext.dt` (10 SDF shapes/patterns), `input_kit.dt` (10 form controls), `nav_kit.dt` (10 nav chrome items), `feedback_kit.dt` (10 loaders/alerts/badges), `media_kit.dt` (10 audio/video widgets), `data_kit.dt` (10 KPI/leaderboard/chart widgets), `social_kit.dt` (10 social/chat widgets), and `layout_kit.dt` (10 responsive layout helpers). Powered by our upstream fix in [`ditlang/Dit`](https://github.com/ditlang/Dit) (`5ddb365`: dedicated 64-entry `imp_seen_buf`).
 
 ## DitNative vs Flutter vs React Native
 
@@ -70,10 +71,10 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 
 ```sh
 ./ditnative list                          # List built-in apps and core modules
-./ditnative check                         # Type & effect check all 92 .dt files
-./ditnative test                          # Run 269/269 deterministic assertions across 17 suites
+./ditnative check                         # Type & effect check all 105 .dt files
+./ditnative test                          # Run 328/328 deterministic assertions across 19 suites
 ./ditnative render hello build/hello.ppm  # Render 360×640 PPM P6 screen
-./ditnative render-all                    # Render all 18 example screens
+./ditnative render-all                    # Render all 19 example screens
 ./ditnative build counter build/counter   # Compile standalone native binary (~36 KB)
 ./ditnative bench                         # Print binary sizes and render timings
 ```
@@ -101,7 +102,9 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 - [x] Digital Boarding Pass (`travel.dt`), Crypto Portfolio (`crypto.dt`) & Responsive Grid (`layout_ext.dt`)
 - [x] AI Assistant/Voice Orb (`ai_ui.dt`), Pro Audio Mixer (`music_eq.dt`) & Extended Themes (`theme_ext.dt`)
 - [x] Video Player (`video.dt`), Finance Receipts (`finance.dt`) & Vector Punctuation (`typography.dt`)
-- [x] 269/269 deterministic unit assertions across 17 suites
+- [x] Fixed `ditlang/Dit` import deduplication (`5ddb365`: dedicated 64-entry `imp_seen_buf`)
+- [x] **100 new features & components** (`f800..f899` across 10 kit modules + `catalog_app.dt`)
+- [x] **328/328** deterministic unit assertions across **19 suites**
 - [ ] Retained widget tree diffing & dirty-rect partial redraws
 - [ ] Interactive terminal/window event loop (`kqueue` / native macOS window host)
 - [ ] ScrollView, TextInput, Modal, and Navigation Stack widgets

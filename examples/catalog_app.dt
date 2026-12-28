@@ -1,0 +1,31 @@
+;; DitNative / examples/catalog_app.dt
+;; iOS Glassmorphism 100-Component Catalog showcase (360x640, pure Dit)
+;; Showcases components from f800..f899: input_kit, nav_kit, feedback_kit, media_kit, data_kit, social_kit
+;; Function IDs: f900..f904, f0
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/glass.dt
+u src/input_kit.dt
+u src/nav_kit.dt
+u src/feedback_kit.dt
+u src/media_kit.dt
+u src/data_kit.dt
+u src/social_kit.dt
+
+;; f900: draw_row_top(x, y, bg) -> input_kit & feedback_kit showcase card
+f900 iii>i S L3 c101 2 - 0 #20 - 1 #66 + * #320 #4096 #140 S L3 c830 3 - 0 #38 - 1 #84 #1 S L3 c830 3 - 0 #86 - 1 #84 #0 S L3 c831 3 - 0 #158 - 1 #95 #1 S L3 c832 3 - 0 #198 - 1 #95 #1 S L3 c837 3 - 0 #240 - 1 #95 #0 S L3 c837 3 - 0 #266 - 1 #95 #1 S L3 c837 3 - 0 #292 - 1 #95 #2 S L3 c837 3 - 0 #318 - 1 #95 #3 S L3 c833 3 - 0 #38 - 1 #130 + * #172 #128 #74 S L3 c855 3 - 0 #226 - 1 #124 #42 S L3 c858 3 - 0 #276 - 1 #123 #46 S L3 c854 3 - 0 #38 - 1 #158 + * #138 #4 #0 c854 3 - 0 #186 - 1 #158 + * #138 #4 #1
+
+;; f901: draw_row_mid(x, y, bg) -> media_kit & data_kit showcase card
+f901 iii>i S L3 c101 2 - 0 #20 - 1 #222 + * #320 #4096 #156 S L3 c860 3 - 0 #42 - 1 #252 #72 S L3 c860 3 - 0 #56 - 1 #242 #82 S L3 c861 3 - 0 #70 - 1 #236 #88 S L3 c860 3 - 0 #84 - 1 #262 #62 S L3 c861 3 - 0 #98 - 1 #238 #86 S L3 c862 3 - 0 #136 - 1 #256 #8 S L3 c863 3 - 0 #168 - 1 #256 #20 S L3 c865 3 - 0 #208 - 1 #256 #0 S L3 c866 3 - 0 #236 - 1 #247 #34 S L3 c867 3 - 0 #278 - 1 #247 #44 S L3 c870 3 - 0 #42 - 1 #334 + * #150 #128 #78 S L3 c870 3 - 0 #42 - 1 #354 + * #150 #128 #46 S L3 c876 3 - 0 #224 - 1 #346 #0 S L3 c876 3 - 0 #254 - 1 #346 #1 S L3 c876 3 - 0 #284 - 1 #346 #2 c873 3 - 0 #314 - 1 #346 #9
+
+;; f902: draw_row_bot(x, y, bg) -> social_kit & nav_kit showcase card
+f902 iii>i S L3 c101 2 - 0 #20 - 1 #394 + * #320 #4096 #142 S L3 c881 3 - 0 #58 - 1 #432 #0 S L3 c881 3 - 0 #114 - 1 #432 #1 S L3 c881 3 - 0 #170 - 1 #432 #2 S L3 c881 3 - 0 #226 - 1 #432 #3 S L3 c883 3 - 0 #58 - 1 #432 #24 S L3 c882 3 - 0 #114 - 1 #432 #1 S L3 c884 3 - 0 #262 - 1 #421 #116 S L3 c885 3 - 0 #42 - 1 #474 #40 S L3 c887 3 - 0 #56 - 1 #476 #96 S L3 c888 3 - 0 #166 - 1 #472 #68 S L3 c889 3 - 0 #248 - 1 #476 #74 S L3 c847 3 - 0 #20 - 1 #556 #152 S L3 c841 3 - 0 #184 - 1 #552 #156 c846 3 - 0 #314 - 1 #576 #18
+
+;; f903: draw_px(x, y) -> full 360x640 100-Component Catalog screen
+f903 ii>i S L2 c100 0 1 #1 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c900 0 1 2 S L2 c901 0 1 2 S L2 c902 0 1 2 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f904: render_screen(buf)
+f904 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c903 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c904 0

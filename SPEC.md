@@ -87,6 +87,17 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/finance.dt` | `f770..f774` | `gfn_receipt_card`, `gfn_progress_goal`, `gfn_split_bar`, `gfn_tx_icon`, `gfn_status_dot` |
 | `src/typography.dt` | `f780..f784` | `ty_exclaim`, `ty_percent`, `ty_slash`, `ty_equals`, `ty_period` |
 | `examples/video_app.dt` | `f790..f794`, `f0` | Video timeline, PiP, LIVE dot, CC/HD badges & finance receipt card (360×640 PPM P6) |
+| `src/math_ext.dt` | `f800..f809` | 10 math/physics helpers (`sign`, `sq`, `cube`, `midpoint`, `wrap_range`, `snap_grid`, `map_range`, `smooth_step`, `chebyshev`, `manhattan`) |
+| `src/color_ext.dt` | `f810..f819` | 10 color grading filters (`invert`, `gray`, `warm`, `cool`, `brighten`, `darken`, `sepia`, `contrast`, `posterize`, `tint_white`) |
+| `src/shapes_ext.dt` | `f820..f829` | 10 SDF shapes/patterns (`diamond`, `cross`, `capsule_v`, `frame`, `checker`, `stripe_h/v/diag`, `dot_mask`, `ring_soft`) |
+| `src/input_kit.dt` | `f830..f839` | 10 form/input controls (`toggle_sm`, `radio_lg`, `check_round`, `slider_h/v`, `range_track`, `num_stepper`, `color_dot`, `tag_close`, `pill_input`) |
+| `src/nav_kit.dt` | `f840..f849` | 10 nav chrome widgets (`app_bar`, `bottom_pill`, `tab_dot`, `tab_line`, `drawer_row`, `breadcrumb`, `fab_sm`, `fab_pill`, `page_bar`, `sticky_hdr`) |
+| `src/feedback_kit.dt` | `f850..f859` | 10 feedback/loaders (`spinner_dot`, `pulse_ring`, `skel_circ`, `skel_card`, `alert_bar`, `badge_new`, `badge_dot_sm`, `progress_thin`, `status_pill`, `empty_card`) |
+| `src/media_kit.dt` | `f860..f869` | 10 media widgets (`eq_bar`, `eq_bar_warn`, `record_dot`, `pause_bars`, `skip_bar`, `mute_orb`, `hd_pill`, `time_pill`, `thumb_ring`, `wave_dot`) |
+| `src/data_kit.dt` | `f870..f879` | 10 chart/KPI/table widgets (`hbar`, `vbar`, `kpi_dot`, `trend_up/dn`, `cell_bar`, `rank_badge`, `delta_bar`, `stack_seg`, `grid_cell`) |
+| `src/social_kit.dt` | `f880..f889` | 10 social/chat widgets (`avatar_sm/md`, `story_dot`, `online_ring`, `like_pill`, `reply_bar`, `msg_dot`, `typing_bar`, `share_pill`, `mention_tag`) |
+| `src/layout_kit.dt` | `f890..f899` | 10 layout helpers (`pad2`, `center_y`, `row_w`, `col_h`, `aspect_w`, `clamp_box`, `inset_pos`, `inset_size`, `margin_x`, `snap_step`) |
+| `examples/catalog_app.dt` | `f900..f904`, `f0` | 100-Component Catalog showcase (12 imports, 125 functions, 360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -107,6 +118,8 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v13_test.dt` | `f150`, `f0` | 12 deterministic travel, crypto & layout_ext assertions (verifies `f680..f704`) |
 | `tests/v14_test.dt` | `f150`, `f0` | 13 deterministic ai_ui, music_eq & theme_ext assertions (verifies `f720..f744`) |
 | `tests/v15_test.dt` | `f150`, `f0` | 13 deterministic video, finance & typography assertions (verifies `f760..f784`) |
+| `tests/v16_logic_test.dt` | `f150`, `f0` | 33 deterministic assertions (`math_ext`, `color_ext`, `shapes_ext`, `layout_kit`) |
+| `tests/v16_ui_test.dt` | `f150`, `f0` | 26 deterministic assertions (60 UI components across 6 kit modules) |
 
 ## Packing Convention (4-arg ABI)
 

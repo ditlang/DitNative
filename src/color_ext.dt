@@ -1,0 +1,34 @@
+;; DitNative / src/color_ext.dt
+;; 10 extended pure-Dit color grading & blending helpers (f810..f819)
+u src/math.dt
+u src/color.dt
+
+;; f810: cx_invert(rgb) -> inverted 0x00RRGGBB
+f810 i>i c30 - #255 c31 0 - #255 c32 0 - #255 c33 0
+
+;; f811: cx_gray(rgb) -> BT.601 grayscale
+f811 i>i S L1 / + + * c31 0 #299 * c32 0 #587 * c33 0 #114 #1000 c30 1 1 1
+
+;; f812: cx_warm(rgb, amt) -> warm sunlight tint
+f812 ii>i c30 c13 + c31 0 1 #0 #255 c32 0 c13 - c33 0 1 #0 #255
+
+;; f813: cx_cool(rgb, amt) -> cool sapphire tint
+f813 ii>i c30 c13 - c31 0 1 #0 #255 c32 0 c13 + c33 0 1 #0 #255
+
+;; f814: cx_brighten(rgb, amt) -> add brightness safely
+f814 ii>i c30 c13 + c31 0 1 #0 #255 c13 + c32 0 1 #0 #255 c13 + c33 0 1 #0 #255
+
+;; f815: cx_darken(rgb, amt) -> subtract brightness safely
+f815 ii>i c30 c13 - c31 0 1 #0 #255 c13 - c32 0 1 #0 #255 c13 - c33 0 1 #0 #255
+
+;; f816: cx_sepia(rgb) -> soft sepia tone
+f816 i>i S L1 c13 / + + * c31 0 #393 * c32 0 #769 * c33 0 #189 #1000 #0 #255 S L2 c13 / + + * c31 0 #349 * c32 0 #686 * c33 0 #168 #1000 #0 #255 S L3 c13 / + + * c31 0 #272 * c32 0 #534 * c33 0 #131 #1000 #0 #255 c30 1 2 3
+
+;; f817: cx_contrast(rgb, pct_100) -> contrast around mid-gray 128
+f817 ii>i S L2 c13 + #128 K - c31 0 #128 1 #100 #0 #255 S L3 c13 + #128 K - c32 0 #128 1 #100 #0 #255 S L4 c13 + #128 K - c33 0 #128 1 #100 #0 #255 c30 2 3 4
+
+;; f818: cx_posterize(rgb, step) -> quantize color channels
+f818 ii>i ~ < 1 #1 0 c30 * / c31 0 1 1 * / c32 0 1 1 * / c33 0 1 1
+
+;; f819: cx_tint_white(rgb, alpha_0_255) -> frosted white highlight blend
+f819 ii>i c35 0 c30 #255 #255 #255 c13 1 #0 #255
