@@ -1,36 +1,38 @@
 ;; DitNative / src/glass.dt
-;; iOS-inspired glassmorphism primitives in pure fixed-point Dit
+;; Smooth SDF anti-aliased iOS glassmorphism engine in pure fixed-point Dit
+;; Features: soft drop shadows, backdrop tinting, diagonal specular bevel rim,
+;;           smooth vertical sheen (no step lines), Dynamic Island, floating dock
 ;; Function IDs: f100..f108
 u src/math.dt
 u src/color.dt
 u src/layout.dt
 u src/canvas.dt
+u src/sdf.dt
 
 ;; f100: g_wallpaper(x, y, variant) -> luminous aurora mesh backdrop for glass refraction
 ;; variant: 0=indigo-cyan-violet, 1=ocean-sapphire-pink, 2=emerald-indigo-rose
 f100 iii>i S L3 c38 c30 #8 #10 #28 c30 #18 #14 #44 K 1 #1000 #640 ~ = 2 #0 S L4 c65 - 0 #70 - 1 #130 #220 S L5 c65 - 0 #310 - 1 #260 #230 S L6 c65 - 0 #180 - 1 #500 #250 c36 c36 c36 3 c30 #56 #189 #248 K 4 #145 #255 c30 #167 #139 #250 K 5 #135 #255 c30 #244 #114 #182 K 6 #115 #255 ~ = 2 #1 S L4 c65 - 0 #290 - 1 #120 #230 S L5 c65 - 0 #70 - 1 #360 #240 S L6 c65 - 0 #220 - 1 #540 #210 c36 c36 c36 3 c30 #99 #102 #241 K 4 #150 #255 c30 #236 #72 #153 K 5 #125 #255 c30 #56 #189 #248 K 6 #120 #255 S L4 c65 - 0 #80 - 1 #140 #220 S L5 c65 - 0 #290 - 1 #320 #240 S L6 c65 - 0 #140 - 1 #540 #230 c36 c36 c36 3 c30 #45 #212 #191 K 4 #115 #255 c30 #139 #92 #246 K 5 #140 #255 c30 #244 #114 #182 K 6 #105 #255
 
-;; f101: g_surface(bg, dx, dy, wh_packed) -> frosted translucent glass card with specular bevel
-;; Uses backdrop tinting + diagonal sheen + 2px bright top-left rim highlight
-f101 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c63 1 2 4 5 ~ = 6 #0 #-1 ~ = 6 #1 S L7 c13 - #135 K + 1 2 #85 + 4 5 #34 #140 c35 0 c30 #255 #255 #255 7 S L7 c13 - #60 K + 1 2 #42 + 4 5 #22 #68 c35 0 c30 #236 #244 #255 7
+;; f101: g_surface(bg, dx, dy, wh_packed) -> smooth AA frosted glass card + soft shadow + specular bevel
+f101 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 S L7 c13 - #54 / c143 1 - 2 #6 4 5 #6 #0 #54 c35 0 c30 #6 #8 #18 7 S L7 c13 - #64 K + 1 2 #42 + 4 5 #26 #68 ~ > 6 #-28 S L7 c13 - #150 K + 1 2 #100 + 4 5 #48 #155 c35 0 c35 0 c30 #255 #255 #255 7 c141 6 c35 0 c35 0 c30 #238 #244 #255 7 c141 6
 
-;; f102: g_tint_card(bg, dx, dy, wh_packed) -> brighter frosted glass card for focal panels
-f102 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c63 1 2 4 5 ~ = 6 #0 #-1 ~ = 6 #1 S L7 c13 - #175 K + 1 2 #115 + 4 5 #52 #180 c35 0 c30 #255 #255 #255 7 S L7 c13 - #82 K + 1 2 #52 + 4 5 #32 #88 c35 0 c30 #242 #248 #255 7
+;; f102: g_tint_card(bg, dx, dy, wh_packed) -> brighter smooth AA focal frosted glass card
+f102 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 S L7 c13 - #62 / c143 1 - 2 #7 4 5 #6 #0 #62 c35 0 c30 #6 #8 #18 7 S L7 c13 - #82 K + 1 2 #48 + 4 5 #34 #88 ~ > 6 #-28 S L7 c13 - #182 K + 1 2 #118 + 4 5 #64 #186 c35 0 c35 0 c30 #255 #255 #255 7 c141 6 c35 0 c35 0 c30 #242 #248 #255 7 c141 6
 
-;; f103: g_pill_btn(bg, dx, dy, wh_packed) -> glossy translucent iOS action pill with specular rim
-f103 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 ~ = c66 1 2 4 5 #0 #-1 ~ = c66 - 1 #1 - 2 #1 - 4 #2 - 5 #2 #0 c35 0 c30 #255 #255 #255 ~ < 2 / 5 #2 #195 #115 S L6 c38 c30 #56 #189 #248 c30 #129 #140 #248 K 1 #1000 c11 4 #1 S L7 c35 0 6 #204 ~ < 2 / 5 #3 c35 7 c30 #255 #255 #255 #70 7
+;; f103: g_pill_btn(bg, dx, dy, wh_packed) -> smooth AA glossy pill with continuous vertical sheen (zero harsh line)
+f103 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c144 1 2 4 5 S L7 c141 6 ~ = 7 #0 S L7 c13 - #48 / c144 1 - 2 #4 4 5 #6 #0 #48 c35 0 c30 #8 #12 #28 7 S L7 c38 c30 #56 #189 #248 c30 #129 #140 #248 K 1 #1000 c11 4 #1 S L7 c35 0 7 #208 S L7 c35 7 c30 #255 #255 #255 c13 - #78 K 2 #78 c11 5 #1 #0 #78 ~ > 6 #-24 c35 0 c35 7 c30 #255 #255 #255 #158 c141 6 c35 0 7 c141 6
 
-;; f104: g_island(dx, dy, w, h) -> iOS Dynamic Island capsule with subtle camera lens ring
-f104 iiii>i ~ = c66 0 1 2 3 #0 #-1 S L4 c64 - 0 - 2 #14 - 1 / 3 #2 #5 #2 ~ = 4 #1 c30 #38 #48 #78 ~ = c61 - 0 - 2 #14 - 1 / 3 #2 #3 #1 c30 #18 #26 #52 c30 #8 #10 #16
+;; f104: g_island(dx, dy, w, h) -> smooth AA iOS Dynamic Island capsule with subtle camera lens
+f104 iiii>i S L4 c146 0 1 2 3 ~ = 4 #0 #-1 S L5 c147 - 0 - 2 #14 - 1 / 3 #2 #5 #2 S L6 c149 - 0 - 2 #14 - 1 / 3 #2 #3 S L7 c35 c30 #8 #10 #16 c30 #46 #58 #92 / 5 #2 ~ > 6 #0 c35 7 c30 #24 #36 #72 K 6 #180 #255 7
 
-;; f105: g_switch(bg, dx, dy, is_on) -> iOS frosted pill toggle (52x30) with specular rim & white thumb
-f105 iiii>i S L4 #52 S L5 #30 ~ = c66 1 2 4 5 #0 #-1 S L6 ~ = 3 #0 #15 #37 S L7 c61 - 1 6 - 2 #15 #12 ~ = 7 #1 c30 #255 #255 #255 ~ = 3 #0 ~ = c66 - 1 #1 - 2 #1 #50 #28 #0 c35 0 c30 #255 #255 #255 #110 c35 0 c30 #255 #255 #255 #44 ~ = c66 - 1 #1 - 2 #1 #50 #28 #0 c35 c30 #52 #211 #153 c30 #255 #255 #255 #90 c30 #52 #199 #89
+;; f105: g_switch(bg, dx, dy, is_on) -> smooth AA iOS frosted pill toggle (52x30)
+f105 iiii>i S L4 c144 1 2 #52 #30 S L5 c141 4 ~ = 5 #0 0 S L6 ~ = 3 #0 c35 0 c30 #255 #255 #255 ~ > 4 #-22 #112 #44 ~ > 4 #-22 c35 c30 #52 #199 #89 c30 #255 #255 #255 #96 c30 #52 #199 #89 S L6 c35 0 6 5 S L7 ~ = 3 #0 #15 #37 S L5 c149 - 1 7 - 2 #15 #12 c35 6 c30 #255 #255 #255 5
 
-;; f106: g_slider(bg, dx, dy, wh_pct) -> wh_pct = (w/2)*4096 + pct_0_100 (height fixed 14px)
-f106 iiii>i S L4 * / 3 #4096 #2 S L5 - 3 * / 3 #4096 #4096 S L6 #14 ~ = c66 1 2 4 6 #0 #-1 S L7 K 4 c13 5 #0 #100 #100 ~ < 1 7 S L3 c38 c30 #56 #189 #248 c30 #52 #211 #153 K 1 #1000 c11 4 #1 ~ < 2 #5 c35 3 c30 #255 #255 #255 #76 3 ~ < 2 #2 c35 0 c30 #255 #255 #255 #90 c35 0 c30 #255 #255 #255 #40
+;; f106: g_slider(bg, dx, dy, wh_pct) -> smooth AA frosted track + glowing cyan-mint fill + specular fade
+f106 iiii>i S L4 * / 3 #4096 #2 S L5 - 3 * / 3 #4096 #4096 S L6 c146 1 2 4 #14 ~ = 6 #0 0 S L7 K 4 c13 5 #0 #100 #100 c35 0 ~ < 1 7 c35 c38 c30 #56 #189 #248 c30 #52 #211 #153 K 1 #1000 c11 4 #1 c30 #255 #255 #255 c13 - #72 K 2 #72 #14 #0 #72 c35 0 c30 #255 #255 #255 #44 6
 
-;; f107: g_dock(bg, dx, dy, active_tab) -> floating iOS glass dock (324x56), 3 tab slots
-f107 iiii>i ~ = c66 1 2 #324 #56 #0 #-1 S L4 c101 0 1 2 + * #324 #4096 #56 S L5 + #8 * 3 #104 ~ = c66 - 1 5 - 2 #7 #100 #42 #1 c35 4 c30 #255 #255 #255 #54 4
+;; f107: g_dock(bg, dx, dy, active_tab) -> smooth AA floating iOS glass dock (324x56)
+f107 iiii>i S L4 c144 1 2 #324 #56 S L5 c141 4 ~ = 5 #0 S L5 c13 - #48 / c144 1 - 2 #6 4 #56 #6 #0 #48 c35 0 c30 #6 #8 #18 5 S L6 c101 0 1 2 + * #324 #4096 #56 S L7 + #8 * 3 #104 S L5 c146 - 1 7 - 2 #7 #100 #42 ~ > 5 #0 c35 6 c30 #255 #255 #255 K 5 #62 #255 6
 
-;; f108: g_home_bar(x, y) -> subtle translucent iOS home indicator pill (128x4 at y=628)
-f108 ii>i ~ = c66 - 0 #116 - 1 #628 #128 #4 #0 #-1 c30 #240 #246 #255
+;; f108: g_home_bar(x, y) -> smooth AA translucent iOS home indicator pill (128x4 at y=628)
+f108 ii>i c146 - 0 #116 - 1 #628 #128 #4

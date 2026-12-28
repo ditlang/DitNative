@@ -25,10 +25,13 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/state.dt` | `f80..f87` | Heap-backed reactive state store: `get`, `set`, `inc`, `dec`, `toggle`, `add_clamp`, `reset`, `dispatch` |
 | `src/widgets.dt` | `f90..f97` | `w_card`, `w_card_mode`, `w_button`, `w_progress`, `w_switch`, `w_badge`, `w_char`, `w_header` |
 | `src/glass.dt` | `f100..f108` | iOS glassmorphism: `g_wallpaper`, `g_surface`, `g_tint_card`, `g_pill_btn`, `g_island`, `g_switch`, `g_slider`, `g_dock`, `g_home_bar` |
+| `src/sdf.dt` | `f140..f149`, `f160..f162` | Exact integer `isqrt`, 256-level SDF anti-aliased `circle`, `rrect`, `pill`, `ring`, rounded `segment` |
+| `src/vector_font.dt` | `f171..f177` | Smooth SF-Rounded-style vector stroke glyphs (`D,I,T,N,A,V,E`, `7`, `-`, `+`) & dock icons (`home`, `grid`, `sliders`) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
-| `tests/core_test.dt` | `f150`, `f0` | 65 deterministic assertions |
+| `tests/core_test.dt` | `f150`, `f0` | 61 deterministic core assertions |
+| `tests/glass_test.dt` | `f150`, `f0` | 14 deterministic SDF, vector glyph & glassmorphism assertions |
 
 ## Packing Convention (4-arg ABI)
 

@@ -1,0 +1,44 @@
+;; DitNative / src/sdf.dt
+;; True 256-level SDF anti-aliasing & smooth rounded vector-stroke glyphs in pure Dit
+;; Register-only (slots 0..7) for maximum ARM64 native speed — zero floats
+;; Function IDs: f140..f149, f160..f165
+u src/math.dt
+
+;; f140: isqrt(n) -> exact integer floor(sqrt(n)) via Newton-Raphson
+f140 i>i ~ < 0 #1 #0 ~ < 0 #4 #1 S L1 0 S L2 / + 1 #1 #2 S W < 2 1 S L1 2 L2 / + 2 / 0 2 #2 1
+
+;; f141: sdf_cov(dist_x16) -> 255 inside, smooth 0..255 AA ramp across ~1.4px edge
+f141 i>i c13 - #128 * 0 #12 #0 #255
+
+;; f142: sdf_circle_x16(dx, dy, r) -> signed distance (px * 16), negative inside
+f142 iii>i - c140 * + * 0 0 * 1 1 #256 * 2 #16
+
+;; f160: sdf_corner_x16(qx, qy, r) -> SDF from signed corner offsets qx, qy
+f160 iii>i S L3 c11 0 #0 S L4 c11 1 #0 S L5 c140 * + * 3 3 * 4 4 #256 S L6 c10 c11 0 1 #0 - + 5 * 6 #16 * 2 #16
+
+;; f143: sdf_rrect_x16(dx, dy, w, h) -> signed distance (px * 16) to rounded rect (adaptive radius)
+f143 iiii>i S L4 / 2 #2 S L5 / 3 #2 S L6 c13 / c10 2 3 #5 #6 #22 c160 - c12 - 0 4 - 4 6 - c12 - 1 5 - 5 6 6
+
+;; f144: sdf_pill_x16(dx, dy, w, h) -> signed distance (px * 16) to full capsule/pill
+f144 iiii>i S L4 / 2 #2 S L5 / 3 #2 S L6 c10 4 5 c160 - c12 - 0 4 - 4 6 - c12 - 1 5 - 5 6 6
+
+;; f145: sdf_rrect_cov(dx, dy, w, h) -> smooth 0..255 AA coverage for rounded card
+f145 iiii>i c141 c143 0 1 2 3
+
+;; f146: sdf_pill_cov(dx, dy, w, h) -> smooth 0..255 AA coverage for capsule/pill
+f146 iiii>i c141 c144 0 1 2 3
+
+;; f147: sdf_ring_cov(dx, dy, r, thick) -> smooth 0..255 AA ring stroke coverage
+f147 iiii>i S L4 c142 0 1 2 S L5 + 4 * 3 #16 c13 c10 - #128 * 4 #12 + #128 * 5 #12 #0 #255
+
+;; f149: sdf_circle_cov(dx, dy, r) -> smooth 0..255 AA circle coverage
+f149 iii>i c141 c142 0 1 2
+
+;; f161: seg_dist_x16(px, py, vx, vy) -> rounded projection eliminates horizontal/vertical beading
+f161 iiii>i S L4 + * 2 2 * 3 3 S L5 ~ < 4 #1 #0 c13 K + * 0 2 * 1 3 #1000 4 #0 #1000 S L6 - 0 / + * 2 5 #500 #1000 S L7 - 1 / + * 3 5 #500 #1000 c140 * + * 6 6 * 7 7 #256
+
+;; f148: sdf_seg_cov(px_py, ax_ay, bx_by, thick_x16) -> smooth 0..255 AA rounded vector segment
+f148 iiii>i S L4 / 1 #4096 S L5 - 1 * 4 #4096 S L6 - / 0 #4096 4 S L7 - - 0 * / 0 #4096 #4096 5 c141 - c161 6 7 - / 2 #4096 4 - - 2 * / 2 #4096 #4096 5 3
+
+;; f162: seg_hit(x, y, packed_ab_ignored) - convenience alias for packing (x,y)
+f162 ii>i + * 0 #4096 1

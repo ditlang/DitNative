@@ -1,0 +1,28 @@
+;; DitNative / src/vector_font.dt
+;; Smooth anti-aliased rounded-stroke vector glyphs (SF Pro Rounded feel) in pure Dit
+;; Zero pixel blocks! Uses sdf_seg_cov (f148) with 0..255 alpha coverage and tight bbox guards.
+;; Function IDs: f171..f177
+u src/math.dt
+u src/sdf.dt
+
+;; f171: v_char_dit(ascii, lx, ly, r_x16) -> smooth 0..255 AA coverage for D,I,T,N,A,V,E
+;; Local box: lx in 0..20, ly in 0..28 (baseline y=24, cap height y=4)
+f171 iiii>i ~ < 1 #0 #0 ~ > 1 #20 #0 ~ < 2 #0 #0 ~ > 2 #28 #0 S L4 c162 1 2 ~ = 0 #68 c11 c11 c11 c148 4 #16388 #16408 3 c148 4 #16388 #49156 3 c11 c148 4 #16408 #49176 3 c148 4 #49156 #69641 3 c11 c148 4 #69641 #69651 3 c148 4 #69651 #49176 3 ~ = 0 #73 c148 4 #40964 #40984 3 ~ = 0 #84 c11 c148 4 #12292 #69636 3 c148 4 #40964 #40984 3 ~ = 0 #78 c11 c148 4 #16388 #16408 3 c11 c148 4 #16388 #65560 3 c148 4 #65540 #65560 3 ~ = 0 #65 c11 c148 4 #40964 #12312 3 c11 c148 4 #40964 #69656 3 c148 4 #24593 #57361 3 ~ = 0 #86 c11 c148 4 #12292 #40984 3 c148 4 #69636 #40984 3 ~ = 0 #69 c11 c11 c148 4 #16388 #16408 3 c148 4 #16388 #65540 3 c11 c148 4 #16398 #53262 3 c148 4 #16408 #65560 3 #0
+
+;; f172: v_digit7(lx, ly, r_x16) -> smooth SF-style rounded '7' in 48x64 box
+f172 iii>i ~ < 0 #0 #0 ~ > 0 #48 #0 ~ < 1 #0 #0 ~ > 1 #64 #0 S L3 c162 0 1 c11 c148 3 #32776 #163848 2 c148 3 #163848 #77880 2
+
+;; f173: v_minus(lx, ly, r_x16) -> smooth centered minus stroke in 40x40 box
+f173 iii>i ~ < 0 #0 #0 ~ > 0 #40 #0 ~ < 1 #0 #0 ~ > 1 #40 #0 c148 c162 0 1 #40980 #122900 2
+
+;; f174: v_plus(lx, ly, r_x16) -> smooth centered plus stroke in 40x40 box
+f174 iii>i ~ < 0 #0 #0 ~ > 0 #40 #0 ~ < 1 #0 #0 ~ > 1 #40 #0 S L3 c162 0 1 c11 c148 3 #40980 #122900 2 c148 3 #81930 #81950 2
+
+;; f175: v_icon_home(dx, dy) -> smooth iOS Home icon (24x24 box)
+f175 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 S L2 c162 0 1 c11 c11 c11 c148 2 #12299 #49155 #18 c148 2 #49155 #86027 #18 c11 c148 2 #24587 #24596 #18 c148 2 #73739 #73748 #18 c148 2 #24596 #73748 #18
+
+;; f176: v_icon_grid(dx, dy) -> smooth iOS App Grid icon (24x24 box)
+f176 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 c11 c11 c145 - 0 #2 - 1 #2 #8 #8 c145 - 0 #14 - 1 #2 #8 #8 c11 c145 - 0 #2 - 1 #14 #8 #8 c145 - 0 #14 - 1 #14 #8 #8
+
+;; f177: v_icon_sliders(dx, dy) -> smooth iOS Sliders/Control icon (24x24 box)
+f177 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 S L2 c162 0 1 c11 c11 c148 2 #12294 #86022 #15 c149 - 0 #9 - 1 #6 #3 c11 c11 c148 2 #12300 #86028 #15 c149 - 0 #15 - 1 #12 #3 c11 c148 2 #12306 #86034 #15 c149 - 0 #11 - 1 #18 #3

@@ -1,24 +1,26 @@
 ;; DitNative / examples/counter_app.dt
-;; iOS glassmorphism stateful Counter app in pure Dit (uses reactive state store)
-;; Function IDs: f120..f122, f0
+;; Smooth SDF anti-aliased iOS glassmorphism Counter app in pure Dit (reactive state store)
+;; Function IDs: f120..f123, f0
 u src/math.dt
 u src/color.dt
-u src/font.dt
 u src/layout.dt
 u src/canvas.dt
-u src/theme.dt
 u src/state.dt
-u src/widgets.dt
+u src/sdf.dt
+u src/vector_font.dt
 u src/glass.dt
 
-;; f120: draw_btn_symbol(x, y) -> '-' inside left pill (48,366) and '+' inside right pill (196,366)
-f120 ii>i ~ = c96 - 0 #96 - 1 #388 #45 #4 #1 #1 c96 - 0 #244 - 1 #388 #43 #4
+;; f120: draw_btn_cov(x, y) -> smooth AA vector '-' and '+' inside pill buttons
+f120 ii>i c11 c173 - 0 #86 - 1 #378 #38 c174 - 0 #234 - 1 #378 #38
 
-;; f121: draw_px(x, y, count) -> full iOS glassmorphism 360x640 Counter UI
-f121 iii>i S L3 c100 0 1 #1 S L4 c104 - 0 #126 - 1 #14 #108 #26 S L3 ~ > 4 #-1 4 3 S L4 c102 3 - 0 #24 - 1 #104 + * #312 #4096 #232 S L3 ~ > 4 #-1 4 3 S L4 c103 3 - 0 #48 - 1 #366 + * #116 #4096 #64 S L3 ~ > 4 #-1 4 3 S L4 c103 3 - 0 #196 - 1 #366 + * #116 #4096 #64 S L3 ~ > 4 #-1 4 3 S L4 c101 3 - 0 #114 - 1 #464 + * #132 #4096 #36 S L3 ~ > 4 #-1 4 3 S L4 c107 3 - 0 #18 - 1 #556 #1 S L3 ~ > 4 #-1 4 3 S L4 c108 0 1 S L3 ~ > 4 #-1 4 3 S L5 c16 c12 2 #10 S L6 c96 - 0 #160 - 1 #196 + #48 5 #8 S L3 ~ = 6 #1 c30 #255 #255 #255 3 ~ = c120 0 1 #1 c30 #255 #255 #255 3
+;; f121: draw_dock_icons_cov(x, y)
+f121 ii>i c11 c11 c175 - 0 #64 - 1 #572 c176 - 0 #168 - 1 #572 c177 - 0 #272 - 1 #572
 
-;; f122: render_screen(buf, count)
-f122 ii>i@n S L2 #0 S W < 2 #640 S L3 #0 S W < 3 #360 S L4 c121 3 2 1 S L5 * 3 #3 S L6 [ + 0 5 c31 4 S L6 [ + 0 + 5 #1 c32 4 S L6 [ + 0 + 5 #2 c33 4 L3 + 3 #1 S L7 s #1 0 #1080 L2 + 2 #1 #0
+;; f122: draw_px(x, y, count) -> full smooth SDF iOS glassmorphism 360x640 Counter UI
+f122 iii>i S L3 c100 0 1 #1 S L4 c146 - 0 #126 - 1 #14 #108 #26 S L3 ~ > 4 #0 c35 3 c104 - 0 #126 - 1 #14 #108 #26 4 3 S L3 c102 3 - 0 #24 - 1 #104 + * #312 #4096 #232 S L3 c103 3 - 0 #48 - 1 #366 + * #116 #4096 #64 S L3 c103 3 - 0 #196 - 1 #366 + * #116 #4096 #64 S L3 c101 3 - 0 #114 - 1 #464 + * #132 #4096 #36 S L3 c107 3 - 0 #18 - 1 #556 #1 S L3 c35 3 c30 #255 #255 #255 c121 0 1 S L3 c35 3 c30 #240 #246 #255 K c108 0 1 #220 #255 S L5 c172 - 0 #156 - 1 #188 #56 S L3 c35 3 c30 #255 #255 #255 5 c35 3 c30 #255 #255 #255 c120 0 1
+
+;; f123: render_screen(buf, count)
+f123 ii>i@n S L2 #0 S W < 2 #640 S L3 #0 S W < 3 #360 S L4 c122 3 2 1 S L5 * 3 #3 S L6 [ + 0 5 c31 4 S L6 [ + 0 + 5 #1 c32 4 S L6 [ + 0 + 5 #2 c33 4 L3 + 3 #1 S L7 s #1 0 #1080 L2 + 2 #1 #0
 
 ;; Boot app state, dispatch 7 increments, then render UI
-f0 >v@in S L0 H#1200 S L1 H#16 S L2 c81 1 #0 #0 S L2 c87 1 #1 #0 #7 S L3 c80 1 #0 S P"P6\n360 640\n255\n" c122 0 3
+f0 >v@in S L0 H#1200 S L1 H#16 S L2 c81 1 #0 #0 S L2 c87 1 #1 #0 #7 S L3 c80 1 #0 S P"P6\n360 640\n255\n" c123 0 3

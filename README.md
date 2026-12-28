@@ -14,9 +14,9 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 
 | App | Binary Size | Output | Render Time (M-series) |
 | --- | :---: | :---: | :---: |
-| `examples/hello_app.dt` | ~36 KB | 360×640 `PPM P6` | ~0.22 s |
-| `examples/counter_app.dt` | ~36 KB | 360×640 `PPM P6` | ~0.27 s |
-| `examples/dashboard_app.dt` | ~36 KB | 360×640 `PPM P6` | ~0.29 s |
+| `examples/hello_app.dt` | ~36 KB | 360×640 `PPM P6` | ~1.05 s |
+| `examples/counter_app.dt` | ~36 KB | 360×640 `PPM P6` | ~1.17 s |
+| `examples/dashboard_app.dt` | ~36 KB | 360×640 `PPM P6` | ~1.66 s |
 
 ## Architecture
 
@@ -27,7 +27,8 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 - **`src/canvas.dt`**: 2D primitives (`rect`, adaptive `rrect`, `circle`, `ring`, `soft_glow`, `pill`, `dot_grid`, `border_box`).
 - **`src/state.dt`**: heap-backed reactive state store (`state_get`, `state_set`, `state_inc`, `state_dec`, `state_toggle`, `state_dispatch`).
 - **`src/widgets.dt`**: reusable pure-Dit UI widgets (`w_card`, `w_button`, `w_progress`, `w_switch`, `w_badge`, `w_char`, `w_header`).
-- **`src/glass.dt`**: iOS-style glassmorphism engine — aurora mesh wallpaper backdrop, frosted translucent surfaces with specular rim bevels, glossy pill buttons, Dynamic Island capsule, frosted pill switches, glowing glass sliders, floating glass dock, and Home Indicator.
+- **`src/glass.dt`**: iOS-style glassmorphism engine — aurora mesh wallpaper backdrop, frosted translucent surfaces with soft ambient drop shadows and specular rim bevels, glossy pill buttons with continuous vertical sheen, Dynamic Island capsule, frosted pill switches, glowing glass sliders, floating glass dock, and Home Indicator.
+- **`src/sdf.dt` & `src/vector_font.dt`**: true 256-level SDF anti-aliasing (exact integer `isqrt`, smooth rounded corners/circles/rings/capsules, zero jagged edges) and SF-Rounded-style vector stroke glyphs + dock icons (Home, Grid, Sliders) — zero blocky pixel text.
 
 ## DitNative vs Flutter vs React Native
 
@@ -45,8 +46,8 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 
 ```sh
 ./ditnative list                          # List built-in apps and core modules
-./ditnative check                         # Type & effect check all 14 .dt files
-./ditnative test                          # Run 65/65 deterministic assertions
+./ditnative check                         # Type & effect check all 17 .dt files
+./ditnative test                          # Run 75/75 deterministic assertions (61 core + 14 glass/SDF)
 ./ditnative render hello build/hello.ppm  # Render 360×640 PPM P6 screen
 ./ditnative render-all                    # Render all 3 example screens
 ./ditnative build counter build/counter   # Compile standalone native binary (~36 KB)
@@ -58,7 +59,8 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 - [x] Core fixed-point math, easing, color, font, layout, canvas, theme, state, and widgets in pure Dit
 - [x] 3 example mobile screens (`hello`, `counter`, `dashboard`) rendering `PPM P6`
 - [x] iOS glassmorphism UI revamp (`src/glass.dt`: aurora backdrop, frosted specular cards, Dynamic Island, floating dock)
-- [x] 65/65 deterministic unit assertions (`tests/core_test.dt`)
+- [x] True 256-level SDF anti-aliasing & smooth rounded vector glyphs/icons (`src/sdf.dt`, `src/vector_font.dt`)
+- [x] 75/75 deterministic unit assertions (`tests/core_test.dt` + `tests/glass_test.dt`)
 - [ ] Retained widget tree diffing & dirty-rect partial redraws
 - [ ] Interactive terminal/window event loop (`kqueue` / native macOS window host)
 - [ ] ScrollView, TextInput, Modal, and Navigation Stack widgets
