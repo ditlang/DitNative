@@ -1,0 +1,23 @@
+;; DitNative / src/fitness.dt
+;; Ready-to-use SDF anti-aliased iOS Health, Apple Fitness Rings & Sleep widgets
+;; Function IDs: f440..f444
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f440: gf_activity_rings(bg, dx, dy, r_outer) -> iconic triple concentric Activity Rings (centered at 0,0)
+;; Move (coral-rose), Exercise (lime-emerald), Stand (cyan)
+f440 iiii>i S L4 c147 1 2 3 #9 S L5 c147 1 2 - 3 #12 #9 S L6 c147 1 2 - 3 #24 #9 S L7 c13 K + 1 3 #100 * 3 #2 #0 #100 S L3 c35 0 c30 #255 #69 #58 K 4 ~ < 7 #82 #235 #52 #255 S L3 c35 3 c30 #52 #211 #153 K 5 ~ < 7 #68 #235 #52 #255 c35 3 c30 #56 #189 #248 K 6 ~ < 7 #58 #235 #52 #255
+
+;; f441: gf_ecg_slice(bg, dx, dy, h_center) -> glowing emerald ECG heartbeat crest
+f441 iiii>i S L4 c12 - 2 3 ~ > 4 #4 0 c35 0 c30 #52 #211 #153 c13 - #240 * 4 #55 #0 #240
+
+;; f442: gf_metric_pill(bg, dx, dy, w_kind) -> health metric badge (h=26); w=arg3/4, kind=arg3%4
+f442 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #26 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #255 #69 #58 ~ = 5 #1 c30 #52 #211 #153 ~ = 5 #2 c30 #56 #189 #248 c30 #129 #140 #248 c35 0 7 K 6 #115 #255
+
+;; f443: gf_water_drop(bg, dx, dy, r) -> smooth hydration water droplet (centered at 0,0)
+f443 iiii>i ~ < 1 - #0 3 0 ~ > 1 3 0 ~ < 2 - #0 3 0 ~ > 2 3 0 S L4 c149 1 - 2 / 3 #3 3 S L5 c148 c162 + 1 3 + 2 3 + * 3 #4096 #0 + * 3 #4096 - 3 / 3 #3 * 3 #12 S L6 c11 4 5 ~ = 6 #0 0 c35 0 c30 #56 #189 #248 K 6 #225 #255
+
+;; f444: gf_sleep_stage(bg, dx, dy, w_stage) -> horizontal sleep stage segment (h=16)
+;; stage: 0=awake rose, 1=REM cyan, 2=core blue, 3=deep indigo
+f444 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #16 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #251 #113 #133 ~ = 5 #1 c30 #56 #189 #248 ~ = 5 #2 c30 #99 #102 #241 c30 #79 #70 #229 c35 0 7 K 6 #215 #255

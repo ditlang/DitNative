@@ -1,0 +1,31 @@
+;; DitNative / examples/fitness_app.dt
+;; iOS Glassmorphism Health, Apple Fitness Rings, ECG, Sleep & Tasks showcase (360x640)
+;; Function IDs: f470..f474, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/fitness.dt
+u src/kanban.dt
+u src/effects.dt
+
+;; f470: draw_health_title(x, y) -> smooth SF-Rounded 'HEALTH' centered at y=46
+f470 ii>i S L2 - 0 #108 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #5 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c312 #72 5 3 #22 ~ = 4 #1 c171 #69 5 3 #22 ~ = 4 #2 c171 #65 5 3 #22 ~ = 4 #3 c312 #76 5 3 #22 ~ = 4 #4 c171 #84 5 3 #22 c312 #72 5 3 #22
+
+;; f471: draw_ecg_card(x, y, bg) -> glowing emerald ECG card + sleep stage bar + hydration pill
+f471 iii>i S L3 c101 2 - 0 #20 - 1 #238 + * #320 #4096 #88 S L4 - 0 #36 ~ < 4 #0 3 ~ > 4 #286 3 S L5 c16 4 #48 S L6 ~ = 5 #18 #260 ~ = 5 #20 #298 ~ = 5 #22 #278 #282 S L3 c441 3 4 1 6 S L3 c444 3 - 0 #36 - 1 #342 + * #70 #4 #3 S L3 c444 3 - 0 #112 - 1 #342 + * #82 #4 #2 S L3 c444 3 - 0 #200 - 1 #342 + * #56 #4 #1 S L3 c444 3 - 0 #262 - 1 #342 + * #62 #4 #0 c443 3 - 0 #48 - 1 #394 #12
+
+;; f472: draw_tasks(x, y, bg) -> priority task cards + overlapping team avatar stack
+f472 iii>i S L3 c450 2 - 0 #20 - 1 #430 + * #320 #4 #2 S L3 c450 3 - 0 #20 - 1 #488 + * #320 #4 #1 S L3 c450 3 - 0 #20 - 1 #546 + * #320 #4 #3 c452 3 - 0 #266 - 1 #454 #12
+
+;; f473: draw_px(x, y) -> full 360x640 Health & Fitness Liquid-Glass screen
+f473 ii>i S L2 c100 0 1 #0 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c464 2 - 0 #20 - 1 #86 + * #320 #4096 #136 S L2 c440 2 - 0 #96 - 1 #154 #46 S L2 c442 2 - 0 #182 - 1 #112 + * #134 #4 #0 S L2 c442 2 - 0 #182 - 1 #146 + * #112 #4 #1 S L2 c442 2 - 0 #182 - 1 #180 + * #96 #4 #2 S L2 c471 0 1 2 S L2 c472 0 1 2 S L2 c35 2 c30 #255 #255 #255 c470 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f474: render_screen(buf)
+f474 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c473 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c474 0

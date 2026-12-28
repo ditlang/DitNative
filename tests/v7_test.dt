@@ -1,0 +1,14 @@
+;; DitNative / tests/v7_test.dt
+;; Deterministic pure-Dit assertions for fitness (f440..f444), kanban (f450..f454), effects (f460..f464)
+u src/math.dt
+u src/color.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/fitness.dt
+u src/kanban.dt
+u src/effects.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c442 #0 #0 #0 + * #80 #4 #0 #0 S L0 + 0 c150 c443 #0 #40 #40 #10 #0 S L0 + 0 c150 c444 #0 #0 #0 + * #60 #4 #2 #0 S L0 + 0 c150 c450 #0 #0 #0 + * #200 #4 #2 #0 S L0 + 0 c150 c451 #0 #30 #30 #1 #0 S L0 + 0 c150 c453 #0 #50 #0 + * #100 #128 #20 #0 S L0 + 0 c150 c454 #0 #30 #30 #1 #0 S L0 + 0 c150 c460 #0 #180 #320 + * #360 #4096 #640 #0 S L0 + 0 c150 c462 #0 #100 #100 #20 #0 S L0 + 0 c150 c463 #0 #100 #100 + * #20 #4 #1 #0 S L0 + 0 c150 c464 #0 #0 #0 + * #100 #4096 #60 #0 ~ = 0 #11 P"ok: 11/11 v7 (fitness, kanban & effects) assertions passed\n" P"FAIL\n"

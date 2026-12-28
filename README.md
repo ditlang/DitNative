@@ -8,9 +8,9 @@ Instead of shipping a Dart VM/Skia engine or a JS runtime + native bridge, **Dit
 
 Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditnative render-all`):
 
-| Hello | Counter | Dashboard | Kit | Sheets | Media | Wallet | Social | Analytics |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| ![Hello](docs/hello.png) | ![Counter](docs/counter.png) | ![Dashboard](docs/dashboard.png) | ![Kit](docs/kit.png) | ![Sheets](docs/sheets.png) | ![Media](docs/media.png) | ![Wallet](docs/wallet.png) | ![Social](docs/social.png) | ![Analytics](docs/analytics.png) |
+| Hello | Counter | Dashboard | Kit | Sheets | Media | Wallet | Social | Analytics | Fitness |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ![Hello](docs/hello.png) | ![Counter](docs/counter.png) | ![Dashboard](docs/dashboard.png) | ![Kit](docs/kit.png) | ![Sheets](docs/sheets.png) | ![Media](docs/media.png) | ![Wallet](docs/wallet.png) | ![Social](docs/social.png) | ![Analytics](docs/analytics.png) | ![Fitness](docs/fitness.png) |
 
 | App | Binary Size | Output | Render Time (M-series) |
 | --- | :---: | :---: | :---: |
@@ -36,6 +36,7 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 - **`src/vector_alpha.dt`, `src/calendar.dt` & `src/commerce.dt`**: completes the full **A–Z** smooth SF-Rounded vector font, plus calendar day cells (`normal`/`today`/`selected`/`muted`), event dots, date-range pill, analog glass clock face & hands, vertical timeline nodes, iridescent Apple-Card-style bank card (with EMV chip & contactless arcs), pricing pill, cart badge, verified badge, gradient story rings, and QR finder pattern.
 - **`src/icons.dt`, `src/chat.dt` & `src/weather.dt`**: 10 SF-Symbols-style smooth anti-aliased vector icons (`heart`, `star`, `bell`, `check`, `close`, `back`, `search`, `settings`, `lock`, `mail`), outgoing/incoming glass chat bubbles, animated typing dots, presence dot (`online`/`away`/`busy`/`offline`), reaction pill, floating message composer bar, glowing sun orb, frosted cloud, dynamic battery indicator, cellular signal bars, and weather temperature gradient capsule.
 - **`src/a11y.dt`, `src/data_viz.dt` & `src/nav.dt`**: accessibility luminance & auto-contrast foreground picker (`a11y_luma`, `a11y_auto_fg`, `a11y_focus_ring`, `a11y_min_tap`), donut ring chart, translucent area chart with glowing crest, semicircular gauge arc, GitHub-style heatmap tiles, segmented meter blocks, legend orbs, translucent nav top bar, pill tabs, step progress bars, sidebar nav items, and 3D frosted keyboard keycaps.
+- **`src/fitness.dt`, `src/kanban.dt` & `src/effects.dt`**: triple concentric Apple Fitness rings (Move/Exercise/Stand), glowing ECG heartbeat crest, health metric pills, hydration water droplet, sleep stage bars, priority-striped task cards, overlapping team avatar stack, radial vignette, deterministic film grain, specular light spots, composable aurora blobs, and iridescent Liquid-Glass prismatic rim cards.
 
 ## DitNative vs Flutter vs React Native
 
@@ -53,10 +54,10 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 
 ```sh
 ./ditnative list                          # List built-in apps and core modules
-./ditnative check                         # Type & effect check all 47 .dt files
-./ditnative test                          # Run 160/160 deterministic assertions across 8 suites
+./ditnative check                         # Type & effect check all 52 .dt files
+./ditnative test                          # Run 171/171 deterministic assertions across 9 suites
 ./ditnative render hello build/hello.ppm  # Render 360×640 PPM P6 screen
-./ditnative render-all                    # Render all 9 example screens
+./ditnative render-all                    # Render all 10 example screens
 ./ditnative build counter build/counter   # Compile standalone native binary (~36 KB)
 ./ditnative bench                         # Print binary sizes and render timings
 ```
@@ -75,7 +76,8 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 - [x] Full **A–Z** smooth vector font, Calendar/Clock/Timeline kit & Fintech/Wallet kit (`src/vector_alpha.dt`, `src/calendar.dt`, `src/commerce.dt`)
 - [x] SF-Symbols-style icons, Chat/Messaging kit & Weather/System widgets (`src/icons.dt`, `src/chat.dt`, `src/weather.dt`)
 - [x] Accessibility (`a11y.dt`), advanced data viz (`data_viz.dt`) & app chrome/keycaps (`nav.dt`)
-- [x] 160/160 deterministic unit assertions across 8 suites
+- [x] Apple Fitness rings, ECG, sleep stages (`fitness.dt`), task cards/avatar stack (`kanban.dt`) & Liquid-Glass prism effects (`effects.dt`)
+- [x] 171/171 deterministic unit assertions across 9 suites
 - [ ] Retained widget tree diffing & dirty-rect partial redraws
 - [ ] Interactive terminal/window event loop (`kqueue` / native macOS window host)
 - [ ] ScrollView, TextInput, Modal, and Navigation Stack widgets

@@ -51,6 +51,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/data_viz.dt` | `f410..f415` | `dv_donut_ring`, `dv_area_slice`, `dv_gauge_arc`, `dv_heat_cell`, `dv_meter_seg`, `dv_legend_dot` |
 | `src/nav.dt` | `f420..f424` | `gn_top_bar`, `gn_tab_pill`, `gn_step_bar`, `gn_sidebar_item`, `gn_kbd_key` |
 | `examples/analytics_app.dt` | `f430..f434`, `f0` | Donut chart, gauge, heatmap, area chart, legend, pill tabs, step bars & keycaps (360×640 PPM P6) |
+| `src/fitness.dt` | `f440..f444` | `gf_activity_rings`, `gf_ecg_slice`, `gf_metric_pill`, `gf_water_drop`, `gf_sleep_stage` |
+| `src/kanban.dt` | `f450..f454` | `gk_task_card`, `gk_priority_dot`, `gk_avatar_stack`, `gk_divider_gap`, `gk_check_pill` |
+| `src/effects.dt` | `f460..f464` | `gx_vignette`, `gx_grain`, `gx_specular_spot`, `gx_aurora_blob`, `gx_prism_card` |
+| `examples/fitness_app.dt` | `f470..f474`, `f0` | Apple Fitness rings, ECG waveform, sleep stages, task cards, avatar stack & prism card (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -62,6 +66,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v4_test.dt` | `f150`, `f0` | 13 deterministic vector alpha, calendar & commerce assertions (verifies `f310..f345`) |
 | `tests/v5_test.dt` | `f150`, `f0` | 12 deterministic icons, chat & weather assertions (verifies `f360..f384`) |
 | `tests/v6_test.dt` | `f150`, `f0` | 14 deterministic a11y, data_viz & nav assertions (verifies `f400..f424`) |
+| `tests/v7_test.dt` | `f150`, `f0` | 11 deterministic fitness, kanban & effects assertions (verifies `f440..f464`) |
 
 ## Packing Convention (4-arg ABI)
 

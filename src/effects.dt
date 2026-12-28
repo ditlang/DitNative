@@ -1,0 +1,22 @@
+;; DitNative / src/effects.dt
+;; Composable Liquid-Glass visual polish: vignette, deterministic grain, specular spot, aurora & prism rim
+;; Function IDs: f460..f464
+u src/math.dt
+u src/color.dt
+u src/canvas.dt
+u src/sdf.dt
+
+;; f460: gx_vignette(bg, x, y, wh_packed) -> soft radial edge darkening
+f460 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c12 - 1 / 4 #2 S L7 c12 - 2 / 5 #2 c35 0 c30 #4 #6 #14 c13 K + * 6 6 * 7 7 #120 + * / 4 #2 / 4 #2 * / 5 #2 / 5 #2 #0 #120
+
+;; f461: gx_grain(bg, x, y, amt_0_32) -> subtle deterministic pseudo-random film grain
+f461 iiii>i S L4 c16 + * 1 #73856093 * 2 #19349663 #17 S L5 c16 4 #2 S L6 c13 3 #0 #32 c35 0 ~ = 5 #0 c30 #255 #255 #255 c30 #0 #0 #0 K 6 / c16 4 #16 #1 #16
+
+;; f462: gx_specular_spot(bg, dx, dy, r) -> soft glossy light reflection orb (centered at 0,0)
+f462 iiii>i S L4 c65 1 2 3 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 / 4 #3
+
+;; f463: gx_aurora_blob(bg, dx, dy, r_col) -> composable aurora glow; r=arg3/4, col=arg3%4
+f463 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c65 1 2 4 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #56 #189 #248 ~ = 5 #1 c30 #167 #139 #250 ~ = 5 #2 c30 #244 #114 #182 c30 #45 #212 #191 c35 0 7 / 6 #2
+
+;; f464: gx_prism_card(bg, dx, dy, wh_packed) -> Liquid-Glass card with iridescent prismatic border rim
+f464 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 S L3 c38 c38 c30 #56 #189 #248 c30 #167 #139 #250 K 1 #1000 c11 4 #1 c30 #244 #114 #182 K 2 #1000 c11 5 #1 c35 0 ~ > 6 #-26 3 c30 #242 #248 #255 ~ > 6 #-26 #195 #52
