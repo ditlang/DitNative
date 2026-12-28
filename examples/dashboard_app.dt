@@ -1,5 +1,5 @@
 ;; DitNative / examples/dashboard_app.dt
-;; Multi-card mobile dashboard UI (progress bars, toggle switches, bottom nav) in pure Dit
+;; iOS glassmorphism Control Center dashboard in pure Dit (glass tiles, sliders, switches, dock)
 ;; Function IDs: f130..f132, f0
 u src/math.dt
 u src/color.dt
@@ -8,12 +8,13 @@ u src/layout.dt
 u src/canvas.dt
 u src/theme.dt
 u src/widgets.dt
+u src/glass.dt
 
-;; f130: draw_dash_cards(x, y, base_col) -> top stat tiles + main progress card + toggles
-f130 iii>i S L3 2 S L4 c90 - 0 #20 - 1 #84 #152 #104 S L3 ~ > 4 #-1 4 3 S L4 c90 - 0 #188 - 1 #84 #152 #104 S L3 ~ > 4 #-1 4 3 S L4 c90 - 0 #20 - 1 #208 #320 #150 S L3 ~ > 4 #-1 4 3 S L4 c93 - 0 #40 - 1 #244 + * #280 #4096 #16 #84 S L3 ~ > 4 #-1 4 3 S L4 c93 - 0 #40 - 1 #280 + * #280 #4096 #16 #62 S L3 ~ > 4 #-1 4 3 S L4 c93 - 0 #40 - 1 #316 + * #280 #4096 #16 #91 S L3 ~ > 4 #-1 4 3 S L4 c90 - 0 #20 - 1 #378 #320 #140 S L3 ~ > 4 #-1 4 3 S L4 c94 - 0 #270 - 1 #402 + * #50 #4096 #28 #1 S L3 ~ > 4 #-1 4 3 S L4 c94 - 0 #270 - 1 #446 + * #50 #4096 #28 #0 S L3 ~ > 4 #-1 4 3 S L4 c94 - 0 #270 - 1 #486 + * #50 #4096 #28 #1 ~ > 4 #-1 4 3
+;; f130: draw_dash_cards(x, y, bg) -> 2 glass stat tiles + slider card + iOS switch panel
+f130 iii>i S L3 2 S L4 c101 3 - 0 #20 - 1 #72 + * #154 #4096 #102 S L3 ~ > 4 #-1 4 3 S L4 c101 3 - 0 #186 - 1 #72 + * #154 #4096 #102 S L3 ~ > 4 #-1 4 3 S L4 c101 3 - 0 #20 - 1 #190 + * #320 #4096 #160 S L3 ~ > 4 #-1 4 3 S L4 c106 3 - 0 #40 - 1 #222 + * #140 #4096 #84 S L3 ~ > 4 #-1 4 3 S L4 c106 3 - 0 #40 - 1 #262 + * #140 #4096 #62 S L3 ~ > 4 #-1 4 3 S L4 c106 3 - 0 #40 - 1 #302 + * #140 #4096 #91 S L3 ~ > 4 #-1 4 3 S L4 c102 3 - 0 #20 - 1 #366 + * #320 #4096 #168 S L3 ~ > 4 #-1 4 3 S L4 c105 3 - 0 #268 - 1 #392 #1 S L3 ~ > 4 #-1 4 3 S L4 c105 3 - 0 #268 - 1 #436 #0 S L3 ~ > 4 #-1 4 3 S L4 c105 3 - 0 #268 - 1 #480 #1 ~ > 4 #-1 4 3
 
-;; f131: draw_px(x, y) -> full 360x640 Dashboard UI
-f131 ii>i S L2 c70 #0 S L3 c97 1 #64 #0 #1 S L2 ~ > 3 #-1 3 2 S L2 c130 0 1 2 S L3 c90 - 0 #0 - 1 #584 #360 #56 S L2 ~ > 3 #-1 3 2 S L3 c95 - 0 #38 - 1 #600 + * #72 #4096 #24 c74 #0 ~ > 3 #-1 3 2
+;; f131: draw_px(x, y) -> full iOS glassmorphism 360x640 Dashboard UI
+f131 ii>i S L2 c100 0 1 #2 S L3 c104 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #-1 3 2 S L2 c130 0 1 2 S L3 c64 - 0 #97 - 1 #123 #26 #5 S L2 ~ = 3 #1 c30 #56 #189 #248 2 S L3 c64 - 0 #263 - 1 #123 #26 #5 S L2 ~ = 3 #1 c30 #52 #211 #153 2 S L3 c107 2 - 0 #18 - 1 #556 #2 S L2 ~ > 3 #-1 3 2 S L3 c108 0 1 ~ > 3 #-1 3 2
 
 ;; f132: render_screen(buf)
 f132 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c131 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0

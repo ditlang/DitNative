@@ -1,5 +1,5 @@
 ;; DitNative / examples/counter_app.dt
-;; Classic Flutter/React Native Counter app in pure Dit (uses reactive state store)
+;; iOS glassmorphism stateful Counter app in pure Dit (uses reactive state store)
 ;; Function IDs: f120..f122, f0
 u src/math.dt
 u src/color.dt
@@ -9,12 +9,13 @@ u src/canvas.dt
 u src/theme.dt
 u src/state.dt
 u src/widgets.dt
+u src/glass.dt
 
-;; f120: draw_btn_symbol(x, y) -> '-' inside left btn (84,376) and '+' inside right btn (220,376)
-f120 ii>i ~ = c96 - 0 #102 - 1 #394 #45 #4 #1 #1 c96 - 0 #238 - 1 #394 #43 #4
+;; f120: draw_btn_symbol(x, y) -> '-' inside left pill (48,366) and '+' inside right pill (196,366)
+f120 ii>i ~ = c96 - 0 #96 - 1 #388 #45 #4 #1 #1 c96 - 0 #244 - 1 #388 #43 #4
 
-;; f121: draw_px(x, y, count) -> 360x640 Counter UI
-f121 iii>i S L3 c70 #0 S L4 c97 1 #64 #0 #1 S L3 ~ > 4 #-1 4 3 S L4 c90 - 0 #24 - 1 #110 #312 #220 S L3 ~ > 4 #-1 4 3 S L4 c92 - 0 #64 - 1 #368 + * #96 #4096 #72 #0 S L3 ~ > 4 #-1 4 3 S L4 c92 - 0 #200 - 1 #368 + * #96 #4096 #72 #0 S L3 ~ > 4 #-1 4 3 S L4 c95 - 0 #120 - 1 #476 + * #120 #4096 #34 c75 #0 S L3 ~ > 4 #-1 4 3 S L5 c16 c12 2 #10 S L6 c96 - 0 #160 - 1 #185 + #48 5 #8 S L3 ~ = 6 #1 c74 #0 3 ~ = c120 0 1 #1 c76 #0 3
+;; f121: draw_px(x, y, count) -> full iOS glassmorphism 360x640 Counter UI
+f121 iii>i S L3 c100 0 1 #1 S L4 c104 - 0 #126 - 1 #14 #108 #26 S L3 ~ > 4 #-1 4 3 S L4 c102 3 - 0 #24 - 1 #104 + * #312 #4096 #232 S L3 ~ > 4 #-1 4 3 S L4 c103 3 - 0 #48 - 1 #366 + * #116 #4096 #64 S L3 ~ > 4 #-1 4 3 S L4 c103 3 - 0 #196 - 1 #366 + * #116 #4096 #64 S L3 ~ > 4 #-1 4 3 S L4 c101 3 - 0 #114 - 1 #464 + * #132 #4096 #36 S L3 ~ > 4 #-1 4 3 S L4 c107 3 - 0 #18 - 1 #556 #1 S L3 ~ > 4 #-1 4 3 S L4 c108 0 1 S L3 ~ > 4 #-1 4 3 S L5 c16 c12 2 #10 S L6 c96 - 0 #160 - 1 #196 + #48 5 #8 S L3 ~ = 6 #1 c30 #255 #255 #255 3 ~ = c120 0 1 #1 c30 #255 #255 #255 3
 
 ;; f122: render_screen(buf, count)
 f122 ii>i@n S L2 #0 S W < 2 #640 S L3 #0 S W < 3 #360 S L4 c121 3 2 1 S L5 * 3 #3 S L6 [ + 0 5 c31 4 S L6 [ + 0 + 5 #1 c32 4 S L6 [ + 0 + 5 #2 c33 4 L3 + 3 #1 S L7 s #1 0 #1080 L2 + 2 #1 #0
