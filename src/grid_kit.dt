@@ -1,0 +1,33 @@
+;; DitNative / src/grid_kit.dt
+;; 10 responsive grid, span, safe-area & alignment helpers (f920..f929)
+u src/math.dt
+
+;; f920: gk_cols_bp(w) -> responsive column count (1/2/3/4)
+f920 i>i ~ < 0 #480 #1 ~ < 0 #768 #2 ~ < 0 #1080 #3 #4
+
+;; f921: gk_span_w(col_w, span, gap) -> width across span columns
+f921 iii>i + * 0 1 * c11 - 1 #1 #0 2
+
+;; f922: gk_cell_x(origin, col, col_w, gap) -> cell start X
+f922 iiii>i + 0 * 1 + 2 3
+
+;; f923: gk_cell_y(origin, row, row_h, gap) -> cell start Y
+f923 iiii>i + 0 * 1 + 2 3
+
+;; f924: gk_center_span(container, span_w) -> centered X/Y offset
+f924 ii>i / - 0 1 #2
+
+;; f925: gk_safe_bottom(h) -> home indicator safe inset (34 tall mobile, else 12)
+f925 i>i ~ < 0 #600 #12 #34
+
+;; f926: gk_pad_x(w) -> responsive horizontal padding (16/24/32)
+f926 i>i ~ < 0 #480 #16 ~ < 0 #900 #24 #32
+
+;; f927: gk_pad_y(h) -> responsive vertical padding (12/16/24)
+f927 i>i ~ < 0 #600 #12 ~ < 0 #900 #16 #24
+
+;; f928: gk_min_card_w(w) -> sensible minimum card width
+f928 i>i c11 0 #140
+
+;; f929: gk_max_container(w) -> cap content width for desktop readability
+f929 i>i c10 0 #1200

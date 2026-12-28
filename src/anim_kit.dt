@@ -1,0 +1,33 @@
+;; DitNative / src/anim_kit.dt
+;; 10 pure fixed-point motion, loop & easing curve helpers (f910..f919)
+u src/math.dt
+
+;; f910: ak_ping_pong(t, period) -> 0..1000..0 repeating wave
+f910 ii>i ~ < 1 #1 #0 S L2 c16 0 1 S L3 / 1 #2 ~ < 2 3 K 2 #1000 c11 3 #1 K - 1 2 #1000 c11 3 #1
+
+;; f911: ak_saw(t, period) -> 0..1000 sawtooth loop
+f911 ii>i ~ < 1 #1 #0 K c16 0 1 #1000 1
+
+;; f912: ak_triangle(t, period) -> symmetric 0..1000 triangle wave
+f912 ii>i c910 0 1
+
+;; f913: ak_step_hold(t, step) -> quantized stair-step progression
+f913 ii>i ~ < 1 #1 0 * / 0 1 1
+
+;; f914: ak_delay(frame, wait) -> clamped delayed frame (>= 0)
+f914 ii>i c11 - 0 1 #0
+
+;; f915: ak_loop(frame, total) -> modulo wrapped frame index
+f915 ii>i ~ < 1 #1 #0 c16 0 1
+
+;; f916: ak_ease_in_cubic(t_0_1000) -> t^3 normalized easing
+f916 i>i S L1 c13 0 #0 #1000 K K 1 1 #1000 1 #1000
+
+;; f917: ak_ease_out_quart(t_0_1000) -> 1 - (1-t)^4 easing
+f917 i>i S L1 - #1000 c13 0 #0 #1000 S L2 K 1 1 #1000 - #1000 K 2 2 #1000
+
+;; f918: ak_mix_pct(a, b, pct_0_100) -> integer blend by percent
+f918 iii>i + 0 K - 1 0 c13 2 #0 #100 #100
+
+;; f919: ak_blink(frame, period) -> 1 on first half, 0 on second half
+f919 ii>i ~ < 1 #1 #0 ~ < c16 0 1 / 1 #2 #1 #0

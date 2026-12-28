@@ -1,0 +1,35 @@
+;; DitNative / src/profile_kit.dt
+;; 10 ready-to-use SDF anti-aliased profile, account & badge UI components (f940..f949)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f940: pk_cover_grad(bg, dx, dy, wh_packed) -> rounded gradient profile cover banner
+f940 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 S L3 c38 c30 #56 #189 #248 c30 #167 #139 #250 K 1 #1000 c11 4 #1 c35 0 3 K 7 #215 #255
+
+;; f941: pk_avatar_lg(bg, dx, dy, r) -> large circular gradient profile avatar + bevel rim
+f941 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c147 1 2 3 #3 S L6 c38 c30 #56 #189 #248 c30 #244 #114 #182 K + 1 3 #1000 * 3 #2 c35 c35 0 6 K 4 #235 #255 c30 #255 #255 #255 K 5 #175 #255
+
+;; f942: pk_verified_sm(bg, dx, dy, r) -> cyan verified checkmark dot
+f942 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #240 #255
+
+;; f943: pk_pro_pill(bg, dx, dy, w) -> violet PRO badge pill (h=20)
+f943 iiii>i S L4 c146 1 2 3 #20 ~ = 4 #0 0 c35 0 c30 #139 #92 #246 K 4 #225 #255
+
+;; f944: pk_follow_btn(bg, dx, dy, w_following) -> follow/following pill button (h=32)
+f944 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #32 ~ = 6 #0 0 c35 0 ~ = 5 #1 c30 #255 #255 #255 c30 #56 #189 #248 K 6 ~ = 5 #1 #75 #230 #255
+
+;; f945: pk_stat_pill(bg, dx, dy, w) -> frosted profile stat container pill (h=36)
+f945 iiii>i S L4 c145 1 2 3 #36 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #46 #255
+
+;; f946: pk_bio_line(bg, dx, dy, w) -> slim frosted bio placeholder line (h=8)
+f946 iiii>i S L4 c146 1 2 3 #8 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #72 #255
+
+;; f947: pk_social_dot(bg, dx, dy, idx) -> social link icon orb (r=12)
+f947 iiii>i S L4 c149 1 2 #12 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #244 #114 #182 ~ = 3 #2 c30 #167 #139 #250 c30 #52 #211 #153 c35 0 5 K 4 #220 #255
+
+;; f948: pk_level_bar(bg, dx, dy, w_pct) -> profile XP level bar (h=8)
+f948 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #8 ~ = 6 #0 0 S L7 K 4 5 #100 c35 0 ~ < 1 7 c30 #251 #191 #36 c30 #255 #255 #255 K 6 ~ < 1 7 #235 #46 #255
+
+;; f949: pk_crown_orb(bg, dx, dy, r) -> gleaming gold badge orb
+f949 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #251 #191 #36 K 4 #245 #255

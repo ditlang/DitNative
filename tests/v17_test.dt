@@ -1,0 +1,16 @@
+;; DitNative / tests/v17_test.dt
+;; Deterministic assertions for anim_kit (f910..f919), grid_kit (f920..f929),
+;; chart_kit (f930..f939), profile_kit (f940..f949), system_kit (f950..f959)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/anim_kit.dt
+u src/grid_kit.dt
+u src/chart_kit.dt
+u src/profile_kit.dt
+u src/system_kit.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c910 #0 #100 #0 S L0 + 0 c150 c910 #50 #100 #1000 S L0 + 0 c150 c911 #50 #100 #500 S L0 + 0 c150 c913 #37 #10 #30 S L0 + 0 c150 c914 #5 #10 #0 S L0 + 0 c150 c915 #12 #10 #2 S L0 + 0 c150 c916 #1000 #1000 S L0 + 0 c150 c917 #0 #0 S L0 + 0 c150 c918 #0 #200 #50 #100 S L0 + 0 c150 c919 #10 #100 #1 S L0 + 0 c150 c920 #360 #1 S L0 + 0 c150 c920 #600 #2 S L0 + 0 c150 c920 #900 #3 S L0 + 0 c150 c920 #1280 #4 S L0 + 0 c150 c921 #100 #2 #12 #212 S L0 + 0 c150 c922 #16 #2 #100 #10 #236 S L0 + 0 c150 c924 #360 #200 #80 S L0 + 0 c150 c925 #640 #34 S L0 + 0 c150 c926 #360 #16 S L0 + 0 c150 c928 #80 #140 S L0 + 0 c150 c929 #1600 #1200 S L0 + 0 c150 c934 #0 #30 #30 #6 #0 S L0 + 0 c150 c938 #0 #0 #5 #10 #0 S L0 + 0 c150 c942 #0 #20 #20 #6 #0 S L0 + 0 c150 c949 #0 #20 #20 #6 #0 S L0 + 0 c150 c953 #0 #30 #30 #1 #0 S L0 + 0 c150 c954 #0 #30 #30 #1 #0 S L0 + 0 c150 c956 #0 #30 #30 #1 #0 S L0 + 0 c150 c959 #0 #30 #30 #1 #0 ~ = 0 #29 P"ok: 29/29 v17 (50 new features & components) assertions passed\n" P"FAIL\n"

@@ -1,0 +1,35 @@
+;; DitNative / src/system_kit.dt
+;; 10 ready-to-use SDF anti-aliased OS/system chrome & Control Center components (f950..f959)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f950: yk_notch_sm(bg, dx, dy, w) -> compact Dynamic Island pill (h=22)
+f950 iiii>i S L4 c146 1 2 3 #22 ~ = 4 #0 0 c35 0 c30 #8 #10 #16 K 4 #245 #255
+
+;; f951: yk_home_pill_sm(bg, dx, dy, w) -> slim Home Indicator pill (h=4)
+f951 iiii>i S L4 c146 1 2 3 #4 ~ = 4 #0 0 c35 0 c30 #240 #246 #255 K 4 #215 #255
+
+;; f952: yk_wifi_arc(bg, dx, dy, r) -> upper Wi-Fi signal arc
+f952 iiii>i ~ > 2 #0 0 S L4 c147 1 2 3 #2 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #225 #255
+
+;; f953: yk_bt_dot(bg, dx, dy, on) -> Bluetooth status orb (r=12)
+f953 iiii>i S L4 c149 1 2 #12 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #10 #132 #255 K 4 ~ = 3 #0 #65 #235 #255
+
+;; f954: yk_dnd_moon(bg, dx, dy, on) -> Do Not Disturb orb (r=12)
+f954 iiii>i S L4 c149 1 2 #12 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #139 #92 #246 K 4 ~ = 3 #0 #65 #235 #255
+
+;; f955: yk_airdrop_ring(bg, dx, dy, r) -> concentric AirDrop radar rings
+f955 iiii>i S L4 c11 c147 1 2 3 #2 c147 1 2 / 3 #2 #2 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #225 #255
+
+;; f956: yk_flash_orb(bg, dx, dy, on) -> flashlight quick-toggle orb (r=16)
+f956 iiii>i S L4 c149 1 2 #16 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #251 #191 #36 K 4 ~ = 3 #0 #58 #235 #255
+
+;; f957: yk_volume_bar(bg, dx, dy, w_pct) -> horizontal system volume bar (h=10)
+f957 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #10 ~ = 6 #0 0 S L7 K 4 5 #100 c35 0 c30 #255 #255 #255 K 6 ~ < 1 7 #235 #52 #255
+
+;; f958: yk_bright_bar(bg, dx, dy, w_pct) -> horizontal brightness bar (h=10)
+f958 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #10 ~ = 6 #0 0 S L7 K 4 5 #100 c35 0 ~ < 1 7 c30 #254 #240 #138 c30 #255 #255 #255 K 6 ~ < 1 7 #235 #52 #255
+
+;; f959: yk_lock_dot(bg, dx, dy, locked) -> lock status orb (r=12)
+f959 iiii>i S L4 c149 1 2 #12 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #52 #211 #153 c30 #255 #69 #58 K 4 #230 #255

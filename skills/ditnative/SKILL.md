@@ -9,10 +9,10 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 
 ## Commands
 - `./ditnative list` — list built-in apps and core modules
-- `./ditnative check` — type & effect check all 105 `.dt` files
-- `./ditnative test` — run 328 deterministic assertions across 19 test suites
-- `./ditnative render catalog [out.ppm]` — render 100-Component Catalog (`f800..f899`)
-- `./ditnative render-all` — render all 19 example screens
+- `./ditnative check` — type & effect check all 112 `.dt` files
+- `./ditnative test` — run 357 deterministic assertions across 20 test suites
+- `./ditnative render showcase [out.ppm]` — render Profile, Charts & System Control (`f910..f959`)
+- `./ditnative render-all` — render all 20 example screens
 - `./ditnative build <app> [out]` — compile standalone native binary (~36 KB)
 - `./ditnative bench` — print binary sizes and render timings
 
@@ -37,6 +37,7 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 - `src/ai_ui.dt` (`f720..f724`), `src/music_eq.dt` (`f730..f734`), `src/theme_ext.dt` (`f740..f744`)
 - `src/video.dt` (`f760..f764`), `src/finance.dt` (`f770..f774`), `src/typography.dt` (`f780..f784`)
 - v16 100-component pack (`f800..f899`): `math_ext`, `color_ext`, `shapes_ext`, `input_kit`, `nav_kit`, `feedback_kit`, `media_kit`, `data_kit`, `social_kit`, `layout_kit`
+- v17 50-component pack (`f910..f959`): `anim_kit`, `grid_kit`, `chart_kit`, `profile_kit`, `system_kit`
 
 ## Widget Contract
 - Pure functions returning packed `0x00RRGGBB` when opaque, `-1` when transparent.

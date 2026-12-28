@@ -98,6 +98,12 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/social_kit.dt` | `f880..f889` | 10 social/chat widgets (`avatar_sm/md`, `story_dot`, `online_ring`, `like_pill`, `reply_bar`, `msg_dot`, `typing_bar`, `share_pill`, `mention_tag`) |
 | `src/layout_kit.dt` | `f890..f899` | 10 layout helpers (`pad2`, `center_y`, `row_w`, `col_h`, `aspect_w`, `clamp_box`, `inset_pos`, `inset_size`, `margin_x`, `snap_step`) |
 | `examples/catalog_app.dt` | `f900..f904`, `f0` | 100-Component Catalog showcase (12 imports, 125 functions, 360×640 PPM P6) |
+| `src/anim_kit.dt` | `f910..f919` | 10 motion/easing helpers (`ping_pong`, `saw`, `triangle`, `step_hold`, `delay`, `loop`, `ease_in_cubic`, `ease_out_quart`, `mix_pct`, `blink`) |
+| `src/grid_kit.dt` | `f920..f929` | 10 grid/safe-area helpers (`cols_bp`, `span_w`, `cell_x`, `cell_y`, `center_span`, `safe_bottom`, `pad_x`, `pad_y`, `min_card_w`, `max_container`) |
+| `src/chart_kit.dt` | `f930..f939` | 10 chart/gauge primitives (`bar_cyan/mint/rose/amber`, `dot_plot`, `ring_sm/md`, `bar_track`, `tick_h/v`) |
+| `src/profile_kit.dt` | `f940..f949` | 10 profile widgets (`cover_grad`, `avatar_lg`, `verified_sm`, `pro_pill`, `follow_btn`, `stat_pill`, `bio_line`, `social_dot`, `level_bar`, `crown_orb`) |
+| `src/system_kit.dt` | `f950..f959` | 10 system/CC widgets (`notch_sm`, `home_pill_sm`, `wifi_arc`, `bt_dot`, `dnd_moon`, `airdrop_ring`, `flash_orb`, `volume_bar`, `bright_bar`, `lock_dot`) |
+| `examples/showcase_app.dt` | `f960..f964`, `f0` | Profile, charts & system quick-toggles showcase (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -120,6 +126,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v15_test.dt` | `f150`, `f0` | 13 deterministic video, finance & typography assertions (verifies `f760..f784`) |
 | `tests/v16_logic_test.dt` | `f150`, `f0` | 33 deterministic assertions (`math_ext`, `color_ext`, `shapes_ext`, `layout_kit`) |
 | `tests/v16_ui_test.dt` | `f150`, `f0` | 26 deterministic assertions (60 UI components across 6 kit modules) |
+| `tests/v17_test.dt` | `f150`, `f0` | 29 deterministic assertions (`anim_kit`, `grid_kit`, `chart_kit`, `profile_kit`, `system_kit`) |
 
 ## Packing Convention (4-arg ABI)
 

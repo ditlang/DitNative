@@ -1,0 +1,27 @@
+;; DitNative / examples/showcase_app.dt
+;; iOS Glassmorphism Profile, Mini Charts & System Quick-Toggles showcase (360x640, pure Dit)
+;; Function IDs: f960..f964, f0
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/glass.dt
+u src/chart_kit.dt
+u src/profile_kit.dt
+u src/system_kit.dt
+
+;; f960: draw_profile(x, y, bg) -> cover banner + large avatar + verified + PRO + follow + stats
+f960 iii>i S L3 c940 2 - 0 #20 - 1 #66 + * #320 #4096 #84 S L3 c941 3 - 0 #66 - 1 #150 #32 S L3 c942 3 - 0 #90 - 1 #172 #9 S L3 c943 3 - 0 #114 - 1 #162 #42 S L3 c944 3 - 0 #232 - 1 #156 + * #104 #2 #1 S L3 c946 3 - 0 #28 - 1 #198 #168 S L3 c948 3 - 0 #28 - 1 #216 + * #210 #128 #78 S L3 c945 3 - 0 #20 - 1 #238 #98 S L3 c945 3 - 0 #131 - 1 #238 #98 c945 3 - 0 #242 - 1 #238 #98
+
+;; f961: draw_charts(x, y, bg) -> frosted mini chart card with colored bars & KPI rings
+f961 iii>i S L3 c101 2 - 0 #20 - 1 #294 + * #320 #4096 #134 S L3 c930 3 - 0 #44 - 1 #346 #64 S L3 c931 3 - 0 #68 - 1 #328 #82 S L3 c932 3 - 0 #92 - 1 #354 #56 S L3 c933 3 - 0 #116 - 1 #336 #74 S L3 c930 3 - 0 #140 - 1 #318 #92 S L3 c935 3 - 0 #212 - 1 #360 #72 c936 3 - 0 #282 - 1 #360 #84
+
+;; f962: draw_sys(x, y, bg) -> frosted Control Center quick-toggle orbs + volume/brightness bars
+f962 iii>i S L3 c101 2 - 0 #20 - 1 #448 + * #320 #4096 #156 S L3 c953 3 - 0 #58 - 1 #486 #1 S L3 c954 3 - 0 #104 - 1 #486 #1 S L3 c955 3 - 0 #150 - 1 #486 #13 S L3 c956 3 - 0 #204 - 1 #486 #1 S L3 c959 3 - 0 #260 - 1 #486 #0 S L3 c952 3 - 0 #308 - 1 #494 #16 S L3 c957 3 - 0 #38 - 1 #536 + * #284 #128 #76 c958 3 - 0 #38 - 1 #564 + * #284 #128 #62
+
+;; f963: draw_px(x, y) -> full 360x640 Profile, Charts & System Control screen
+f963 ii>i S L2 c100 0 1 #0 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c960 0 1 2 S L2 c961 0 1 2 S L2 c962 0 1 2 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f964: render_screen(buf)
+f964 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c963 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c964 0

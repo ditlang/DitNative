@@ -1,0 +1,35 @@
+;; DitNative / src/chart_kit.dt
+;; 10 ready-to-use SDF anti-aliased chart & gauge primitives (f930..f939)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f930: ck_bar_cyan(bg, dx, dy, h) -> rounded cyan bar (w=14)
+f930 iiii>i S L4 c146 1 2 #14 3 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #230 #255
+
+;; f931: ck_bar_mint(bg, dx, dy, h) -> rounded mint/emerald bar (w=14)
+f931 iiii>i S L4 c146 1 2 #14 3 ~ = 4 #0 0 c35 0 c30 #52 #211 #153 K 4 #230 #255
+
+;; f932: ck_bar_rose(bg, dx, dy, h) -> rounded rose/coral bar (w=14)
+f932 iiii>i S L4 c146 1 2 #14 3 ~ = 4 #0 0 c35 0 c30 #244 #114 #182 K 4 #230 #255
+
+;; f933: ck_bar_amber(bg, dx, dy, h) -> rounded amber bar (w=14)
+f933 iiii>i S L4 c146 1 2 #14 3 ~ = 4 #0 0 c35 0 c30 #251 #191 #36 K 4 #230 #255
+
+;; f934: ck_dot_plot(bg, dx, dy, r) -> crisp cyan plot data dot
+f934 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #240 #255
+
+;; f935: ck_ring_sm(bg, dx, dy, pct) -> small KPI ring (r=16)
+f935 iiii>i S L4 c147 1 2 #16 #4 ~ = 4 #0 0 c35 0 ~ < c13 K + 1 #16 #100 #32 #0 #100 3 c30 #56 #189 #248 c30 #255 #255 #255 K 4 ~ < c13 K + 1 #16 #100 #32 #0 #100 3 #230 #48 #255
+
+;; f936: ck_ring_md(bg, dx, dy, pct) -> medium KPI ring (r=24)
+f936 iiii>i S L4 c147 1 2 #24 #5 ~ = 4 #0 0 c35 0 ~ < c13 K + 1 #24 #100 #48 #0 #100 3 c30 #167 #139 #250 c30 #255 #255 #255 K 4 ~ < c13 K + 1 #24 #100 #48 #0 #100 3 #230 #48 #255
+
+;; f937: ck_bar_track(bg, dx, dy, w) -> frosted horizontal track (h=10)
+f937 iiii>i S L4 c146 1 2 3 #10 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #44 #255
+
+;; f938: ck_tick_h(bg, dx, dy, w) -> slim 1px horizontal axis tick
+f938 iiii>i ~ ! 2 #0 0 ~ < 1 #0 0 ~ > 1 3 0 c35 0 c30 #255 #255 #255 #72
+
+;; f939: ck_tick_v(bg, dx, dy, h) -> slim 1px vertical axis tick
+f939 iiii>i ~ ! 1 #0 0 ~ < 2 #0 0 ~ > 2 3 0 c35 0 c30 #255 #255 #255 #72
