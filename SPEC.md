@@ -59,6 +59,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/settings.dt` | `f490..f494` | `gs_icon_tile`, `gs_section_card`, `gs_profile_banner`, `gs_slider_knob`, `gs_chevron_right` |
 | `src/dialogs.dt` | `f500..f504` | `gd_empty_orb`, `gd_banner_strip`, `gd_action_btn`, `gd_badge_label`, `gd_ring_pulse` |
 | `examples/settings_app.dt` | `f510..f514`, `f0` | iOS Settings, colored icon tiles, profile banner, data table & action buttons (360×640 PPM P6) |
+| `src/maps.dt` | `f520..f524` | `gmp_map_bg`, `gmp_pin`, `gmp_user_dot`, `gmp_route_dot`, `gmp_compass` |
+| `src/notifications.dt` | `f530..f534` | `gn_notif_card`, `gn_app_icon_sm`, `gn_unread_dot`, `gn_stack_peek`, `gn_live_pill` |
+| `src/text_layout.dt` | `f540..f544` | `tl_char`, `tl_glyph_adv`, `tl_measure`, `tl_center_x`, `tl_truncate_count` |
+| `examples/maps_app.dt` | `f550..f554`, `f0` | Maps, route pins, compass, Live Activity pill & stacked Lockscreen notifications (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -72,6 +76,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v6_test.dt` | `f150`, `f0` | 14 deterministic a11y, data_viz & nav assertions (verifies `f400..f424`) |
 | `tests/v7_test.dt` | `f150`, `f0` | 11 deterministic fitness, kanban & effects assertions (verifies `f440..f464`) |
 | `tests/v8_test.dt` | `f150`, `f0` | 12 deterministic table, settings & dialogs assertions (verifies `f480..f504`) |
+| `tests/v9_test.dt` | `f150`, `f0` | 12 deterministic maps, notifications & text_layout assertions (verifies `f520..f544`) |
 
 ## Packing Convention (4-arg ABI)
 

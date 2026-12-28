@@ -1,0 +1,22 @@
+;; DitNative / src/notifications.dt
+;; Ready-to-use SDF anti-aliased iOS Lockscreen notification stack & Live Activity pills
+;; Function IDs: f530..f534
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f530: gn_notif_card(bg, dx, dy, wh_packed) -> frosted iOS notification card + shadow
+f530 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 S L7 c13 - #62 / c143 1 - 2 #6 4 5 #6 #0 #62 c35 0 c30 #6 #8 #18 7 c35 0 c30 #244 #248 #255 ~ > 6 #-24 #162 #78
+
+;; f531: gn_app_icon_sm(bg, dx, dy, kind) -> 30x30 rounded mini app icon inside notifications
+f531 iiii>i S L4 c145 1 2 #30 #30 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #52 #211 #153 ~ = 3 #2 c30 #244 #114 #182 ~ = 3 #3 c30 #251 #191 #36 c30 #129 #140 #248 c35 0 5 K 4 #235 #255
+
+;; f532: gn_unread_dot(bg, dx, dy, r) -> glowing blue unread indicator dot (centered at 0,0)
+f532 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #245 #255
+
+;; f533: gn_stack_peek(bg, dx, dy, wh_packed) -> peeking stacked card layer behind front notification
+f533 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 c35 0 c30 #232 #240 #255 ~ > 6 #-20 #92 #38
+
+;; f534: gn_live_pill(bg, dx, dy, w_kind) -> Dynamic Island / Live Activity pill (h=24)
+;; kind: 0=emerald LIVE, 1=cyan ETA, 2=coral REC
+f534 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #24 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #52 #211 #153 ~ = 5 #1 c30 #56 #189 #248 c30 #255 #69 #58 c35 0 7 K 6 #195 #255

@@ -29,6 +29,7 @@ resolve_app() {
     analytics) echo "examples/analytics_app.dt" ;;
     fitness) echo "examples/fitness_app.dt" ;;
     settings) echo "examples/settings_app.dt" ;;
+    maps) echo "examples/maps_app.dt" ;;
     *) echo "$1" ;;
   esac
 }
@@ -51,13 +52,14 @@ DitNative Apps & Examples:
   analytics  examples/analytics_app.dt  Donut chart, gauge, heatmap, area chart & nav chrome (360x640, pure Dit)
   fitness    examples/fitness_app.dt    Apple Fitness rings, ECG, sleep stages, tasks & prism card (360x640, pure Dit)
   settings   examples/settings_app.dt   iOS Settings, icon tiles, data table & semantic buttons (360x640, pure Dit)
+  maps       examples/maps_app.dt       Maps, route pins, compass, Live Activity & notif stack (360x640, pure Dit)
 
 Core Modules (src/):
-  math.dt, easing.dt, color.dt, font.dt, layout.dt, canvas.dt, theme.dt, state.dt, widgets.dt, sdf.dt, vector_font.dt, glass.dt, components.dt, gesture.dt, anim.dt, overlays.dt, charts.dt, scroll.dt, vector_digits.dt, forms.dt, media.dt, vector_alpha.dt, calendar.dt, commerce.dt, icons.dt, chat.dt, weather.dt, a11y.dt, data_viz.dt, nav.dt, fitness.dt, kanban.dt, effects.dt, table.dt, settings.dt, dialogs.dt
+  math.dt, easing.dt, color.dt, font.dt, layout.dt, canvas.dt, theme.dt, state.dt, widgets.dt, sdf.dt, vector_font.dt, glass.dt, components.dt, gesture.dt, anim.dt, overlays.dt, charts.dt, scroll.dt, vector_digits.dt, forms.dt, media.dt, vector_alpha.dt, calendar.dt, commerce.dt, icons.dt, chat.dt, weather.dt, a11y.dt, data_viz.dt, nav.dt, fitness.dt, kanban.dt, effects.dt, table.dt, settings.dt, dialogs.dt, maps.dt, notifications.dt, text_layout.dt
 EOF
     ;;
   check)
-    for f in src/math.dt src/easing.dt src/color.dt src/font.dt src/layout.dt src/canvas.dt src/theme.dt src/state.dt src/widgets.dt src/sdf.dt src/vector_font.dt src/glass.dt src/components.dt src/gesture.dt src/anim.dt src/overlays.dt src/charts.dt src/scroll.dt src/vector_digits.dt src/forms.dt src/media.dt src/vector_alpha.dt src/calendar.dt src/commerce.dt src/icons.dt src/chat.dt src/weather.dt src/a11y.dt src/data_viz.dt src/nav.dt src/fitness.dt src/kanban.dt src/effects.dt src/table.dt src/settings.dt src/dialogs.dt examples/hello_app.dt examples/counter_app.dt examples/dashboard_app.dt examples/kit_app.dt examples/sheets_app.dt examples/media_app.dt examples/wallet_app.dt examples/social_app.dt examples/analytics_app.dt examples/fitness_app.dt examples/settings_app.dt tests/core_test.dt tests/glass_test.dt tests/components_test.dt tests/extras_test.dt tests/v3_test.dt tests/v4_test.dt tests/v5_test.dt tests/v6_test.dt tests/v7_test.dt tests/v8_test.dt; do
+    for f in src/math.dt src/easing.dt src/color.dt src/font.dt src/layout.dt src/canvas.dt src/theme.dt src/state.dt src/widgets.dt src/sdf.dt src/vector_font.dt src/glass.dt src/components.dt src/gesture.dt src/anim.dt src/overlays.dt src/charts.dt src/scroll.dt src/vector_digits.dt src/forms.dt src/media.dt src/vector_alpha.dt src/calendar.dt src/commerce.dt src/icons.dt src/chat.dt src/weather.dt src/a11y.dt src/data_viz.dt src/nav.dt src/fitness.dt src/kanban.dt src/effects.dt src/table.dt src/settings.dt src/dialogs.dt src/maps.dt src/notifications.dt src/text_layout.dt examples/hello_app.dt examples/counter_app.dt examples/dashboard_app.dt examples/kit_app.dt examples/sheets_app.dt examples/media_app.dt examples/wallet_app.dt examples/social_app.dt examples/analytics_app.dt examples/fitness_app.dt examples/settings_app.dt examples/maps_app.dt tests/core_test.dt tests/glass_test.dt tests/components_test.dt tests/extras_test.dt tests/v3_test.dt tests/v4_test.dt tests/v5_test.dt tests/v6_test.dt tests/v7_test.dt tests/v8_test.dt tests/v9_test.dt; do
       echo "checking $f"
       "$DIT_BIN" check "$f"
     done
@@ -73,6 +75,7 @@ EOF
     "$DIT_BIN" run tests/v6_test.dt
     "$DIT_BIN" run tests/v7_test.dt
     "$DIT_BIN" run tests/v8_test.dt
+    "$DIT_BIN" run tests/v9_test.dt
     ;;
   build)
     SRC="$(resolve_app "${1:-hello}")"
@@ -93,13 +96,13 @@ EOF
     ls -lh "$OUT"
     ;;
   render-all)
-    for app in hello counter dashboard kit sheets media wallet social analytics fitness settings; do
+    for app in hello counter dashboard kit sheets media wallet social analytics fitness settings maps; do
       "$0" render "$app" "build/${app}.ppm"
     done
     ;;
   bench)
     mkdir -p build
-    for app in hello counter dashboard kit sheets media wallet social analytics fitness settings; do
+    for app in hello counter dashboard kit sheets media wallet social analytics fitness settings maps; do
       SRC="$(resolve_app "$app")"
       BIN="build/${app}_bin"
       "$DIT_BIN" build "$SRC" "$BIN"

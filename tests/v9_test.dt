@@ -1,0 +1,15 @@
+;; DitNative / tests/v9_test.dt
+;; Deterministic pure-Dit assertions for maps (f520..f524), notifications (f530..f534), text_layout (f540..f544)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/maps.dt
+u src/notifications.dt
+u src/text_layout.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c541 #10 #24 S L0 + 0 c150 c542 #4 #10 #96 S L0 + 0 c150 c543 #360 #4 #10 #132 S L0 + 0 c150 c544 #200 #24 #8 S L0 + 0 c150 c540 #65 #10 #4 #22 #255 S L0 + 0 c150 c540 #87 #3 #4 #22 #255 S L0 + 0 c150 c521 #0 #40 #40 #1 #0 S L0 + 0 c150 c523 #0 #30 #30 #1 #0 S L0 + 0 c150 c524 #0 #40 #40 #20 #0 S L0 + 0 c150 c531 #0 #0 #0 #0 #0 S L0 + 0 c150 c532 #0 #20 #20 #5 #0 S L0 + 0 c150 c534 #0 #0 #0 + * #80 #4 #1 #0 ~ = 0 #12 P"ok: 12/12 v9 (maps, notifications & text_layout) assertions passed\n" P"FAIL\n"

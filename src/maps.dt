@@ -1,0 +1,22 @@
+;; DitNative / src/maps.dt
+;; Ready-to-use SDF anti-aliased iOS glassmorphism Maps, Pins, Compass & Location widgets
+;; Function IDs: f520..f524
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f520: gmp_map_bg(bg, x, y, step) -> sleek dark-mode map backdrop with subtle street grid
+f520 iiii>i S L4 c16 1 3 S L5 c16 2 3 S L6 ~ < 4 #2 #1 ~ < 5 #2 #1 #0 S L7 ~ = c16 + 1 / 2 #3 * 3 #2 #0 #1 #0 ~ > 6 #0 c35 0 c30 #120 #148 #210 #46 ~ > 7 #0 c35 0 c30 #56 #189 #248 #34 0
+
+;; f521: gmp_pin(bg, dx, dy, kind) -> glowing teardrop map pin (centered at head 0,0)
+;; kind: 0=cyan, 1=coral, 2=emerald, 3=violet
+f521 iiii>i ~ < 1 #-20 0 ~ > 1 #20 0 ~ < 2 #-20 0 ~ > 2 #32 0 S L4 c149 1 2 #12 S L5 c148 c162 + 1 #20 + 2 #20 #81940 #81958 #18 S L6 c11 4 5 ~ = 6 #0 0 S L7 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #255 #69 #58 ~ = 3 #2 c30 #52 #211 #153 c30 #167 #139 #250 S L3 c35 0 7 K 6 #240 #255 c35 3 c30 #255 #255 #255 K c149 1 2 #5 #235 #255
+
+;; f522: gmp_user_dot(bg, dx, dy, r) -> iOS blue current-location dot + white ring + accuracy halo
+f522 iiii>i S L4 c149 1 2 * 3 #3 S L5 c149 1 2 3 S L6 c147 1 2 3 #3 S L7 c35 0 c30 #56 #189 #248 K 4 #46 #255 S L7 c35 7 c30 #10 #132 #255 K 5 #245 #255 c35 7 c30 #255 #255 #255 K 6 #235 #255
+
+;; f523: gmp_route_dot(bg, dx, dy, active) -> glowing route waypoint bead (r=4)
+f523 iiii>i S L4 c149 1 2 #4 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #56 #189 #248 K 4 ~ = 3 #0 #115 #235 #255
+
+;; f524: gmp_compass(bg, dx, dy, r) -> frosted circular compass badge with red-north / white-south needle
+f524 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c147 1 2 3 #2 S L6 c35 c35 0 c30 #255 #255 #255 K 4 #52 #255 c30 #255 #255 #255 K 5 #135 #255 ~ < c12 1 #3 ~ < c12 2 / 3 #2 c35 6 ~ < 2 #0 c30 #255 #69 #58 c30 #240 #246 #255 #225 6 6

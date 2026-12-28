@@ -1,0 +1,31 @@
+;; DitNative / examples/maps_app.dt
+;; iOS Glassmorphism Maps, Compass, Live Activity & Stacked Notifications showcase (360x640)
+;; Function IDs: f550..f554, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/maps.dt
+u src/notifications.dt
+u src/text_layout.dt
+
+;; f550: draw_maps_title(x, y) -> smooth SF-Rounded 'MAPS' centered using tl_center_x
+f550 ii>i S L2 - 0 c543 #360 #4 #10 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #3 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c540 #77 5 3 #22 ~ = 4 #1 c540 #65 5 3 #22 ~ = 4 #2 c540 #80 5 3 #22 c540 #83 5 3 #22
+
+;; f551: draw_route(x, y, bg) -> glowing route dots from user location to destination pin
+f551 iii>i S L3 c523 2 - 0 #104 - 1 #294 #1 S L3 c523 3 - 0 #132 - 1 #266 #1 S L3 c523 3 - 0 #162 - 1 #240 #1 S L3 c523 3 - 0 #194 - 1 #218 #1 S L3 c523 3 - 0 #226 - 1 #196 #1 c523 3 - 0 #252 - 1 #178 #0
+
+;; f552: draw_notifs(x, y, bg) -> stacked Lockscreen notification cards + mini app icons + unread dot
+f552 iii>i S L3 c533 2 - 0 #38 - 1 #498 + * #284 #4096 #72 S L3 c533 3 - 0 #28 - 1 #474 + * #304 #4096 #76 S L3 c530 3 - 0 #20 - 1 #436 + * #320 #4096 #88 S L3 c531 3 - 0 #36 - 1 #465 #0 S L3 c532 3 - 0 #320 - 1 #454 #5 S L3 c534 3 - 0 #140 - 1 #394 + * #80 #4 #1 c530 3 - 0 #20 - 1 #556 + * #320 #4096 #56
+
+;; f553: draw_px(x, y) -> full 360x640 Maps & Live Activity screen
+f553 ii>i S L2 c100 0 1 #0 S L2 c520 2 0 1 #36 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c551 0 1 2 S L2 c522 2 - 0 #82 - 1 #316 #10 S L2 c521 2 - 0 #262 - 1 #158 #1 S L2 c524 2 - 0 #314 - 1 #104 #22 S L2 c552 0 1 2 S L2 c35 2 c30 #255 #255 #255 c550 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f554: render_screen(buf)
+f554 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c553 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c554 0

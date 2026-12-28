@@ -9,10 +9,10 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 
 ## Commands
 - `./ditnative list` — list built-in apps and core modules
-- `./ditnative check` — type & effect check all 57 `.dt` files
-- `./ditnative test` — run 183 deterministic assertions across 10 test suites
-- `./ditnative render <hello|counter|dashboard|kit|sheets|media|wallet|social|analytics|fitness|settings> [out.ppm]` — render 360×640 `PPM P6` screen
-- `./ditnative render-all` — render all 11 example screens
+- `./ditnative check` — type & effect check all 62 `.dt` files
+- `./ditnative test` — run 195 deterministic assertions across 11 test suites
+- `./ditnative render <hello|counter|dashboard|kit|sheets|media|wallet|social|analytics|fitness|settings|maps> [out.ppm]` — render 360×640 `PPM P6` screen
+- `./ditnative render-all` — render all 12 example screens
 - `./ditnative build <app> [out]` — compile standalone native binary (~36 KB)
 - `./ditnative bench` — print binary sizes and render timings
 
@@ -29,6 +29,7 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 - `src/a11y.dt` (`f400..f404`), `src/data_viz.dt` (`f410..f415`), `src/nav.dt` (`f420..f424`)
 - `src/fitness.dt` (`f440..f444`), `src/kanban.dt` (`f450..f454`), `src/effects.dt` (`f460..f464`)
 - `src/table.dt` (`f480..f484`), `src/settings.dt` (`f490..f494`), `src/dialogs.dt` (`f500..f504`)
+- `src/maps.dt` (`f520..f524`), `src/notifications.dt` (`f530..f534`), `src/text_layout.dt` (`f540..f544`)
 
 ## Widget Contract
 - Pure functions returning packed `0x00RRGGBB` when opaque, `-1` when transparent.

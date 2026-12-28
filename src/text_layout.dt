@@ -1,0 +1,21 @@
+;; DitNative / src/text_layout.dt
+;; Unified A-Z vector glyph dispatcher & text measurement/centering helpers
+;; Function IDs: f540..f544
+u src/math.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+
+;; f540: tl_char(ascii, lx, ly, r_x16) -> unified smooth A-Z SF-Rounded vector glyph
+f540 iiii>i S L4 c171 0 1 2 3 ~ > 4 #0 4 c312 0 1 2 3
+
+;; f541: tl_glyph_adv(scale_x10) -> horizontal advance per character (24px at scale 1.0)
+f541 i>i K #24 c11 0 #1 #10
+
+;; f542: tl_measure(char_count, scale_x10) -> total pixel width of label
+f542 ii>i ~ < 0 #1 #0 * 0 c541 1
+
+;; f543: tl_center_x(container_w, char_count, scale_x10) -> centered start X coordinate
+f543 iii>i / - 0 c542 1 2 #2
+
+;; f544: tl_truncate_count(max_w, char_adv) -> max chars fitting inside max_w
+f544 ii>i ~ < 1 #1 #0 / c11 0 #0 1
