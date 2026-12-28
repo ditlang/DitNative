@@ -1,0 +1,32 @@
+;; DitNative / examples/studio_app.dt
+;; iOS Glassmorphism Pro Camera, Studio Editor & Photo Gallery showcase (360x640, pure Dit)
+;; Function IDs: f590..f594, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/text_layout.dt
+u src/camera.dt
+u src/editor.dt
+u src/gallery.dt
+
+;; f590: draw_studio_title(x, y) -> smooth SF-Rounded 'STUDIO' centered via tl_center_x
+f590 ii>i S L2 - 0 c543 #360 #6 #10 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #5 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c540 #83 5 3 #22 ~ = 4 #1 c540 #84 5 3 #22 ~ = 4 #2 c540 #85 5 3 #22 ~ = 4 #3 c540 #68 5 3 #22 ~ = 4 #4 c540 #73 5 3 #22 c540 #79 5 3 #22
+
+;; f591: draw_viewfinder(x, y, bg) -> aurora photo tile + rule-of-thirds + amber focus reticle + level bar
+f591 iii>i S L3 c580 2 - 0 #20 - 1 #116 + + * #320 #256 * #40 #4 #1 S L3 c560 3 - 0 #20 - 1 #116 + * #320 #4096 #160 S L3 c563 3 - 0 #180 - 1 #196 #56 S L3 c564 3 - 0 #180 - 1 #196 #1 c570 3 - 0 #36 - 1 #98 #5
+
+;; f592: draw_palette_gallery(x, y, bg) -> rainbow hue slider + 6 swatches + 3 photo thumbnails
+f592 iii>i S L3 c574 2 - 0 #20 - 1 #294 + * #320 #128 #50 S L3 c573 3 - 0 #20 - 1 #324 #0 S L3 c573 3 - 0 #79 - 1 #324 #1 S L3 c573 3 - 0 #138 - 1 #324 #2 S L3 c573 3 - 0 #197 - 1 #324 #3 S L3 c573 3 - 0 #256 - 1 #324 #4 S L3 c573 3 - 0 #314 - 1 #324 #5 S L3 c580 3 - 0 #20 - 1 #368 + + * #100 #256 * #20 #4 #0 S L3 c580 3 - 0 #130 - 1 #368 + + * #100 #256 * #20 #4 #2 S L3 c580 3 - 0 #240 - 1 #368 + + * #100 #256 * #20 #4 #3 S L3 c581 3 - 0 #104 - 1 #384 #1 S L3 c581 3 - 0 #214 - 1 #384 #0 c582 3 - 0 #290 - 1 #408 #12
+
+;; f593: draw_px(x, y) -> full 360x640 Pro Camera & Studio Editor screen
+f593 ii>i S L2 c100 0 1 #0 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c591 0 1 2 S L2 c592 0 1 2 S L2 c562 2 - 0 #132 - 1 #486 #0 S L2 c562 2 - 0 #180 - 1 #486 #1 S L2 c562 2 - 0 #228 - 1 #486 #0 S L2 c561 2 - 0 #180 - 1 #556 #1 S L2 c35 2 c30 #255 #255 #255 c590 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f594: render_screen(buf)
+f594 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c593 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c594 0

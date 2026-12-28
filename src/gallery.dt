@@ -1,0 +1,22 @@
+;; DitNative / src/gallery.dt
+;; Ready-to-use SDF anti-aliased photo gallery tiles, selection badges & media overlays
+;; Function IDs: f580..f584
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f580: ggl_photo_tile(bg, dx, dy, wh_var) -> iridescent gradient photo tile
+;; wh_var packed: use fixed 100x80? No: w=arg3/256, h=(arg3%256)/4*4, var=arg3%4
+f580 iiii>i S L4 / 3 #256 S L5 * / - 3 * 4 #256 #4 #4 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 S L3 - 3 * / 3 #4 #4 ~ = 3 #0 c38 c30 #251 #146 #60 c30 #244 #63 #94 K + 1 2 #1000 + 4 5 ~ = 3 #1 c38 c30 #56 #189 #248 c30 #99 #102 #241 K + 1 2 #1000 + 4 5 ~ = 3 #2 c38 c30 #45 #212 #191 c30 #16 #185 #129 K + 1 2 #1000 + 4 5 c38 c30 #139 #92 #246 c30 #236 #72 #153 K + 1 2 #1000 + 4 5 c35 0 c35 3 c30 #255 #255 #255 ~ > 6 #-22 #135 #0 7
+
+;; f581: ggl_select_check(bg, dx, dy, selected) -> circular gallery multi-select overlay badge (r=10)
+f581 iiii>i S L4 c149 1 2 #10 ~ = 4 #0 0 S L5 c147 1 2 #10 #2 ~ = 3 #0 c35 0 c30 #255 #255 #255 K 5 #175 #255 S L6 c35 0 c30 #10 #132 #255 K 4 #240 #255 ~ < 1 #-8 6 ~ > 1 #8 6 ~ < 2 #-8 6 ~ > 2 #8 6 c35 6 c30 #255 #255 #255 c11 c148 c162 + 1 #8 + 2 #8 #12296 #28684 #18 c148 c162 + 1 #8 + 2 #8 #28684 #49156 #18
+
+;; f582: ggl_video_badge(bg, dx, dy, r) -> translucent dark play badge for video thumbnails
+f582 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #8 #10 #20 K 4 #185 #255
+
+;; f583: ggl_scrubber_dot(bg, dx, dy, r) -> glowing timeline playhead dot
+f583 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #255 #255 #255 K 4 #245 #255
+
+;; f584: ggl_aspect_card(bg, dx, dy, wh_packed) -> crisp frosted photo frame border
+f584 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 c35 0 c30 #255 #255 #255 ~ > 6 #-22 #145 #0

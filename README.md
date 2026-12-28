@@ -12,9 +12,9 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | ![Hello](docs/hello.png) | ![Counter](docs/counter.png) | ![Dashboard](docs/dashboard.png) | ![Kit](docs/kit.png) | ![Sheets](docs/sheets.png) | ![Media](docs/media.png) |
 
-| Wallet | Social | Analytics | Fitness | Settings | Maps |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| ![Wallet](docs/wallet.png) | ![Social](docs/social.png) | ![Analytics](docs/analytics.png) | ![Fitness](docs/fitness.png) | ![Settings](docs/settings.png) | ![Maps](docs/maps.png) |
+| Wallet | Social | Analytics | Fitness | Settings | Maps | Studio |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ![Wallet](docs/wallet.png) | ![Social](docs/social.png) | ![Analytics](docs/analytics.png) | ![Fitness](docs/fitness.png) | ![Settings](docs/settings.png) | ![Maps](docs/maps.png) | ![Studio](docs/studio.png) |
 
 | App | Binary Size | Output | Render Time (M-series) |
 | --- | :---: | :---: | :---: |
@@ -43,6 +43,7 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 - **`src/fitness.dt`, `src/kanban.dt` & `src/effects.dt`**: triple concentric Apple Fitness rings (Move/Exercise/Stand), glowing ECG heartbeat crest, health metric pills, hydration water droplet, sleep stage bars, priority-striped task cards, overlapping team avatar stack, radial vignette, deterministic film grain, specular light spots, composable aurora blobs, and iridescent Liquid-Glass prismatic rim cards.
 - **`src/table.dt`, `src/settings.dt` & `src/dialogs.dt`**: frosted data table headers, zebra-striped rows, inline progress cells, status dots, sort arrows, iOS Settings colored rounded icon tiles, grouped section cards, profile header banner, glossy slider thumb, disclosure chevron `>`, empty-state orb, announcement banner strip, semantic action buttons (`primary`/`destructive`/`secondary`), badge labels, and expanding radar pulse rings.
 - **`src/maps.dt`, `src/notifications.dt` & `src/text_layout.dt`**: dark-mode street grid map backdrop, glowing teardrop location pins, blue current-location dot with accuracy halo, route waypoints, frosted compass badge (red-north/white-south needle), stacked Lockscreen notification cards with mini app icons & unread dot, Dynamic Island Live Activity pills, and unified A–Z vector text measurement/centering (`tl_char`, `tl_measure`, `tl_center_x`).
+- **`src/camera.dt`, `src/editor.dt` & `src/gallery.dt`**: iOS Camera rule-of-thirds viewfinder, circular shutter button (`photo`/`video`/`stop`), zoom selector pills, amber tap-to-focus reticle, horizon level bar, macOS traffic-light window dots, IDE tab bar, active code line highlight, rounded color swatches, rainbow hue spectrum slider, gradient photo tiles, multi-select check overlay, video play badge, and timeline scrubber dot.
 
 ## DitNative vs Flutter vs React Native
 
@@ -60,10 +61,10 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 
 ```sh
 ./ditnative list                          # List built-in apps and core modules
-./ditnative check                         # Type & effect check all 62 .dt files
-./ditnative test                          # Run 195/195 deterministic assertions across 11 suites
+./ditnative check                         # Type & effect check all 67 .dt files
+./ditnative test                          # Run 207/207 deterministic assertions across 12 suites
 ./ditnative render hello build/hello.ppm  # Render 360×640 PPM P6 screen
-./ditnative render-all                    # Render all 12 example screens
+./ditnative render-all                    # Render all 13 example screens
 ./ditnative build counter build/counter   # Compile standalone native binary (~36 KB)
 ./ditnative bench                         # Print binary sizes and render timings
 ```
@@ -85,7 +86,8 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 - [x] Apple Fitness rings, ECG, sleep stages (`fitness.dt`), task cards/avatar stack (`kanban.dt`) & Liquid-Glass prism effects (`effects.dt`)
 - [x] Data table (`table.dt`), iOS Settings tiles/banners (`settings.dt`) & semantic dialogs/buttons (`dialogs.dt`)
 - [x] Maps/Compass (`maps.dt`), Lockscreen notifications/Live Activity (`notifications.dt`) & unified A–Z text layout (`text_layout.dt`)
-- [x] 195/195 deterministic unit assertions across 11 suites
+- [x] Pro Camera (`camera.dt`), Studio Editor/Hue Slider (`editor.dt`) & Photo Gallery (`gallery.dt`)
+- [x] 207/207 deterministic unit assertions across 12 suites
 - [ ] Retained widget tree diffing & dirty-rect partial redraws
 - [ ] Interactive terminal/window event loop (`kqueue` / native macOS window host)
 - [ ] ScrollView, TextInput, Modal, and Navigation Stack widgets

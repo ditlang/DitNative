@@ -63,6 +63,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/notifications.dt` | `f530..f534` | `gn_notif_card`, `gn_app_icon_sm`, `gn_unread_dot`, `gn_stack_peek`, `gn_live_pill` |
 | `src/text_layout.dt` | `f540..f544` | `tl_char`, `tl_glyph_adv`, `tl_measure`, `tl_center_x`, `tl_truncate_count` |
 | `examples/maps_app.dt` | `f550..f554`, `f0` | Maps, route pins, compass, Live Activity pill & stacked Lockscreen notifications (360×640 PPM P6) |
+| `src/camera.dt` | `f560..f564` | `gcm_viewfinder`, `gcm_shutter_btn`, `gcm_zoom_pill`, `gcm_focus_box`, `gcm_level_bar` |
+| `src/editor.dt` | `f570..f574` | `ged_window_dots`, `ged_tab_bar`, `ged_line_hl`, `ged_color_swatch`, `ged_hue_slider` |
+| `src/gallery.dt` | `f580..f584` | `ggl_photo_tile`, `ggl_select_check`, `ggl_video_badge`, `ggl_scrubber_dot`, `ggl_aspect_card` |
+| `examples/studio_app.dt` | `f590..f594`, `f0` | Pro Camera viewfinder, hue slider, swatches, gallery tiles & shutter button (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -77,6 +81,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v7_test.dt` | `f150`, `f0` | 11 deterministic fitness, kanban & effects assertions (verifies `f440..f464`) |
 | `tests/v8_test.dt` | `f150`, `f0` | 12 deterministic table, settings & dialogs assertions (verifies `f480..f504`) |
 | `tests/v9_test.dt` | `f150`, `f0` | 12 deterministic maps, notifications & text_layout assertions (verifies `f520..f544`) |
+| `tests/v10_test.dt` | `f150`, `f0` | 12 deterministic camera, editor & gallery assertions (verifies `f560..f584`) |
 
 ## Packing Convention (4-arg ABI)
 

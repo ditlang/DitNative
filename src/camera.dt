@@ -1,0 +1,22 @@
+;; DitNative / src/camera.dt
+;; Ready-to-use SDF anti-aliased iOS Camera viewfinder & pro capture controls
+;; Function IDs: f560..f564
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f560: gcm_viewfinder(bg, dx, dy, wh_packed) -> rule-of-thirds translucent camera grid
+f560 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 ~ < 1 #0 0 ~ > 1 4 0 ~ < 2 #0 0 ~ > 2 5 0 ~ = 1 / 4 #3 c35 0 c30 #255 #255 #255 #75 ~ = 1 * / 4 #3 #2 c35 0 c30 #255 #255 #255 #75 ~ = 2 / 5 #3 c35 0 c30 #255 #255 #255 #75 ~ = 2 * / 5 #3 #2 c35 0 c30 #255 #255 #255 #75 0
+
+;; f561: gcm_shutter_btn(bg, dx, dy, mode) -> iconic iOS circular shutter button (r=30)
+;; mode: 0=photo white, 1=video coral-red, 2=recording stop square
+f561 iiii>i S L4 c147 1 2 #30 #3 S L5 c149 1 2 #24 S L6 c35 0 c30 #255 #255 #255 K 4 #245 #255 ~ = 3 #0 c35 6 c30 #255 #255 #255 K 5 #245 #255 ~ = 3 #1 c35 6 c30 #255 #69 #58 K 5 #245 #255 c35 6 c30 #255 #69 #58 K c145 + 1 #11 + 2 #11 #22 #22 #245 #255
+
+;; f562: gcm_zoom_pill(bg, dx, dy, active) -> circular zoom pill button (r=16, centered at 0,0)
+f562 iiii>i S L4 c149 1 2 #16 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #12 #16 #28 c30 #251 #191 #36 K 4 ~ = 3 #0 #115 #88 #255
+
+;; f563: gcm_focus_box(bg, dx, dy, size) -> amber tap-to-focus reticle box (centered at 0,0)
+f563 iiii>i S L4 / 3 #2 S L5 c12 1 S L6 c12 2 ~ > 5 4 0 ~ > 6 4 0 ~ = 5 4 c35 0 c30 #251 #191 #36 #225 ~ = 6 4 c35 0 c30 #251 #191 #36 #225 0
+
+;; f564: gcm_level_bar(bg, dx, dy, is_level) -> pro horizon level indicator line (w=120, h=2)
+f564 iiii>i ~ > c12 2 #1 0 ~ > c12 1 #60 0 ~ < c12 1 #18 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #52 #211 #153 ~ = 3 #0 #165 #235
