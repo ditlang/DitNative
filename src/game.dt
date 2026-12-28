@@ -1,0 +1,21 @@
+;; DitNative / src/game.dt
+;; Ready-to-use SDF anti-aliased game HUD widgets: HP bar, hearts, D-Pad, coin orb & XP ring
+;; Function IDs: f650..f654
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f650: gg_health_bar(bg, dx, dy, w_pct) -> glowing game HP bar (h=14); green/amber/red
+f650 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #14 ~ = 6 #0 0 S L7 K 4 5 #100 S L3 ~ < 5 #26 c30 #255 #69 #58 ~ < 5 #51 c30 #251 #191 #36 c30 #52 #211 #153 c35 0 ~ < 1 7 3 c30 #255 #255 #255 K 6 ~ < 1 7 #230 #46 #255
+
+;; f651: gg_heart_life(bg, dx, dy, filled) -> smooth game life heart (24x24, centered at 12,12)
+f651 iiii>i ~ < 1 #0 0 ~ > 1 #24 0 ~ < 2 #0 0 ~ > 2 #24 0 S L4 c11 c11 c149 - 1 #8 - 2 #9 #5 c149 - 1 #16 - 2 #9 #5 c11 c148 c162 1 2 #16395 #49172 #24 c148 c162 1 2 #81931 #49172 #24 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #255 #69 #58 K 4 ~ = 3 #0 #65 #240 #255
+
+;; f652: gg_dpad(bg, dx, dy, active_dir) -> translucent glass virtual D-Pad (centered at 0,0)
+f652 iiii>i S L4 c145 + 1 #16 + 2 #48 #32 #96 S L5 c145 + 1 #48 + 2 #16 #96 #32 S L6 c11 4 5 ~ = 6 #0 0 c35 0 c30 #255 #255 #255 K 6 ~ = 3 #0 #85 ~ < 2 #-16 ~ = 3 #1 #185 #85 #85 #255
+
+;; f653: gg_coin_orb(bg, dx, dy, r) -> gleaming gold reward coin orb (centered at 0,0)
+f653 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c147 1 2 - 3 #4 #2 c35 c35 0 c30 #251 #191 #36 K 4 #240 #255 c30 #254 #240 #138 K 5 #195 #255
+
+;; f654: gg_xp_ring(bg, dx, dy, r_pct) -> level-up XP circular progress ring (violet -> cyan)
+f654 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c147 1 2 4 #7 ~ = 6 #0 0 S L7 c13 K + 1 4 #100 * 4 #2 #0 #100 c35 0 ~ < 7 5 c38 c30 #167 #139 #250 c30 #56 #189 #248 K + 2 4 #1000 * 4 #2 c30 #255 #255 #255 K 6 ~ < 7 5 #230 #46 #255

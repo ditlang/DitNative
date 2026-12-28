@@ -1,0 +1,31 @@
+;; DitNative / examples/arcade_app.dt
+;; iOS Glassmorphism Game HUD, Virtual D-Pad, XP Ring & Financial Candlestick showcase (360x640)
+;; Function IDs: f670..f674, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/text_layout.dt
+u src/game.dt
+u src/charts_pro.dt
+
+;; f670: draw_arcade_title(x, y) -> smooth SF-Rounded 'ARCADE' centered via tl_center_x
+f670 ii>i S L2 - 0 c543 #360 #6 #10 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #5 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c540 #65 5 3 #22 ~ = 4 #1 c540 #82 5 3 #22 ~ = 4 #2 c540 #67 5 3 #22 ~ = 4 #3 c540 #65 5 3 #22 ~ = 4 #4 c540 #68 5 3 #22 c540 #69 5 3 #22
+
+;; f671: draw_hud(x, y, bg) -> frosted game HUD card with HP bar, hearts, XP ring & coin orbs
+f671 iii>i S L3 c101 2 - 0 #20 - 1 #86 + * #320 #4096 #118 S L3 c650 3 - 0 #40 - 1 #112 + * #190 #128 #78 S L3 c651 3 - 0 #38 - 1 #142 #1 S L3 c651 3 - 0 #68 - 1 #142 #1 S L3 c651 3 - 0 #98 - 1 #142 #0 S L3 c653 3 - 0 #150 - 1 #154 #10 S L3 c653 3 - 0 #176 - 1 #154 #10 c654 3 - 0 #282 - 1 #145 + * #34 #128 #68
+
+;; f672: draw_candles(x, y, bg) -> frosted financial candlestick chart + dashed target line + radar web
+f672 iii>i S L3 c101 2 - 0 #20 - 1 #222 + * #320 #4096 #164 S L3 c663 3 - 0 #36 - 1 #298 #288 S L3 c660 3 - 0 #56 - 1 #276 + * #72 #2 #1 S L3 c660 3 - 0 #92 - 1 #264 + * #64 #2 #0 S L3 c660 3 - 0 #128 - 1 #252 + * #84 #2 #1 S L3 c660 3 - 0 #164 - 1 #268 + * #70 #2 #1 S L3 c660 3 - 0 #200 - 1 #278 + * #62 #2 #0 S L3 c660 3 - 0 #236 - 1 #248 + * #96 #2 #1 S L3 c660 3 - 0 #272 - 1 #242 + * #88 #2 #1 c662 3 - 0 #276 - 1 #504 #62
+
+;; f673: draw_px(x, y) -> full 360x640 Arcade HUD & Live Candlestick screen
+f673 ii>i S L2 c100 0 1 #1 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c671 0 1 2 S L2 c672 0 1 2 S L2 c652 2 - 0 #98 - 1 #504 #1 S L2 c661 2 - 0 #276 - 1 #474 + * #8 #4 #0 S L2 c661 2 - 0 #306 - 1 #514 + * #10 #4 #1 S L2 c661 2 - 0 #254 - 1 #530 + * #9 #4 #2 S L2 c35 2 c30 #255 #255 #255 c670 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f674: render_screen(buf)
+f674 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c673 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c674 0

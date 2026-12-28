@@ -1,0 +1,19 @@
+;; DitNative / src/dirty.dt
+;; Dirty-rect partial redraw & early bbox culling helpers (pure-Dit perf foundation)
+;; Function IDs: f640..f644
+u src/math.dt
+
+;; f640: dr_intersects(xy1, wh1, xy2, wh2) -> 1 if AABB rects overlap, else 0 (packed hi*4096+lo)
+f640 iiii>i S L4 / 0 #4096 S L5 - 0 * 4 #4096 S L6 / 2 #4096 S L7 - 2 * 6 #4096 ~ > 4 + 6 / 1 #4096 #0 ~ > 6 + 4 / 3 #4096 #0 ~ > 5 + 7 - 1 * / 1 #4096 #4096 #0 ~ > 7 + 5 - 3 * / 3 #4096 #4096 #0 #1
+
+;; f641: dr_in_bbox(px, py, xy, wh) -> fast early bbox guard before SDF/isqrt
+f641 iiii>i S L4 / 2 #4096 S L5 - 2 * 4 #4096 ~ < 0 4 #0 ~ > 0 + 4 / 3 #4096 #0 ~ < 1 5 #0 ~ > 1 + 5 - 3 * / 3 #4096 #4096 #0 #1
+
+;; f642: dr_union_min(a, b) -> min coordinate for dirty region expansion
+f642 ii>i c10 0 1
+
+;; f643: dr_union_max(a, b) -> max coordinate for dirty region expansion
+f643 ii>i c11 0 1
+
+;; f644: dr_area_pct(dirty_area, screen_w, screen_h) -> % of screen redrawn (0..100)
+f644 iii>i ~ < * 1 2 #1 #0 c13 K 0 #100 * 1 2 #0 #100

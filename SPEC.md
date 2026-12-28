@@ -71,6 +71,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/security.dt` | `f610..f614` | `gsec_faceid`, `gsec_shield`, `gsec_fingerprint`, `gsec_strength`, `gsec_key_dot` |
 | `src/onboarding.dt` | `f620..f624` | `gob_feature_icon`, `gob_hero_badge`, `gob_step_circle`, `gob_card_glow`, `gob_cta_pill` |
 | `examples/home_app.dt` | `f630..f634`, `f0` | Smart Home thermostat, dimmers, HomeKit tiles, FaceID, shield & CTA (360×640 PPM P6) |
+| `src/dirty.dt` | `f640..f644` | `dr_intersects`, `dr_in_bbox`, `dr_union_min`, `dr_union_max`, `dr_area_pct` |
+| `src/game.dt` | `f650..f654` | `gg_health_bar`, `gg_heart_life`, `gg_dpad`, `gg_coin_orb`, `gg_xp_ring` |
+| `src/charts_pro.dt` | `f660..f664` | `gcp_candle`, `gcp_scatter_dot`, `gcp_radar_web`, `gcp_ref_line`, `gcp_bullet_bar` |
+| `examples/arcade_app.dt` | `f670..f674`, `f0` | Game HUD, HP bar, hearts, D-Pad, XP ring, candlesticks & radar web (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -87,6 +91,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v9_test.dt` | `f150`, `f0` | 12 deterministic maps, notifications & text_layout assertions (verifies `f520..f544`) |
 | `tests/v10_test.dt` | `f150`, `f0` | 12 deterministic camera, editor & gallery assertions (verifies `f560..f584`) |
 | `tests/v11_test.dt` | `f150`, `f0` | 12 deterministic smarthome, security & onboarding assertions (verifies `f600..f624`) |
+| `tests/v12_test.dt` | `f150`, `f0` | 12 deterministic dirty, game & charts_pro assertions (verifies `f640..f664`) |
 
 ## Packing Convention (4-arg ABI)
 
