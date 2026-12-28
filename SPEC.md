@@ -55,6 +55,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/kanban.dt` | `f450..f454` | `gk_task_card`, `gk_priority_dot`, `gk_avatar_stack`, `gk_divider_gap`, `gk_check_pill` |
 | `src/effects.dt` | `f460..f464` | `gx_vignette`, `gx_grain`, `gx_specular_spot`, `gx_aurora_blob`, `gx_prism_card` |
 | `examples/fitness_app.dt` | `f470..f474`, `f0` | Apple Fitness rings, ECG waveform, sleep stages, task cards, avatar stack & prism card (360×640 PPM P6) |
+| `src/table.dt` | `f480..f484` | `gt_table_header`, `gt_table_row`, `gt_progress_cell`, `gt_dot_status`, `gt_sort_arrow` |
+| `src/settings.dt` | `f490..f494` | `gs_icon_tile`, `gs_section_card`, `gs_profile_banner`, `gs_slider_knob`, `gs_chevron_right` |
+| `src/dialogs.dt` | `f500..f504` | `gd_empty_orb`, `gd_banner_strip`, `gd_action_btn`, `gd_badge_label`, `gd_ring_pulse` |
+| `examples/settings_app.dt` | `f510..f514`, `f0` | iOS Settings, colored icon tiles, profile banner, data table & action buttons (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -67,6 +71,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v5_test.dt` | `f150`, `f0` | 12 deterministic icons, chat & weather assertions (verifies `f360..f384`) |
 | `tests/v6_test.dt` | `f150`, `f0` | 14 deterministic a11y, data_viz & nav assertions (verifies `f400..f424`) |
 | `tests/v7_test.dt` | `f150`, `f0` | 11 deterministic fitness, kanban & effects assertions (verifies `f440..f464`) |
+| `tests/v8_test.dt` | `f150`, `f0` | 12 deterministic table, settings & dialogs assertions (verifies `f480..f504`) |
 
 ## Packing Convention (4-arg ABI)
 

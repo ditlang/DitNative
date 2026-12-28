@@ -1,0 +1,22 @@
+;; DitNative / src/dialogs.dt
+;; Ready-to-use SDF anti-aliased modals, banners, empty states & semantic action buttons
+;; Function IDs: f500..f504
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f500: gd_empty_orb(bg, dx, dy, r) -> frosted glowing empty-state placeholder circle
+f500 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c147 1 2 - 3 #8 #2 c35 c35 0 c30 #255 #255 #255 K 4 #42 #255 c30 #255 #255 #255 K 5 #110 #255
+
+;; f501: gd_banner_strip(bg, dx, dy, w_kind) -> announcement/offline strip (h=32); w=arg3/4, kind=arg3%4
+f501 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #32 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #56 #189 #248 ~ = 5 #1 c30 #52 #211 #153 ~ = 5 #2 c30 #251 #191 #36 c30 #255 #69 #58 c35 0 7 K 6 #105 #255
+
+;; f502: gd_action_btn(bg, dx, dy, w_kind) -> semantic action button (h=44); w=arg3/4, kind=arg3%4
+;; kind: 0=primary cyan-indigo, 1=destructive coral-red, 2=secondary frosted
+f502 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c144 1 2 4 #44 S L7 c141 6 ~ = 7 #0 0 S L3 ~ = 5 #0 c38 c30 #56 #189 #248 c30 #129 #140 #248 K 1 #1000 c11 4 #1 ~ = 5 #1 c30 #255 #69 #58 c30 #255 #255 #255 c35 0 c35 3 c30 #255 #255 #255 ~ > 6 #-24 #145 ~ = 5 #2 #48 #0 K 7 ~ = 5 #2 #120 #225 #255
+
+;; f503: gd_badge_label(bg, dx, dy, w_kind) -> compact pill badge (h=20); w=arg3/4, kind=arg3%4
+f503 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #20 ~ = 6 #0 0 S L7 ~ = 5 #0 c30 #56 #189 #248 ~ = 5 #1 c30 #167 #139 #250 ~ = 5 #2 c30 #251 #191 #36 c30 #52 #211 #153 c35 0 7 K 6 #205 #255
+
+;; f504: gd_ring_pulse(bg, dx, dy, r_phase) -> concentric expanding radar/ping ring
+f504 iiii>i S L4 / 3 #128 S L5 - 3 * 4 #128 S L6 c147 1 2 4 #2 S L7 c147 1 2 + 4 / 5 #8 #2 c35 c35 0 c30 #56 #189 #248 K 6 #210 #255 c30 #56 #189 #248 K 7 c13 - #120 5 #0 #120 #255

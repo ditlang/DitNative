@@ -1,0 +1,13 @@
+;; DitNative / tests/v8_test.dt
+;; Deterministic pure-Dit assertions for table (f480..f484), settings (f490..f494), dialogs (f500..f504)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/table.dt
+u src/settings.dt
+u src/dialogs.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c480 #0 #50 #50 + * #100 #4096 #30 #0 S L0 + 0 c150 c481 #0 #50 #50 + * #100 #2 #0 #0 S L0 + 0 c150 c482 #0 #0 #0 + * #100 #128 #50 #0 S L0 + 0 c150 c483 #0 #20 #20 #0 #0 S L0 + 0 c150 c484 #0 #5 #5 #0 #0 S L0 + 0 c150 c490 #0 #0 #0 #0 #0 S L0 + 0 c150 c491 #0 #0 #0 + * #100 #4096 #80 #0 S L0 + 0 c150 c494 #0 #30 #30 #1 #0 S L0 + 0 c150 c500 #0 #40 #40 #16 #0 S L0 + 0 c150 c501 #0 #0 #0 + * #100 #4 #1 #0 S L0 + 0 c150 c502 #0 #0 #0 + * #100 #4 #0 #0 S L0 + 0 c150 c503 #0 #0 #0 + * #60 #4 #1 #0 ~ = 0 #12 P"ok: 12/12 v8 (table, settings & dialogs) assertions passed\n" P"FAIL\n"

@@ -1,0 +1,31 @@
+;; DitNative / examples/settings_app.dt
+;; iOS Glassmorphism Settings, Profile Banner, Data Table & Action Buttons showcase (360x640)
+;; Function IDs: f510..f514, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/table.dt
+u src/settings.dt
+u src/dialogs.dt
+
+;; f510: draw_settings_title(x, y) -> smooth SF-Rounded 'SETTINGS' centered at y=46
+f510 ii>i S L2 - 0 #84 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #7 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c312 #83 5 3 #22 ~ = 4 #1 c171 #69 5 3 #22 ~ = 4 #2 c171 #84 5 3 #22 ~ = 4 #3 c171 #84 5 3 #22 ~ = 4 #4 c171 #73 5 3 #22 ~ = 4 #5 c171 #78 5 3 #22 ~ = 4 #6 c312 #71 5 3 #22 c312 #83 5 3 #22
+
+;; f511: draw_settings_group(x, y, bg) -> grouped iOS card with 5 colored icon tiles + chevrons + toggle
+f511 iii>i S L3 c491 2 - 0 #20 - 1 #172 + * #320 #4096 #198 S L3 c490 3 - 0 #34 - 1 #180 #0 S L3 c490 3 - 0 #34 - 1 #218 #1 S L3 c490 3 - 0 #34 - 1 #256 #2 S L3 c490 3 - 0 #34 - 1 #294 #3 S L3 c490 3 - 0 #34 - 1 #332 #4 S L3 c105 3 - 0 #274 - 1 #179 #1 S L3 c105 3 - 0 #274 - 1 #217 #0 S L3 c494 3 - 0 #312 - 1 #262 #1 S L3 c494 3 - 0 #312 - 1 #300 #1 c494 3 - 0 #312 - 1 #338 #1
+
+;; f512: draw_table_card(x, y, bg) -> frosted data table with header, zebra rows, status dots & bars
+f512 iii>i S L3 c480 2 - 0 #20 - 1 #386 + * #320 #4096 #30 S L3 c481 3 - 0 #20 - 1 #416 + * #320 #2 #0 S L3 c481 3 - 0 #20 - 1 #452 + * #320 #2 #1 S L3 c481 3 - 0 #20 - 1 #488 + * #320 #2 #0 S L3 c483 3 - 0 #36 - 1 #434 #0 S L3 c483 3 - 0 #36 - 1 #470 #1 S L3 c483 3 - 0 #36 - 1 #506 #2 S L3 c482 3 - 0 #186 - 1 #430 + * #134 #128 #86 S L3 c482 3 - 0 #186 - 1 #466 + * #134 #128 #54 c482 3 - 0 #186 - 1 #502 + * #134 #128 #28
+
+;; f513: draw_px(x, y) -> full 360x640 Settings & Table screen
+f513 ii>i S L2 c100 0 1 #1 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c492 2 - 0 #20 - 1 #86 + * #320 #4096 #70 S L2 c503 2 - 0 #268 - 1 #111 + * #54 #4 #1 S L2 c511 0 1 2 S L2 c512 0 1 2 S L2 c502 2 - 0 #20 - 1 #548 + * #154 #4 #0 S L2 c502 2 - 0 #186 - 1 #548 + * #154 #4 #1 S L2 c35 2 c30 #255 #255 #255 c510 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f514: render_screen(buf)
+f514 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c513 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c514 0

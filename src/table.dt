@@ -1,0 +1,22 @@
+;; DitNative / src/table.dt
+;; Ready-to-use SDF anti-aliased frosted data table, zebra rows & inline status controls
+;; Function IDs: f480..f484
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f480: gt_table_header(bg, dx, dy, wh_packed) -> frosted table header bar + bottom hairline
+f480 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 ~ < 1 #0 0 ~ > 1 4 0 ~ < 2 #0 0 ~ > 2 5 0 S L6 c35 0 c30 #242 #248 #255 #54 ~ = 2 - 5 #1 c35 6 c30 #255 #255 #255 #85 6
+
+;; f481: gt_table_row(bg, dx, dy, w_alt) -> alternating zebra row (h=36); w=arg3/2, alt=arg3%2
+f481 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 ~ < 1 #0 0 ~ > 1 4 0 ~ < 2 #0 0 ~ > 2 #36 0 S L6 ~ = 5 #0 c35 0 c30 #255 #255 #255 #18 c35 0 c30 #255 #255 #255 #34 ~ = 2 #35 c35 6 c30 #255 #255 #255 #48 6
+
+;; f482: gt_progress_cell(bg, dx, dy, w_pct) -> compact inline table progress bar (h=8)
+f482 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #8 ~ = 6 #0 0 S L7 K 4 5 #100 ~ < 1 7 c35 0 c38 c30 #56 #189 #248 c30 #52 #211 #153 K 1 #1000 c11 4 #1 K 6 #225 #255 c35 0 c30 #255 #255 #255 K 6 #45 #255
+
+;; f483: gt_dot_status(bg, dx, dy, state) -> status dot (r=4, centered at 0,0)
+;; 0=active emerald, 1=pending amber, 2=error coral, 3=idle muted
+f483 iiii>i S L4 c149 1 2 #4 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #52 #211 #153 ~ = 3 #1 c30 #251 #191 #36 ~ = 3 #2 c30 #255 #69 #58 c30 #148 #163 #184 c35 0 5 K 4 #240 #255
+
+;; f484: gt_sort_arrow(bg, dx, dy, dir) -> tiny sort arrow (10x10); 1=asc, 2=desc
+f484 iiii>i ~ = 3 #0 0 ~ < 1 #0 0 ~ > 1 #10 0 ~ < 2 #0 0 ~ > 2 #10 0 S L4 c162 1 2 c35 0 c30 #255 #255 #255 ~ = 3 #1 c11 c148 4 #8199 #20483 #16 c148 4 #20483 #32775 #16 c11 c148 4 #8195 #20487 #16 c148 4 #20487 #32771 #16

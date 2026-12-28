@@ -1,0 +1,22 @@
+;; DitNative / src/settings.dt
+;; Ready-to-use SDF anti-aliased iOS Settings icon tiles, profile banners & disclosure controls
+;; Function IDs: f490..f494
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f490: gs_icon_tile(bg, dx, dy, kind) -> iOS Settings 28x28 rounded colored icon tile
+;; kind: 0=blue, 1=emerald, 2=orange, 3=indigo, 4=rose, 5=slate
+f490 iiii>i S L4 c145 1 2 #28 #28 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #56 #189 #248 ~ = 3 #1 c30 #52 #199 #89 ~ = 3 #2 c30 #255 #159 #10 ~ = 3 #3 c30 #99 #102 #241 ~ = 3 #4 c30 #255 #69 #58 c30 #100 #116 #139 c35 0 c35 5 c30 #255 #255 #255 c13 - #48 K 2 #48 #28 #0 #48 K 4 #235 #255
+
+;; f491: gs_section_card(bg, dx, dy, wh_packed) -> grouped iOS Settings frosted card container
+f491 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 c35 0 c30 #242 #248 #255 ~ > 6 #-24 #138 #60
+
+;; f492: gs_profile_banner(bg, dx, dy, wh_packed) -> Apple-Account-style frosted profile card
+f492 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 S L7 c13 - #58 / c143 1 - 2 #6 4 5 #6 #0 #58 c35 0 c30 #6 #8 #18 7 c35 0 c30 #244 #248 #255 ~ > 6 #-24 #155 #76
+
+;; f493: gs_slider_knob(bg, dx, dy, r) -> elevated glossy white slider thumb (centered at 0,0)
+f493 iiii>i S L4 c142 1 2 3 S L5 c141 4 ~ = 5 #0 S L5 c13 - #55 / c142 1 - 2 #3 3 #5 #0 #55 c35 0 c30 #6 #10 #20 5 c35 0 c30 #255 #255 #255 K 5 #248 #255
+
+;; f494: gs_chevron_right(bg, dx, dy, r) -> crisp rounded '>' disclosure indicator (12x16 box)
+f494 iiii>i ~ < 1 #0 0 ~ > 1 #12 0 ~ < 2 #0 0 ~ > 2 #16 0 S L4 c162 1 2 c35 0 c30 #255 #255 #255 K c11 c148 4 #8195 #32776 #18 c148 4 #32776 #8205 #18 #165 #255
