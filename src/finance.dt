@@ -1,0 +1,22 @@
+;; DitNative / src/finance.dt
+;; Ready-to-use SDF anti-aliased Receipt, Savings Goal & Expense Splitter widgets
+;; Function IDs: f770..f774
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f770: gfn_receipt_card(bg, dx, dy, wh_packed) -> frosted invoice/receipt card with top accent
+f770 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 S L3 c35 0 c30 #244 #248 #255 ~ > 6 #-24 #155 #58 ~ < 2 #6 c35 3 c38 c30 #56 #189 #248 c30 #52 #211 #153 K 1 #1000 c11 4 #1 #230 3
+
+;; f771: gfn_progress_goal(bg, dx, dy, w_pct) -> savings goal bar (h=12) with 75% milestone tick
+f771 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #12 ~ = 6 #0 0 S L7 K 4 5 #100 ~ = 1 * / 4 #4 #3 c35 0 c30 #255 #255 #255 #235 ~ < 1 7 c35 0 c38 c30 #52 #211 #153 c30 #56 #189 #248 K 1 #1000 c11 4 #1 K 6 #225 #255 c35 0 c30 #255 #255 #255 K 6 #46 #255
+
+;; f772: gfn_split_bar(bg, dx, dy, w_pct) -> dual-color expense split bar (cyan vs violet, h=14)
+f772 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #14 ~ = 6 #0 0 S L7 K 4 5 #100 c35 0 ~ < 1 7 c30 #56 #189 #248 c30 #167 #139 #250 K 6 #220 #255
+
+;; f773: gfn_tx_icon(bg, dx, dy, kind) -> 32x32 rounded transaction category icon tile
+;; 0=income emerald, 1=expense coral, 2=transfer cyan, 3=invest violet
+f773 iiii>i S L4 c145 1 2 #32 #32 ~ = 4 #0 0 S L5 ~ = 3 #0 c30 #52 #211 #153 ~ = 3 #1 c30 #255 #69 #58 ~ = 3 #2 c30 #56 #189 #248 c30 #167 #139 #250 c35 0 5 K 4 #215 #255
+
+;; f774: gfn_status_dot(bg, dx, dy, paid) -> payment status dot (r=5); 1=paid emerald, 0=pending amber
+f774 iiii>i S L4 c149 1 2 #5 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #251 #191 #36 c30 #52 #211 #153 K 4 #240 #255

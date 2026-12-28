@@ -83,6 +83,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/music_eq.dt` | `f730..f734` | `gme_knob`, `gme_vu_bar`, `gme_fader`, `gme_eq_dot`, `gme_bpm_pill` |
 | `src/theme_ext.dt` | `f740..f744` | `thx_bg`, `thx_primary`, `thx_secondary`, `thx_surface`, `thx_border` (`Midnight`/`OLED`/`Ocean`/`Sunset`) |
 | `examples/ai_app.dt` | `f750..f754`, `f0` | AI Voice Orb, sparkles, thinking bar, chips, prompt bar & pro audio mixer (360×640 PPM P6) |
+| `src/video.dt` | `f760..f764` | `gv_timeline`, `gv_live_dot`, `gv_pip_frame`, `gv_ctrl_circle`, `gv_cc_badge` |
+| `src/finance.dt` | `f770..f774` | `gfn_receipt_card`, `gfn_progress_goal`, `gfn_split_bar`, `gfn_tx_icon`, `gfn_status_dot` |
+| `src/typography.dt` | `f780..f784` | `ty_exclaim`, `ty_percent`, `ty_slash`, `ty_equals`, `ty_period` |
+| `examples/video_app.dt` | `f790..f794`, `f0` | Video timeline, PiP, LIVE dot, CC/HD badges & finance receipt card (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -102,6 +106,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v12_test.dt` | `f150`, `f0` | 12 deterministic dirty, game & charts_pro assertions (verifies `f640..f664`) |
 | `tests/v13_test.dt` | `f150`, `f0` | 12 deterministic travel, crypto & layout_ext assertions (verifies `f680..f704`) |
 | `tests/v14_test.dt` | `f150`, `f0` | 13 deterministic ai_ui, music_eq & theme_ext assertions (verifies `f720..f744`) |
+| `tests/v15_test.dt` | `f150`, `f0` | 13 deterministic video, finance & typography assertions (verifies `f760..f784`) |
 
 ## Packing Convention (4-arg ABI)
 

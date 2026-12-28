@@ -1,0 +1,31 @@
+;; DitNative / examples/video_app.dt
+;; iOS Glassmorphism Video Player & Finance Receipt showcase (360x640, pure Dit)
+;; Function IDs: f790..f794, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/text_layout.dt
+u src/video.dt
+u src/finance.dt
+
+;; f790: draw_video_title(x, y) -> smooth SF-Rounded 'VIDEO' centered via tl_center_x
+f790 ii>i S L2 - 0 c543 #360 #5 #10 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #4 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c540 #86 5 3 #22 ~ = 4 #1 c540 #73 5 3 #22 ~ = 4 #2 c540 #68 5 3 #22 ~ = 4 #3 c540 #69 5 3 #22 c540 #79 5 3 #22
+
+;; f791: draw_video_card(x, y, bg) -> cinema video frame + LIVE dot + PiP + CC/HD badges + timeline
+f791 iii>i S L3 c101 2 - 0 #20 - 1 #86 + * #320 #4096 #198 S L3 c761 3 - 0 #44 - 1 #108 #5 S L3 c764 3 - 0 #262 - 1 #99 #1 S L3 c764 3 - 0 #298 - 1 #99 #0 S L3 c762 3 - 0 #232 - 1 #130 + * #92 #4096 #56 S L3 c763 3 - 0 #128 - 1 #212 #16 S L3 c763 3 - 0 #180 - 1 #212 #22 S L3 c763 3 - 0 #232 - 1 #212 #16 c760 3 - 0 #38 - 1 #258 + * #284 #128 #58
+
+;; f792: draw_receipt(x, y, bg) -> frosted finance receipt + goal bar + split bar + tx icons + status dots
+f792 iii>i S L3 c770 2 - 0 #20 - 1 #314 + * #320 #4096 #276 S L3 c771 3 - 0 #40 - 1 #346 + * #280 #128 #68 S L3 c772 3 - 0 #40 - 1 #380 + * #280 #128 #62 S L3 c773 3 - 0 #40 - 1 #422 #0 S L3 c774 3 - 0 #308 - 1 #438 #1 S L3 c773 3 - 0 #40 - 1 #466 #1 S L3 c774 3 - 0 #308 - 1 #482 #0 S L3 c773 3 - 0 #40 - 1 #510 #2 S L3 c774 3 - 0 #308 - 1 #526 #1 S L3 c773 3 - 0 #40 - 1 #548 #3 c774 3 - 0 #308 - 1 #564 #1
+
+;; f793: draw_px(x, y) -> full 360x640 Video Player & Finance Receipt screen
+f793 ii>i S L2 c100 0 1 #1 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c791 0 1 2 S L2 c792 0 1 2 S L2 c35 2 c30 #255 #255 #255 c790 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f794: render_screen(buf)
+f794 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c793 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c794 0

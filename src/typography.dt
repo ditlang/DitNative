@@ -1,0 +1,20 @@
+;; DitNative / src/typography.dt
+;; Smooth SF-Rounded vector stroke punctuation & math symbols (20x28 box)
+;; Function IDs: f780..f784
+u src/math.dt
+u src/sdf.dt
+
+;; f780: ty_exclaim(lx, ly, r) -> '!'
+f780 iii>i ~ < 0 #0 #0 ~ > 0 #20 #0 ~ < 1 #0 #0 ~ > 1 #28 #0 c11 c148 c162 0 1 #40964 #40978 2 c149 - 0 #10 - 1 #23 #2
+
+;; f781: ty_percent(lx, ly, r) -> '%'
+f781 iii>i ~ < 0 #0 #0 ~ > 0 #20 #0 ~ < 1 #0 #0 ~ > 1 #28 #0 c11 c11 c148 c162 0 1 #65540 #16408 2 c149 - 0 #5 - 1 #7 #2 c149 - 0 #15 - 1 #21 #2
+
+;; f782: ty_slash(lx, ly, r) -> '/'
+f782 iii>i ~ < 0 #0 #0 ~ > 0 #20 #0 ~ < 1 #0 #0 ~ > 1 #28 #0 c148 c162 0 1 #65540 #16408 2
+
+;; f783: ty_equals(lx, ly, r) -> '='
+f783 iii>i ~ < 0 #0 #0 ~ > 0 #20 #0 ~ < 1 #0 #0 ~ > 1 #28 #0 S L3 c162 0 1 c11 c148 3 #16395 #65547 2 c148 3 #16402 #65554 2
+
+;; f784: ty_period(lx, ly, r) -> '.'
+f784 iii>i ~ < 0 #0 #0 ~ > 0 #20 #0 ~ < 1 #0 #0 ~ > 1 #28 #0 c149 - 0 #10 - 1 #23 #2

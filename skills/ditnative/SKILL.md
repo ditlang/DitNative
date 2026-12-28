@@ -9,10 +9,10 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 
 ## Commands
 - `./ditnative list` — list built-in apps and core modules
-- `./ditnative check` — type & effect check all 87 `.dt` files
-- `./ditnative test` — run 256 deterministic assertions across 16 test suites
-- `./ditnative render <hello|counter|dashboard|kit|sheets|media|wallet|social|analytics|fitness|settings|maps|studio|home|arcade|travel|ai> [out.ppm]` — render 360×640 `PPM P6` screen
-- `./ditnative render-all` — render all 17 example screens
+- `./ditnative check` — type & effect check all 92 `.dt` files
+- `./ditnative test` — run 269 deterministic assertions across 17 test suites
+- `./ditnative render <hello|counter|dashboard|kit|sheets|media|wallet|social|analytics|fitness|settings|maps|studio|home|arcade|travel|ai|video> [out.ppm]` — render 360×640 `PPM P6` screen
+- `./ditnative render-all` — render all 18 example screens
 - `./ditnative build <app> [out]` — compile standalone native binary (~36 KB)
 - `./ditnative bench` — print binary sizes and render timings
 
@@ -35,6 +35,7 @@ Ultra-compact, pure-Dit alternative to Flutter/React Native. All UI modules live
 - `src/dirty.dt` (`f640..f644`), `src/game.dt` (`f650..f654`), `src/charts_pro.dt` (`f660..f664`)
 - `src/travel.dt` (`f680..f684`), `src/crypto.dt` (`f690..f694`), `src/layout_ext.dt` (`f700..f704`)
 - `src/ai_ui.dt` (`f720..f724`), `src/music_eq.dt` (`f730..f734`), `src/theme_ext.dt` (`f740..f744`)
+- `src/video.dt` (`f760..f764`), `src/finance.dt` (`f770..f774`), `src/typography.dt` (`f780..f784`)
 
 ## Widget Contract
 - Pure functions returning packed `0x00RRGGBB` when opaque, `-1` when transparent.

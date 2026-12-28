@@ -1,0 +1,21 @@
+;; DitNative / src/video.dt
+;; Ready-to-use SDF anti-aliased Video Player timeline, PiP frame & media control widgets
+;; Function IDs: f760..f764
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f760: gv_timeline(bg, dx, dy, w_pct) -> video scrubber track (h=8) with buffered & played bars
+f760 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 4 #8 ~ = 6 #0 0 S L7 K 4 5 #100 S L3 c10 + 7 / 4 #5 4 ~ < 1 7 c35 0 c30 #56 #189 #248 K 6 #235 #255 ~ < 1 3 c35 0 c30 #255 #255 #255 K 6 #96 #255 c35 0 c30 #255 #255 #255 K 6 #42 #255
+
+;; f761: gv_live_dot(bg, dx, dy, r) -> glowing coral-red LIVE dot with outer pulse ring
+f761 iiii>i S L4 c149 1 2 3 S L5 c147 1 2 + 3 #4 #2 S L6 c35 0 c30 #255 #69 #58 K 4 #245 #255 c35 6 c30 #255 #69 #58 K 5 #110 #255
+
+;; f762: gv_pip_frame(bg, dx, dy, wh_packed) -> floating Picture-in-Picture glass frame with shadow
+f762 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 S L7 c13 - #64 / c143 1 - 2 #5 4 5 #6 #0 #64 c35 0 c30 #4 #6 #14 7 c35 0 c30 #242 #248 #255 ~ > 6 #-26 #175 #68
+
+;; f763: gv_ctrl_circle(bg, dx, dy, r) -> translucent circular player control button
+f763 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c147 1 2 3 #2 c35 c35 0 c30 #255 #255 #255 K 4 #58 #255 c30 #255 #255 #255 K 5 #115 #255
+
+;; f764: gv_cc_badge(bg, dx, dy, active) -> compact 30x18 media CC/HD/4K badge pill
+f764 iiii>i S L4 c145 1 2 #30 #18 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #56 #189 #248 K 4 ~ = 3 #0 #65 #205 #255

@@ -1,0 +1,13 @@
+;; DitNative / tests/v15_test.dt
+;; Deterministic pure-Dit assertions for video (f760..f764), finance (f770..f774), typography (f780..f784)
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/video.dt
+u src/finance.dt
+u src/typography.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c760 #0 #0 #0 + * #100 #128 #50 #0 S L0 + 0 c150 c763 #0 #40 #40 #16 #0 S L0 + 0 c150 c764 #0 #0 #0 #1 #0 S L0 + 0 c150 c770 #0 #0 #0 + * #100 #4096 #80 #0 S L0 + 0 c150 c771 #0 #0 #0 + * #100 #128 #60 #0 S L0 + 0 c150 c772 #0 #0 #0 + * #100 #128 #50 #0 S L0 + 0 c150 c773 #0 #0 #0 #0 #0 S L0 + 0 c150 c774 #0 #20 #20 #1 #0 S L0 + 0 c150 c780 #10 #10 #22 #255 S L0 + 0 c150 c780 #10 #23 #22 #255 S L0 + 0 c150 c782 #10 #14 #22 #200 S L0 + 0 c150 c783 #10 #11 #22 #255 S L0 + 0 c150 c784 #10 #23 #22 #255 ~ = 0 #13 P"ok: 13/13 v15 (video, finance & typography) assertions passed\n" P"FAIL\n"
