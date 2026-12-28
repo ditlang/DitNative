@@ -21,6 +21,7 @@ resolve_app() {
     hello) echo "examples/hello_app.dt" ;;
     counter) echo "examples/counter_app.dt" ;;
     dashboard) echo "examples/dashboard_app.dt" ;;
+    kit) echo "examples/kit_app.dt" ;;
     *) echo "$1" ;;
   esac
 }
@@ -35,13 +36,14 @@ DitNative Apps & Examples:
   hello      examples/hello_app.dt      Mobile welcome screen (360x640, pure Dit)
   counter    examples/counter_app.dt    Interactive state counter UI (360x640, pure Dit)
   dashboard  examples/dashboard_app.dt  Multi-card dashboard with progress & toggles (360x640, pure Dit)
+  kit        examples/kit_app.dt        iOS Glassmorphism Component Kit showcase (360x640, pure Dit)
 
 Core Modules (src/):
-  math.dt, easing.dt, color.dt, font.dt, layout.dt, canvas.dt, theme.dt, state.dt, widgets.dt, sdf.dt, vector_font.dt, glass.dt
+  math.dt, easing.dt, color.dt, font.dt, layout.dt, canvas.dt, theme.dt, state.dt, widgets.dt, sdf.dt, vector_font.dt, glass.dt, components.dt, gesture.dt, anim.dt
 EOF
     ;;
   check)
-    for f in src/math.dt src/easing.dt src/color.dt src/font.dt src/layout.dt src/canvas.dt src/theme.dt src/state.dt src/widgets.dt src/sdf.dt src/vector_font.dt src/glass.dt examples/hello_app.dt examples/counter_app.dt examples/dashboard_app.dt tests/core_test.dt tests/glass_test.dt; do
+    for f in src/math.dt src/easing.dt src/color.dt src/font.dt src/layout.dt src/canvas.dt src/theme.dt src/state.dt src/widgets.dt src/sdf.dt src/vector_font.dt src/glass.dt src/components.dt src/gesture.dt src/anim.dt examples/hello_app.dt examples/counter_app.dt examples/dashboard_app.dt examples/kit_app.dt tests/core_test.dt tests/glass_test.dt tests/components_test.dt; do
       echo "checking $f"
       "$DIT_BIN" check "$f"
     done
@@ -49,6 +51,7 @@ EOF
   test)
     "$DIT_BIN" run tests/core_test.dt
     "$DIT_BIN" run tests/glass_test.dt
+    "$DIT_BIN" run tests/components_test.dt
     ;;
   build)
     SRC="$(resolve_app "${1:-hello}")"
@@ -69,13 +72,13 @@ EOF
     ls -lh "$OUT"
     ;;
   render-all)
-    for app in hello counter dashboard; do
+    for app in hello counter dashboard kit; do
       "$0" render "$app" "build/${app}.ppm"
     done
     ;;
   bench)
     mkdir -p build
-    for app in hello counter dashboard; do
+    for app in hello counter dashboard kit; do
       SRC="$(resolve_app "$app")"
       BIN="build/${app}_bin"
       "$DIT_BIN" build "$SRC" "$BIN"

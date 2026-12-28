@@ -1,0 +1,39 @@
+;; DitNative / src/components.dt
+;; Ready-to-use SDF anti-aliased iOS glassmorphism UI components in pure Dit
+;; Function IDs: f180..f189
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/glass.dt
+
+;; f180: gc_avatar(bg, dx, dy, r) -> circular glass avatar with gradient fill & crisp bevel ring
+;; dx, dy are centered at (0, 0)
+f180 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c38 c30 #56 #189 #248 c30 #167 #139 #250 K + 1 3 #1000 * 3 #2 S L6 c147 1 2 3 #2 S L7 c35 c35 0 5 K 4 #215 #255 c30 #255 #255 #255 K 6 #160 #255 c35 7 c30 #255 #255 #255 / c149 1 - 2 / 3 #5 / 3 #3 #2
+
+;; f181: gc_checkbox(bg, dx, dy, checked) -> 26x26 frosted glass checkbox with crisp checkmark
+f181 iiii>i S L4 c145 1 2 #26 #26 ~ = 4 #0 0 S L5 ~ = 3 #0 c35 0 c30 #255 #255 #255 K 4 #52 #255 c35 0 c38 c30 #56 #189 #248 c30 #129 #140 #248 K 1 #1000 #26 4 ~ = 3 #0 c35 5 c30 #255 #255 #255 K c147 - 1 #13 - 2 #13 #12 #2 #120 #255 S L6 c162 1 2 S L7 c11 c148 6 #28685 #45075 #24 c148 6 #45075 #81928 #24 c35 5 c30 #255 #255 #255 7
+
+;; f182: gc_radio(bg, dx, dy, selected) -> circular 24x24 glass radio button (centered at 0,0)
+f182 iiii>i S L4 c149 1 2 #12 ~ = 4 #0 0 S L5 c147 1 2 #12 #2 S L6 c35 0 c30 #255 #255 #255 ~ = 3 #0 #42 #68 S L6 c35 6 ~ = 3 #0 c30 #255 #255 #255 c30 #56 #189 #248 K 5 #170 #255 ~ = 3 #0 6 c35 6 c30 #255 #255 #255 c149 1 2 #5
+
+;; f183: gc_chip(bg, dx, dy, wh_active) -> selectable glass filter chip (h=30)
+;; wh_active = w*4 + active_bit (supports width 0..1023, bit 0 = active)
+f183 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #30 ~ = 6 #0 0 S L7 ~ = 5 #0 c35 0 c30 #255 #255 #255 K 6 #48 #255 c35 0 c38 c30 #56 #189 #248 c30 #129 #140 #248 K 1 #1000 c11 4 #1 K 6 #195 #255 ~ > c144 1 2 4 #30 #-20 c35 7 c30 #255 #255 #255 #125 7
+
+;; f184: gc_spinner(bg, dx, dy, deg) -> smooth AA circular loading indicator (r=16, centered at 0,0)
+f184 iiii>i S L4 c147 1 2 #16 #3 ~ = 4 #0 0 S L5 c16 + c12 + * 1 #3 2 3 #360 S L6 c13 K 5 #255 #360 #40 #255 c35 0 c30 #56 #189 #248 K 4 6 #255
+
+;; f185: gc_toast(bg, dx, dy, wh_packed) -> floating frosted notification toast pill with drop shadow
+f185 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c144 1 2 4 5 S L7 c141 6 ~ = 7 #0 S L7 c13 - #58 / c144 1 - 2 #6 4 5 #6 #0 #58 c35 0 c30 #6 #8 #18 7 c35 0 c35 0 c30 #244 #248 #255 ~ > 6 #-26 #152 #96 7
+
+;; f186: gc_input(bg, dx, dy, wh_focused) -> frosted text input (h=44); w=arg3/2, focused=arg3%2
+f186 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c143 1 2 4 #44 S L7 c141 6 ~ = 7 #0 ~ = 5 #1 S L7 c13 - #60 / 6 #6 #0 #60 c35 0 c30 #56 #189 #248 7 0 S L7 c35 0 c30 #255 #255 #255 ~ > 6 #-26 ~ = 5 #1 #165 #105 #56 ~ > 6 #-26 ~ = 5 #1 c35 7 c30 #56 #189 #248 #185 7 7
+
+;; f187: gc_segmented(bg, dx, dy, w_sel) -> 3-segment iOS glass control (h=38); w=arg3/4, sel=arg3%4
+f187 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c146 1 2 4 #38 ~ = 6 #0 0 S L7 c35 0 c30 #255 #255 #255 ~ > c144 1 2 4 #38 #-20 #95 #44 S L6 / - 4 #8 #3 S L3 + #4 * 5 6 c35 7 c30 #255 #255 #255 K c146 - 1 3 - 2 #4 6 #30 #115 #255
+
+;; f188: gc_progress_ring(bg, dx, dy, r_pct) -> circular KPI progress ring; r=arg3/128, pct=arg3%128
+f188 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c147 1 2 4 #6 ~ = 6 #0 0 S L7 c35 0 c30 #255 #255 #255 K 6 #48 #255 S L3 c13 K + 1 4 #100 * 4 #2 #0 #100 ~ < 3 5 c35 0 c38 c30 #56 #189 #248 c30 #52 #211 #153 K - 4 2 #1000 c11 * 4 #2 #1 6 7
+
+;; f189: gc_fab(bg, dx, dy, r) -> floating action button (centered at 0,0) with shadow & crisp '+'
+f189 iiii>i S L4 c142 1 2 3 S L5 c141 4 ~ = 5 #0 S L5 c13 - #68 / c142 1 - 2 #5 3 #6 #0 #68 c35 0 c30 #6 #10 #24 5 S L6 c38 c30 #56 #189 #248 c30 #129 #140 #248 K + 1 3 #1000 * 3 #2 S L7 c35 6 c30 #255 #255 #255 c13 - #70 K + 2 3 #70 * 3 #2 #0 #70 S L7 c35 0 7 5 ~ < 1 #-18 7 ~ > 1 #18 7 ~ < 2 #-18 7 ~ > 2 #18 7 S L6 c162 + 1 #20 + 2 #20 c35 7 c30 #255 #255 #255 c11 c148 6 #49172 #114708 #26 c148 6 #81932 #81948 #26

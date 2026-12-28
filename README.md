@@ -8,9 +8,9 @@ Instead of shipping a Dart VM/Skia engine or a JS runtime + native bridge, **Dit
 
 Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditnative render-all`):
 
-| Hello (`hello_app`) | Counter (`counter_app`) | Dashboard (`dashboard_app`) |
-| :---: | :---: | :---: |
-| ![Hello DitNative](docs/hello.png) | ![Counter App](docs/counter.png) | ![Dashboard App](docs/dashboard.png) |
+| Hello (`hello_app`) | Counter (`counter_app`) | Dashboard (`dashboard_app`) | Component Kit (`kit_app`) |
+| :---: | :---: | :---: | :---: |
+| ![Hello DitNative](docs/hello.png) | ![Counter App](docs/counter.png) | ![Dashboard App](docs/dashboard.png) | ![Component Kit](docs/kit.png) |
 
 | App | Binary Size | Output | Render Time (M-series) |
 | --- | :---: | :---: | :---: |
@@ -29,6 +29,8 @@ Every pixel below was rendered directly by a standalone pure-Dit binary (`./ditn
 - **`src/widgets.dt`**: reusable pure-Dit UI widgets (`w_card`, `w_button`, `w_progress`, `w_switch`, `w_badge`, `w_char`, `w_header`).
 - **`src/glass.dt`**: iOS-style glassmorphism engine — aurora mesh wallpaper backdrop, frosted translucent surfaces with soft ambient drop shadows and specular rim bevels, glossy pill buttons with continuous vertical sheen, Dynamic Island capsule, frosted pill switches, glowing glass sliders, floating glass dock, and Home Indicator.
 - **`src/sdf.dt` & `src/vector_font.dt`**: true 256-level SDF anti-aliasing (exact integer `isqrt`, smooth rounded corners/circles/rings/capsules, zero jagged edges) and SF-Rounded-style vector stroke glyphs + dock icons (Home, Grid, Sliders) — zero blocky pixel text.
+- **`src/components.dt`**: ready-to-use SDF iOS glassmorphism UI kit — `gc_avatar`, `gc_checkbox`, `gc_radio`, `gc_chip`, `gc_spinner`, `gc_toast`, `gc_input` (with focus glow), `gc_segmented`, `gc_progress_ring`, and `gc_fab`.
+- **`src/gesture.dt` & `src/anim.dt`**: tap hit-testing, swipe direction detection, slider drag mapping, navigation stack (`push`/`pop`/`peek`), focus traversal, damped iOS spring/bounce curves, timeline progress, stagger, pulse, and skeleton shimmer.
 
 ## DitNative vs Flutter vs React Native
 
@@ -46,10 +48,10 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 
 ```sh
 ./ditnative list                          # List built-in apps and core modules
-./ditnative check                         # Type & effect check all 17 .dt files
-./ditnative test                          # Run 75/75 deterministic assertions (61 core + 14 glass/SDF)
+./ditnative check                         # Type & effect check all 22 .dt files
+./ditnative test                          # Run 96/96 deterministic assertions (61 core + 14 glass/SDF + 21 components/gesture/anim)
 ./ditnative render hello build/hello.ppm  # Render 360×640 PPM P6 screen
-./ditnative render-all                    # Render all 3 example screens
+./ditnative render-all                    # Render all 4 example screens
 ./ditnative build counter build/counter   # Compile standalone native binary (~36 KB)
 ./ditnative bench                         # Print binary sizes and render timings
 ```
@@ -60,7 +62,9 @@ Requires the [Dit](https://github.com/ditlang/Dit) compiler (`dit` on `PATH`, at
 - [x] 3 example mobile screens (`hello`, `counter`, `dashboard`) rendering `PPM P6`
 - [x] iOS glassmorphism UI revamp (`src/glass.dt`: aurora backdrop, frosted specular cards, Dynamic Island, floating dock)
 - [x] True 256-level SDF anti-aliasing & smooth rounded vector glyphs/icons (`src/sdf.dt`, `src/vector_font.dt`)
-- [x] 75/75 deterministic unit assertions (`tests/core_test.dt` + `tests/glass_test.dt`)
+- [x] Ready-to-use component kit (`src/components.dt`: avatar, checkbox, radio, chip, spinner, toast, input, segmented, progress ring, FAB)
+- [x] Gesture, navigation stack & animation modules (`src/gesture.dt`, `src/anim.dt`)
+- [x] 96/96 deterministic unit assertions (`tests/core_test.dt` + `tests/glass_test.dt` + `tests/components_test.dt`)
 - [ ] Retained widget tree diffing & dirty-rect partial redraws
 - [ ] Interactive terminal/window event loop (`kqueue` / native macOS window host)
 - [ ] ScrollView, TextInput, Modal, and Navigation Stack widgets

@@ -1,0 +1,26 @@
+;; DitNative / src/anim.dt
+;; Deterministic fixed-point animation curves, spring physics, and shimmer helpers
+;; Function IDs: f200..f206
+u src/math.dt
+u src/easing.dt
+
+;; f200: a_progress(frame, start_frame, duration) -> clamped 0..1000 normalized progress
+f200 iii>i ~ < 2 #1 #1000 c13 K - 0 1 #1000 2 #0 #1000
+
+;; f201: a_spring(t_0_1000) -> iOS-style damped spring curve with subtle overshoot
+f201 i>i S L1 c13 0 #0 #1000 S L2 c25 1 S L3 K c18 K 1 #540 #1000 - #1000 1 #1000 + 2 / 3 #6
+
+;; f202: a_bounce(t_0_1000) -> subtle elastic settle curve (0..1000)
+f202 i>i S L1 c13 0 #0 #1000 ~ < 1 #650 K 1 1 #422 - #1000 K c12 - 1 #825 - #1000 1 #120
+
+;; f203: a_pulse(frame, period) -> looping 0..1000 breathing wave
+f203 ii>i ~ < 1 #1 #500 / + #1000 c18 K c16 0 1 #360 1 #2
+
+;; f204: a_tween(from, to, t_0_1000) -> smooth cubic-eased integer interpolation
+f204 iii>i c14 0 1 c25 2
+
+;; f205: a_stagger(frame, index, gap_frames) -> delayed local frame for staggered list items
+f205 iii>i c11 - 0 * 1 2 #0
+
+;; f206: a_shimmer(x, frame, width) -> moving frosted skeleton shimmer highlight (0..255)
+f206 iii>i ~ < 2 #1 #0 S L3 c16 * 1 #6 2 S L4 c12 - 0 3 c13 - #255 K 4 #255 c11 / 2 #4 #1 #0 #255

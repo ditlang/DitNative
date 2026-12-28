@@ -27,11 +27,16 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/glass.dt` | `f100..f108` | iOS glassmorphism: `g_wallpaper`, `g_surface`, `g_tint_card`, `g_pill_btn`, `g_island`, `g_switch`, `g_slider`, `g_dock`, `g_home_bar` |
 | `src/sdf.dt` | `f140..f149`, `f160..f162` | Exact integer `isqrt`, 256-level SDF anti-aliased `circle`, `rrect`, `pill`, `ring`, rounded `segment` |
 | `src/vector_font.dt` | `f171..f177` | Smooth SF-Rounded-style vector stroke glyphs (`D,I,T,N,A,V,E`, `7`, `-`, `+`) & dock icons (`home`, `grid`, `sliders`) |
+| `src/components.dt` | `f180..f189` | Ready-to-use glass UI kit: `gc_avatar`, `gc_checkbox`, `gc_radio`, `gc_chip`, `gc_spinner`, `gc_toast`, `gc_input`, `gc_segmented`, `gc_progress_ring`, `gc_fab` |
+| `src/gesture.dt` | `f190..f196` | `g_tap_in`, `g_swipe_dir`, `g_drag_pct`, `g_nav_push`, `g_nav_pop`, `g_nav_peek`, `g_focus_next` |
+| `src/anim.dt` | `f200..f206` | `a_progress`, `a_spring`, `a_bounce`, `a_pulse`, `a_tween`, `a_stagger`, `a_shimmer` |
+| `examples/kit_app.dt` | `f210..f213`, `f0` | iOS Glassmorphism Component Kit showcase (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
 | `tests/core_test.dt` | `f150`, `f0` | 61 deterministic core assertions |
 | `tests/glass_test.dt` | `f150`, `f0` | 14 deterministic SDF, vector glyph & glassmorphism assertions |
+| `tests/components_test.dt` | `f150`, `f0` | 21 deterministic gesture, navigation stack & animation assertions |
 
 ## Packing Convention (4-arg ABI)
 

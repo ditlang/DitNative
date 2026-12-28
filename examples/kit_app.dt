@@ -1,0 +1,27 @@
+;; DitNative / examples/kit_app.dt
+;; Ready-to-use iOS Glassmorphism Component Kit showcase (360x640, pure Dit)
+;; Shows: Segmented Control, Input Field, Avatar, Filter Chips, Checkbox, Radio,
+;;        Toast Banner, Progress Ring, Loading Spinner, FAB, Floating Dock
+;; Function IDs: f210..f213, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/glass.dt
+u src/components.dt
+
+;; f210: draw_kit_controls(x, y, bg) -> upper rows: toast, segmented, input, chips, avatar
+f210 iii>i S L3 c185 2 - 0 #20 - 1 #54 + * #320 #4096 #42 S L3 c187 3 - 0 #20 - 1 #112 + * #320 #4 #1 S L3 c186 3 - 0 #20 - 1 #166 + * #320 #2 #1 S L3 c180 3 - 0 #56 - 1 #262 #26 S L3 c183 3 - 0 #104 - 1 #247 + * #74 #4 #1 S L3 c183 3 - 0 #188 - 1 #247 + * #74 #4 #0 c183 3 - 0 #272 - 1 #247 + * #68 #4 #0
+
+;; f211: draw_kit_lower(x, y, bg) -> lower card: checkbox, radio, progress ring, spinner, FAB
+f211 iii>i S L3 c101 2 - 0 #20 - 1 #316 + * #320 #4096 #128 S L3 c181 3 - 0 #42 - 1 #340 #1 S L3 c181 3 - 0 #42 - 1 #378 #0 S L3 c182 3 - 0 #104 - 1 #353 #1 S L3 c182 3 - 0 #104 - 1 #391 #0 S L3 c188 3 - 0 #202 - 1 #380 + * #30 #128 #78 S L3 c184 3 - 0 #286 - 1 #380 #115 c189 3 - 0 #296 - 1 #498 #28
+
+;; f212: draw_px(x, y) -> full 360x640 Component Kit screen
+f212 ii>i S L2 c100 0 1 #0 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c210 0 1 2 S L2 c211 0 1 2 S L2 c107 2 - 0 #18 - 1 #556 #1 S L2 c35 2 c30 #255 #255 #255 c11 c11 c175 - 0 #64 - 1 #572 c176 - 0 #168 - 1 #572 c177 - 0 #272 - 1 #572 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f213: render_screen(buf)
+f213 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c212 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c213 0

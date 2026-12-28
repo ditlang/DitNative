@@ -1,0 +1,26 @@
+;; DitNative / src/gesture.dt
+;; Pointer gesture recognition, slider drag mapping, focus traversal, and navigation stack
+;; Function IDs: f190..f196
+u src/math.dt
+u src/layout.dt
+
+;; f190: g_tap_in(px, py, packed_xy, packed_wh) -> 1 if tap hits bounds, else 0
+f190 iiii>i c51 0 1 2 3
+
+;; f191: g_swipe_dir(dx, dy, threshold) -> 0=none, 1=right, 2=left, 3=down, 4=up
+f191 iii>i S L3 c12 0 S L4 c12 1 ~ < c11 3 4 2 #0 ~ > 3 4 ~ > 0 #0 #1 #2 ~ > 1 #0 #3 #4
+
+;; f192: g_drag_pct(pos, start, length) -> clamped 0..100 slider value
+f192 iii>i ~ < 2 #1 #0 c13 K - 0 1 #100 2 #0 #100
+
+;; f193: g_nav_push(stack_ptr, top, screen_id) -> push onto nav stack (max 16), returns new top
+f193 iii>i ~ > 1 #14 1 S [ + 0 + 1 #1 2 + 1 #1
+
+;; f194: g_nav_pop(top) -> pop nav stack safely (clamped >= 0)
+f194 i>i c11 - 0 #1 #0
+
+;; f195: g_nav_peek(stack_ptr, top) -> read active screen ID
+f195 ii>i ] + 0 1
+
+;; f196: g_focus_next(curr, count, dir) -> wrap-around tab/keyboard focus traversal
+f196 iii>i ~ < 1 #1 #0 c16 + 0 2 1
