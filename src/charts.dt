@@ -1,0 +1,26 @@
+;; DitNative / src/charts.dt
+;; Ready-to-use pure-Dit data visualization & grouped iOS controls
+;; Function IDs: f230..f235
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f230: gch_bar(bg, dx, dy, h_pct) -> rounded vertical bar (w=24); h=arg3/128, pct=arg3%128
+f230 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 #24 4 ~ = 6 #0 0 S L7 - 4 K 4 5 #100 ~ < 2 7 c35 0 c30 #255 #255 #255 K 6 #44 #255 c35 0 c38 c30 #56 #189 #248 c30 #52 #211 #153 K - 4 2 #1000 c11 4 #1 K 6 #215 #255
+
+;; f231: gch_spark_dot(bg, dx, dy, r) -> glowing cyan sparkline node (centered at 0,0)
+f231 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 c35 0 c30 #56 #189 #248 K 4 #235 #255
+
+;; f232: gch_stepper(bg, dx, dy, wh_packed) -> frosted iOS '- | +' stepper capsule
+f232 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c144 1 2 4 5 S L7 c141 6 ~ = 7 #0 0 S L3 c35 0 c30 #255 #255 #255 ~ > 6 #-24 #130 #68 S L3 ~ = 1 / 4 #2 c35 3 c30 #255 #255 #255 #96 3 S L6 ~ = 2 / 5 #2 ~ < 1 / 4 #2 c12 - 1 / 4 #4 c12 - 1 * / 4 #4 #3 #0 S L7 ~ = 1 * / 4 #4 #3 c12 - 2 / 5 #2 #0 ~ < 6 #9 #1 ~ < 7 #7 #1 #0 c35 3 c30 #255 #255 #255 #220 3
+
+;; f233: gch_rating_orb(bg, dx, dy, filled) -> smooth rating orb (r=9, centered at 0,0)
+;; filled=1: warm amber gold with highlight, filled=0: frosted translucent glass
+f233 iiii>i S L4 c149 1 2 #9 ~ = 4 #0 0 ~ = 3 #0 c35 0 c30 #255 #255 #255 K 4 #52 #255 c35 c35 0 c30 #251 #191 #36 K 4 #225 #255 c30 #255 #255 #255 / c149 + 1 #2 + 2 #2 #4 #3
+
+;; f234: gch_badge_dot(bg, dx, dy, r) -> iOS coral-red notification badge dot (centered at 0,0)
+f234 iiii>i S L4 c149 1 2 3 ~ = 4 #0 0 S L5 c147 1 2 3 #2 c35 c35 0 c30 #255 #69 #58 K 4 #245 #255 c30 #255 #255 #255 K 5 #135 #255
+
+;; f235: gch_list_row(bg, dx, dy, w_h_last) -> grouped list row cell + hairline divider + chevron
+;; w = arg3/256, h = arg3%256 (divider drawn at bottom row)
+f235 iiii>i S L4 / 3 #256 S L5 - 3 * 4 #256 ~ < 1 #0 0 ~ > 1 4 0 ~ < 2 #0 0 ~ > 2 5 0 S L6 c35 0 c30 #255 #255 #255 #28 S L6 ~ = 2 - 5 #1 c35 6 c30 #255 #255 #255 #58 6 S L7 - 1 - 4 #28 ~ < 7 #0 6 ~ > 7 #14 6 S L3 - 2 / - 5 #14 #2 ~ < 3 #0 6 ~ > 3 #14 6 S L7 c162 7 3 c35 6 c30 #255 #255 #255 c11 c148 7 #8194 #36871 #18 c148 7 #36871 #8204 #18

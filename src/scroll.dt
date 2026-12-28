@@ -1,0 +1,19 @@
+;; DitNative / src/scroll.dt
+;; Virtualized scroll math, overlay scrollbar thumb, and responsive grid breakpoints
+;; Function IDs: f240..f244
+u src/math.dt
+
+;; f240: sc_clamp_offset(offset, content_h, view_h) -> safe scroll offset in 0..max(0, content-view)
+f240 iii>i c13 0 #0 c11 - 1 2 #0
+
+;; f241: sc_visible_start(offset, row_h) -> first visible row index
+f241 ii>i ~ < 1 #1 #0 / c11 0 #0 1
+
+;; f242: sc_visible_count(view_h, row_h) -> visible row count (+1 overscan buffer)
+f242 ii>i ~ < 1 #1 #0 + / c11 0 #0 1 #1
+
+;; f243: sc_scrollbar_y(offset, content_h, view_h) -> thumb top y inside view_h
+f243 iii>i ~ < 1 c11 2 #1 #0 S L3 c13 K 2 2 1 #24 2 K c13 0 #0 - 1 2 - 2 3 c11 - 1 2 #1
+
+;; f244: sc_grid_cols(screen_w) -> responsive columns: 1=phone, 2=tablet, 3=desktop
+f244 i>i ~ < 0 #480 #1 ~ < 0 #900 #2 #3

@@ -1,0 +1,13 @@
+;; DitNative / tests/extras_test.dt
+;; Deterministic pure-Dit assertions for scroll, responsive grid, overlays, and charts
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+u src/scroll.dt
+u src/overlays.dt
+u src/charts.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c240 #-10 #1000 #400 #0 S L0 + 0 c150 c240 #900 #1000 #400 #600 S L0 + 0 c150 c241 #100 #50 #2 S L0 + 0 c150 c242 #400 #50 #9 S L0 + 0 c150 c243 #0 #1000 #400 #0 S L0 + 0 c150 c244 #360 #1 S L0 + 0 c150 c244 #768 #2 S L0 + 0 c150 c244 #1280 #3 S L0 + 0 c150 c220 #16777215 #0 #16777215 S L0 + 0 c150 c223 #0 #0 #0 + * #100 #4096 #40 #0 S L0 + 0 c150 c224 #0 #0 #0 + * #200 #4 #1 #0 S L0 + 0 c150 c231 #0 #40 #40 #8 #0 S L0 + 0 c150 c234 #0 #40 #40 #6 #0 ~ = 0 #13 P"ok: 13/13 scroll, overlay & chart assertions passed\n" P"FAIL\n"

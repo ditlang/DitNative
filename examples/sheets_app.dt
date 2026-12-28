@@ -1,0 +1,25 @@
+;; DitNative / examples/sheets_app.dt
+;; iOS Glassmorphism Charts, Grouped List, Status Snackbar & Bottom Sheet showcase (360x640)
+;; Function IDs: f250..f253, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/glass.dt
+u src/overlays.dt
+u src/charts.dt
+
+;; f250: draw_upper(x, y, bg) -> snackbar + 5-bar chart card + rating orbs + stepper
+f250 iii>i S L3 c224 2 - 0 #20 - 1 #52 + * #320 #4 #1 S L3 c101 3 - 0 #20 - 1 #104 + * #320 #4096 #134 S L3 c230 3 - 0 #42 - 1 #120 + * #100 #128 #52 S L3 c230 3 - 0 #82 - 1 #120 + * #100 #128 #84 S L3 c230 3 - 0 #122 - 1 #120 + * #100 #128 #66 S L3 c230 3 - 0 #162 - 1 #120 + * #100 #128 #95 S L3 c230 3 - 0 #202 - 1 #120 + * #100 #128 #74 S L3 c233 3 - 0 #262 - 1 #140 #1 S L3 c233 3 - 0 #286 - 1 #140 #1 S L3 c233 3 - 0 #310 - 1 #140 #0 S L3 c232 3 - 0 #246 - 1 #178 + * #76 #4096 #34 c234 3 - 0 #332 - 1 #60 #8
+
+;; f251: draw_list(x, y, bg) -> grouped iOS glass list rows with chevrons
+f251 iii>i S L3 c101 2 - 0 #20 - 1 #254 + * #320 #4096 #136 S L3 c235 3 - 0 #24 - 1 #258 + * #312 #256 #42 S L3 c235 3 - 0 #24 - 1 #300 + * #312 #256 #42 c235 3 - 0 #24 - 1 #342 + * #312 #256 #42
+
+;; f252: draw_px(x, y) -> full screen with backdrop scrim + frosted iOS Bottom Sheet + skeleton shimmer + CTA
+f252 ii>i S L2 c100 0 1 #2 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c250 0 1 2 S L2 c251 0 1 2 S L2 ~ > 1 #402 c220 2 #95 2 S L2 c221 2 - 0 #0 - 1 #402 + * #360 #4096 #238 S L2 c225 2 - 0 #28 - 1 #446 + * #220 #128 #52 S L2 c225 2 - 0 #28 - 1 #474 + * #304 #128 #38 S L2 c225 2 - 0 #28 - 1 #502 + * #180 #128 #76 S L2 c103 2 - 0 #28 - 1 #544 + * #304 #4096 #50 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f253: render_screen(buf)
+f253 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c252 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c253 0

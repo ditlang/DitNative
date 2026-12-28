@@ -1,0 +1,25 @@
+;; DitNative / src/overlays.dt
+;; Ready-to-use SDF anti-aliased iOS glass overlays, sheets, modals, snackbars & skeletons
+;; Function IDs: f220..f225
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f220: go_scrim(bg, alpha_0_255) -> translucent dark backdrop dimming overlay
+f220 ii>i c35 0 c30 #6 #8 #18 c13 1 #0 #255
+
+;; f221: go_bottom_sheet(bg, dx, dy, wh_packed) -> iOS frosted bottom sheet with top grabber pill
+f221 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 + 2 #0 4 + 5 #32 S L7 c141 6 ~ = 7 #0 0 S L7 c13 - #66 / c143 1 - 2 #6 4 + 5 #32 #6 #0 #66 S L3 c35 0 c30 #240 #246 #255 ~ > 6 #-28 #120 #72 S L3 c35 c35 0 c30 #6 #8 #20 7 3 7 S L6 c146 - 1 / - 4 #42 #2 - 2 #10 #42 #5 ~ > 6 #0 c35 3 c30 #255 #255 #255 K 6 #145 #255 3
+
+;; f222: go_alert_dialog(bg, dx, dy, wh_packed) -> centered frosted modal dialog + hairline divider
+f222 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c143 1 2 4 5 S L7 c141 6 ~ = 7 #0 S L7 c13 - #70 / c143 1 - 2 #7 4 5 #6 #0 #70 c35 0 c30 #6 #8 #18 7 S L3 c35 0 c30 #244 #248 #255 ~ > 6 #-28 #165 #96 ~ = 2 - 5 #48 c35 3 c30 #255 #255 #255 #90 3
+
+;; f223: go_tooltip(bg, dx, dy, wh_packed) -> compact frosted glass tooltip pill
+f223 iiii>i S L4 / 3 #4096 S L5 - 3 * 4 #4096 S L6 c146 1 2 4 5 ~ = 6 #0 0 c35 0 c30 #22 #28 #48 K 6 #215 #255
+
+;; f224: go_snackbar(bg, dx, dy, w_kind) -> status banner (h=38); w=arg3/4, kind=arg3%4
+;; kind: 0=info cyan, 1=success emerald, 2=warning amber, 3=danger rose
+f224 iiii>i S L4 / 3 #4 S L5 - 3 * 4 #4 S L6 c144 1 2 4 #38 S L7 c141 6 ~ = 7 #0 0 S L3 ~ = 5 #0 c30 #56 #189 #248 ~ = 5 #1 c30 #52 #211 #153 ~ = 5 #2 c30 #251 #191 #36 c30 #251 #113 #133 c35 0 c35 0 3 ~ > 6 #-24 #185 #92 7
+
+;; f225: go_skeleton(bg, dx, dy, w_phase) -> frosted skeleton placeholder (h=14); w=arg3/128, phase=arg3%128
+f225 iiii>i S L4 / 3 #128 S L5 - 3 * 4 #128 S L6 c146 1 2 4 #14 ~ = 6 #0 0 S L7 c12 - 1 K 4 5 #127 S L3 c13 - #120 K 7 #120 c11 / 4 #3 #1 #0 #120 c35 0 c30 #255 #255 #255 K 6 + #42 3 #255
