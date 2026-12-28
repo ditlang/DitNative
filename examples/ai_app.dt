@@ -1,0 +1,31 @@
+;; DitNative / examples/ai_app.dt
+;; iOS Glassmorphism AI Assistant Voice Orb & Pro Audio Mixer showcase (360x640, pure Dit)
+;; Function IDs: f750..f754, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/text_layout.dt
+u src/ai_ui.dt
+u src/music_eq.dt
+
+;; f750: draw_ai_title(x, y) -> smooth SF-Rounded 'AI' centered via tl_center_x
+f750 ii>i S L2 - 0 c543 #360 #2 #10 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #1 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c540 #65 5 3 #22 c540 #73 5 3 #22
+
+;; f751: draw_ai_hero(x, y, bg) -> glowing Voice Orb + 4-point sparkles + thinking bar + chips
+f751 iii>i S L3 c720 2 - 0 #180 - 1 #154 #52 S L3 c721 3 - 0 #114 - 1 #104 #14 S L3 c721 3 - 0 #246 - 1 #196 #10 S L3 c723 3 - 0 #48 - 1 #236 + * #264 #128 #64 S L3 c724 3 - 0 #24 - 1 #266 + * #98 #2 #1 S L3 c724 3 - 0 #132 - 1 #266 + * #98 #2 #0 c724 3 - 0 #240 - 1 #266 + * #96 #2 #0
+
+;; f752: draw_mixer(x, y, bg) -> frosted Audio Mixer card with 3 knobs, 4 VU meters & 2 faders
+f752 iii>i S L3 c101 2 - 0 #20 - 1 #316 + * #320 #4096 #212 S L3 c730 3 - 0 #76 - 1 #370 + * #28 #128 #72 S L3 c730 3 - 0 #166 - 1 #370 + * #28 #128 #54 S L3 c730 3 - 0 #256 - 1 #370 + * #28 #128 #84 S L3 c731 3 - 0 #44 - 1 #416 + * #94 #128 #86 S L3 c731 3 - 0 #72 - 1 #416 + * #94 #128 #68 S L3 c731 3 - 0 #100 - 1 #416 + * #94 #128 #92 S L3 c731 3 - 0 #128 - 1 #416 + * #94 #128 #54 S L3 c732 3 - 0 #200 - 1 #416 + * #94 #128 #66 S L3 c732 3 - 0 #254 - 1 #416 + * #94 #128 #38 c734 3 - 0 #280 - 1 #334 + * #46 #2 #1
+
+;; f753: draw_px(x, y) -> full 360x640 AI Assistant & Audio Mixer screen
+f753 ii>i S L2 c100 0 1 #0 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c751 0 1 2 S L2 c752 0 1 2 S L2 c722 2 - 0 #20 - 1 #552 + * #320 #4096 #50 S L2 c35 2 c30 #255 #255 #255 c750 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f754: render_screen(buf)
+f754 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c753 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c754 0

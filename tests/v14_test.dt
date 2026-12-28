@@ -1,0 +1,14 @@
+;; DitNative / tests/v14_test.dt
+;; Deterministic pure-Dit assertions for ai_ui (f720..f724), music_eq (f730..f734), theme_ext (f740..f744)
+u src/math.dt
+u src/color.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/ai_ui.dt
+u src/music_eq.dt
+u src/theme_ext.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c740 #1 #0 S L0 + 0 c150 c740 #0 c30 #10 #14 #26 S L0 + 0 c150 c741 #0 c30 #56 #189 #248 S L0 + 0 c150 c742 #1 c30 #244 #114 #182 S L0 + 0 c150 c743 #1 c30 #14 #14 #18 S L0 + 0 c150 c744 #2 c30 #32 #72 #108 S L0 + 0 c150 c721 #0 #40 #40 #12 #0 S L0 + 0 c150 c723 #0 #0 #0 + * #100 #128 #50 #0 S L0 + 0 c150 c724 #0 #0 #0 + * #80 #2 #1 #0 S L0 + 0 c150 c730 #0 #80 #80 + * #28 #128 #60 #0 S L0 + 0 c150 c731 #0 #0 #0 + * #80 #128 #50 #0 S L0 + 0 c150 c733 #0 #20 #20 #1 #0 S L0 + 0 c150 c734 #0 #0 #0 + * #50 #2 #1 #0 ~ = 0 #13 P"ok: 13/13 v14 (ai_ui, music_eq & theme_ext) assertions passed\n" P"FAIL\n"

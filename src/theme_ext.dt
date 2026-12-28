@@ -1,0 +1,19 @@
+;; DitNative / src/theme_ext.dt
+;; Extended multi-theme design token presets (0=Midnight, 1=OLED Black, 2=Ocean, 3=Sunset)
+;; Function IDs: f740..f744
+u src/color.dt
+
+;; f740: thx_bg(theme_id)
+f740 i>i ~ = 0 #0 c30 #10 #14 #26 ~ = 0 #1 c30 #0 #0 #0 ~ = 0 #2 c30 #6 #20 #38 c30 #28 #12 #26
+
+;; f741: thx_primary(theme_id)
+f741 i>i ~ = 0 #0 c30 #56 #189 #248 ~ = 0 #1 c30 #129 #140 #248 ~ = 0 #2 c30 #45 #212 #191 c30 #251 #146 #60
+
+;; f742: thx_secondary(theme_id)
+f742 i>i ~ = 0 #0 c30 #167 #139 #250 ~ = 0 #1 c30 #244 #114 #182 ~ = 0 #2 c30 #56 #189 #248 c30 #244 #63 #94
+
+;; f743: thx_surface(theme_id)
+f743 i>i ~ = 0 #0 c30 #22 #29 #49 ~ = 0 #1 c30 #14 #14 #18 ~ = 0 #2 c30 #12 #34 #58 c30 #44 #20 #38
+
+;; f744: thx_border(theme_id)
+f744 i>i ~ = 0 #0 c30 #48 #62 #96 ~ = 0 #1 c30 #36 #36 #44 ~ = 0 #2 c30 #32 #72 #108 c30 #88 #44 #76

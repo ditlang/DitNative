@@ -1,0 +1,21 @@
+;; DitNative / src/music_eq.dt
+;; Ready-to-use SDF anti-aliased audio mixer rotary knobs, stereo VU meters & vertical faders
+;; Function IDs: f730..f734
+u src/math.dt
+u src/color.dt
+u src/sdf.dt
+
+;; f730: gme_knob(bg, dx, dy, r_pct) -> circular mixer rotary knob + arc + indicator dot
+f730 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c147 1 2 4 #4 S L7 c149 1 2 - 4 #6 ~ = c11 6 7 #0 0 S L3 c35 0 c30 #255 #255 #255 K 7 #58 #255 c35 3 c38 c30 #56 #189 #248 c30 #167 #139 #250 K + 1 4 #1000 * 4 #2 K 6 ~ < c13 K + 1 4 #100 * 4 #2 #0 #100 5 #230 #48 #255
+
+;; f731: gme_vu_bar(bg, dx, dy, h_level) -> vertical stereo VU meter column (w=14); green->amber->red
+f731 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 1 2 #14 4 ~ = 6 #0 0 S L7 - 4 K 4 5 #100 S L3 ~ < 2 / 4 #4 c30 #255 #69 #58 ~ < 2 / 4 #2 c30 #251 #191 #36 c30 #52 #211 #153 c35 0 ~ < 2 7 3 c30 #255 #255 #255 K 6 ~ < 2 7 #230 #42 #255
+
+;; f732: gme_fader(bg, dx, dy, h_pct) -> vertical audio fader track (w=24) + glossy cap
+f732 iiii>i S L4 / 3 #128 S L5 c13 - 3 * 4 #128 #0 #100 S L6 c146 - 1 #9 2 #6 4 S L7 c145 1 - 2 - 4 K 4 5 #100 #24 #12 ~ > 7 #0 c35 0 c30 #255 #255 #255 K 7 #242 #255 ~ > 6 #0 c35 0 c30 #255 #255 #255 K 6 #72 #255 0
+
+;; f733: gme_eq_dot(bg, dx, dy, active) -> glowing parametric EQ band node (r=6)
+f733 iiii>i S L4 c149 1 2 #6 ~ = 4 #0 0 c35 0 ~ = 3 #0 c30 #255 #255 #255 c30 #56 #189 #248 K 4 ~ = 3 #0 #85 #240 #255
+
+;; f734: gme_bpm_pill(bg, dx, dy, w_active) -> compact BPM/tempo pill badge (h=24)
+f734 iiii>i S L4 / 3 #2 S L5 - 3 * 4 #2 S L6 c146 1 2 4 #24 ~ = 6 #0 0 c35 0 ~ = 5 #0 c30 #255 #255 #255 c30 #52 #211 #153 K 6 ~ = 5 #0 #58 #195 #255

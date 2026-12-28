@@ -79,6 +79,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/crypto.dt` | `f690..f694` | `gcr_coin_badge`, `gcr_delta_pill`, `gcr_order_bar`, `gcr_portfolio_card`, `gcr_spark_tick` |
 | `src/layout_ext.dt` | `f700..f704` | `lx_grid_x`, `lx_grid_y`, `lx_aspect_h`, `lx_gutter`, `lx_col_width` |
 | `examples/travel_app.dt` | `f710..f714`, `f0` | Boarding pass, flight arc, barcode, crypto badges, order bars & deltas (360×640 PPM P6) |
+| `src/ai_ui.dt` | `f720..f724` | `gai_voice_orb`, `gai_spark_icon`, `gai_prompt_bar`, `gai_thinking_bar`, `gai_suggest_chip` |
+| `src/music_eq.dt` | `f730..f734` | `gme_knob`, `gme_vu_bar`, `gme_fader`, `gme_eq_dot`, `gme_bpm_pill` |
+| `src/theme_ext.dt` | `f740..f744` | `thx_bg`, `thx_primary`, `thx_secondary`, `thx_surface`, `thx_border` (`Midnight`/`OLED`/`Ocean`/`Sunset`) |
+| `examples/ai_app.dt` | `f750..f754`, `f0` | AI Voice Orb, sparkles, thinking bar, chips, prompt bar & pro audio mixer (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -97,6 +101,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/v11_test.dt` | `f150`, `f0` | 12 deterministic smarthome, security & onboarding assertions (verifies `f600..f624`) |
 | `tests/v12_test.dt` | `f150`, `f0` | 12 deterministic dirty, game & charts_pro assertions (verifies `f640..f664`) |
 | `tests/v13_test.dt` | `f150`, `f0` | 12 deterministic travel, crypto & layout_ext assertions (verifies `f680..f704`) |
+| `tests/v14_test.dt` | `f150`, `f0` | 13 deterministic ai_ui, music_eq & theme_ext assertions (verifies `f720..f744`) |
 
 ## Packing Convention (4-arg ABI)
 
