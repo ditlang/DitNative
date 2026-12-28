@@ -1,0 +1,35 @@
+;; DitNative / src/icons.dt
+;; Smooth anti-aliased SF-Symbols-style vector UI icons (24x24 box, zero pixel blocks)
+;; Function IDs: f360..f369
+u src/math.dt
+u src/sdf.dt
+
+;; f360: ic_heart(dx, dy) -> smooth 24x24 heart coverage (0..255)
+f360 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 c11 c11 c149 - 0 #8 - 1 #9 #5 c149 - 0 #16 - 1 #9 #5 c11 c148 c162 0 1 #16395 #49172 #24 c148 c162 0 1 #81931 #49172 #24
+
+;; f361: ic_star(dx, dy) -> crisp 24x24 sparkle/star coverage (0..255)
+f361 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 S L2 c162 0 1 c11 c11 c148 2 #49155 #49173 #22 c148 2 #12300 #86028 #22 c11 c148 2 #24582 #73746 #18 c148 2 #24594 #73734 #18
+
+;; f362: ic_bell(dx, dy) -> smooth 24x24 notification bell coverage (0..255)
+f362 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 c11 c11 c147 - 0 #12 - 1 #10 #6 #2 c148 c162 0 1 #20497 #77841 #20 c149 - 0 #12 - 1 #20 #2
+
+;; f363: ic_check(dx, dy) -> crisp rounded checkmark coverage (0..255)
+f363 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 S L2 c162 0 1 c11 c148 2 #20492 #40978 #22 c148 2 #40978 #77830 #22
+
+;; f364: ic_close(dx, dy) -> crisp rounded X close icon coverage (0..255)
+f364 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 S L2 c162 0 1 c11 c148 2 #24582 #73746 #22 c148 2 #24594 #73734 #22
+
+;; f365: ic_back(dx, dy) -> crisp rounded '<' back chevron coverage (0..255)
+f365 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 S L2 c162 0 1 c11 c148 2 #61445 #32780 #22 c148 2 #32780 #61459 #22
+
+;; f366: ic_search(dx, dy) -> smooth magnifying glass icon coverage (0..255)
+f366 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 c11 c147 - 0 #10 - 1 #10 #6 #2 c148 c162 0 1 #57358 #81940 #20
+
+;; f367: ic_settings(dx, dy) -> smooth gear ring + center pin icon coverage (0..255)
+f367 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 c11 c11 c147 - 0 #12 - 1 #12 #7 #2 c147 - 0 #12 - 1 #12 #3 #1 c11 c148 c162 0 1 #49155 #49173 #20 c148 c162 0 1 #12300 #86028 #20
+
+;; f368: ic_lock(dx, dy) -> smooth padlock icon coverage (0..255)
+f368 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 c11 c145 - 0 #5 - 1 #11 #14 #11 c147 - 0 #12 - 1 #10 #5 #2
+
+;; f369: ic_mail(dx, dy) -> smooth rounded envelope icon coverage (0..255)
+f369 ii>i ~ < 0 #0 #0 ~ > 0 #24 #0 ~ < 1 #0 #0 ~ > 1 #24 #0 S L2 c162 0 1 c11 c11 c148 2 #12294 #86022 #18 c148 2 #12306 #86034 #18 c11 c148 2 #12294 #12306 #18 c11 c148 2 #86022 #86034 #18 c11 c148 2 #12294 #49164 #18 c148 2 #86022 #49164 #18

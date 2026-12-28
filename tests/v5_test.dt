@@ -1,0 +1,14 @@
+;; DitNative / tests/v5_test.dt
+;; Deterministic pure-Dit assertions for icons (f360..f369), chat (f370..f375), weather (f380..f384)
+u src/math.dt
+u src/color.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/icons.dt
+u src/chat.dt
+u src/weather.dt
+
+;; f150: assert_eq(actual, expected)
+f150 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L0 + 0 c150 c360 #8 #9 #255 S L0 + 0 c150 c360 #40 #40 #0 S L0 + 0 c150 c363 #10 #18 #255 S L0 + 0 c150 c364 #12 #12 #255 S L0 + 0 c150 c368 #12 #16 #255 S L0 + 0 c150 c370 #0 #0 #0 + * #100 #4096 #40 #0 S L0 + 0 c150 c371 #0 #0 #0 + * #100 #4096 #40 #0 S L0 + 0 c150 c373 #0 #30 #30 #0 #0 S L0 + 0 c150 c374 #0 #0 #0 + * #60 #2 #1 #0 S L0 + 0 c150 c382 #0 #40 #40 #80 #0 S L0 + 0 c150 c383 #0 #40 #40 #3 #0 S L0 + 0 c150 c384 #0 #40 #40 + * #100 #128 #60 #0 ~ = 0 #12 P"ok: 12/12 v5 (icons, chat & weather) assertions passed\n" P"FAIL\n"

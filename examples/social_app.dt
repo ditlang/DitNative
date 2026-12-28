@@ -1,0 +1,31 @@
+;; DitNative / examples/social_app.dt
+;; iOS Glassmorphism Chat, Weather Widget & SF-style Icon Bar showcase (360x640, pure Dit)
+;; Function IDs: f390..f394, f0
+u src/math.dt
+u src/color.dt
+u src/layout.dt
+u src/canvas.dt
+u src/sdf.dt
+u src/vector_font.dt
+u src/vector_alpha.dt
+u src/glass.dt
+u src/icons.dt
+u src/chat.dt
+u src/weather.dt
+
+;; f390: draw_chat_title(x, y) -> smooth SF-Rounded 'CHAT' centered at y=46
+f390 ii>i S L2 - 0 #132 S L3 - 1 #46 ~ < 2 #0 #0 ~ > 3 #28 #0 S L4 / 2 #24 ~ > 4 #3 #0 S L5 - 2 * 4 #24 ~ > 5 #20 #0 ~ = 4 #0 c312 #67 5 3 #22 ~ = 4 #1 c312 #72 5 3 #22 ~ = 4 #2 c171 #65 5 3 #22 c171 #84 5 3 #22
+
+;; f391: draw_weather_card(x, y, bg) -> frosted weather card + glowing Sun + cloud + temp bar
+f391 iii>i S L3 c101 2 - 0 #20 - 1 #90 + * #320 #4096 #108 S L3 c380 3 - 0 #76 - 1 #134 #20 S L3 c381 3 - 0 #94 - 1 #150 #16 c384 3 - 0 #152 - 1 #140 + * #162 #128 #72
+
+;; f392: draw_messages(x, y, bg) -> incoming/outgoing glass bubbles + presence + reaction + typing + icons
+f392 iii>i S L3 c371 2 - 0 #20 - 1 #218 + * #216 #4096 #50 S L3 c373 3 - 0 #26 - 1 #224 #0 S L3 c370 3 - 0 #112 - 1 #286 + * #228 #4096 #50 S L3 c374 3 - 0 #24 - 1 #346 + * #56 #2 #1 S L3 c371 3 - 0 #20 - 1 #386 + * #82 #4096 #38 S L3 c372 3 - 0 #37 - 1 #405 #40 S L3 c35 3 c30 #244 #114 #182 c360 - 0 #36 - 1 #468 S L3 c35 3 c30 #251 #191 #36 c361 - 0 #88 - 1 #468 S L3 c35 3 c30 #255 #255 #255 c362 - 0 #140 - 1 #468 S L3 c35 3 c30 #255 #255 #255 c366 - 0 #192 - 1 #468 S L3 c35 3 c30 #255 #255 #255 c368 - 0 #244 - 1 #468 c35 3 c30 #255 #255 #255 c369 - 0 #296 - 1 #468
+
+;; f393: draw_px(x, y) -> full 360x640 Social & Weather glassmorphism screen
+f393 ii>i S L2 c100 0 1 #2 S L3 c146 - 0 #126 - 1 #14 #108 #26 S L2 ~ > 3 #0 c35 2 c104 - 0 #126 - 1 #14 #108 #26 3 2 S L2 c383 2 - 0 #278 - 1 #20 #3 S L2 c382 2 - 0 #310 - 1 #20 #82 S L2 c391 0 1 2 S L2 c392 0 1 2 S L2 c375 2 - 0 #20 - 1 #548 + * #320 #4096 #50 S L2 c35 2 c30 #255 #255 #255 c390 0 1 c35 2 c30 #240 #246 #255 K c108 0 1 #220 #255
+
+;; f394: render_screen(buf)
+f394 i>i@n S L1 #0 S W < 1 #640 S L2 #0 S W < 2 #360 S L3 c393 2 1 S L4 * 2 #3 S L5 [ + 0 4 c31 3 S L5 [ + 0 + 4 #1 c32 3 S L5 [ + 0 + 4 #2 c33 3 L2 + 2 #1 S L6 s #1 0 #1080 L1 + 1 #1 #0
+
+f0 >v@in S L0 H#1200 S P"P6\n360 640\n255\n" c394 0

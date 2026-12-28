@@ -43,6 +43,10 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `src/calendar.dt` | `f330..f335` | `gcal_day_cell`, `gcal_event_dot`, `gcal_range_pill`, `gcal_clock_face`, `gcal_clock_hand`, `gcal_timeline_node` |
 | `src/commerce.dt` | `f340..f345` | `gcm_bank_card`, `gcm_price_pill`, `gcm_qty_badge`, `gcm_verified_badge`, `gcm_story_ring`, `gcm_qr_corner` |
 | `examples/wallet_app.dt` | `f350..f354`, `f0` | Apple-Card wallet, story rings, verified badge, calendar, analog clock & timeline (360×640 PPM P6) |
+| `src/icons.dt` | `f360..f369` | 10 smooth vector icons: `heart`, `star`, `bell`, `check`, `close`, `back`, `search`, `settings`, `lock`, `mail` |
+| `src/chat.dt` | `f370..f375` | `gch_msg_sent`, `gch_msg_recv`, `gch_typing_dots`, `gch_online_dot`, `gch_reaction_pill`, `gch_composer` |
+| `src/weather.dt` | `f380..f384` | `gw_sun`, `gw_cloud`, `gw_battery`, `gw_signal_bars`, `gw_temp_bar` |
+| `examples/social_app.dt` | `f390..f394`, `f0` | Chat bubbles, weather widget, status bar signal/battery, SF-style icons & composer (360×640 PPM P6) |
 | `examples/hello_app.dt` | `f110..f112`, `f0` | Mobile welcome screen (360×640 PPM P6) |
 | `examples/counter_app.dt` | `f120..f122`, `f0` | Stateful counter screen (360×640 PPM P6) |
 | `examples/dashboard_app.dt` | `f130..f132`, `f0` | Multi-card dashboard with progress bars & toggles (360×640 PPM P6) |
@@ -52,6 +56,7 @@ Screens compose widgets back-to-front inside `draw_px(x, y, ...)` and stream raw
 | `tests/extras_test.dt` | `f150`, `f0` | 13 deterministic scroll, overlay & chart assertions |
 | `tests/v3_test.dt` | `f150`, `f0` | 12 deterministic vector digits, forms & media assertions (verifies `f260..f294`) |
 | `tests/v4_test.dt` | `f150`, `f0` | 13 deterministic vector alpha, calendar & commerce assertions (verifies `f310..f345`) |
+| `tests/v5_test.dt` | `f150`, `f0` | 12 deterministic icons, chat & weather assertions (verifies `f360..f384`) |
 
 ## Packing Convention (4-arg ABI)
 
